@@ -1,0 +1,78 @@
+# Flutter / Dart
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/build/
+app/.idea/
+app/*.iml
+**/generated_plugin_registrant.dart
+
+# Flutter desktop/mobile generated/ephemeral files
+app/windows/flutter/ephemeral/
+app/macos/Flutter/ephemeral/
+app/linux/flutter/ephemeral/
+app/android/.gradle/
+app/android/.cxx/
+app/android/build/
+app/android/local.properties
+app/android/.kotlin/
+app/android/app/build/
+app/android/.idea/
+
+# Native builds
+build/
+dist/
+engine/build/
+engine/build-*/
+engine/third_party/llama.cpp/build*/
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+*.exp
+*.pdb
+*.exe
+*.zip
+
+# Models & downloads (never commit weights)
+models/
+*.gguf
+*.ggml
+*.bin
+*.safetensors
+training/models/
+training/checkpoints/
+training/data/
+training/release/
+training/dist-*/
+training/unsloth_compiled_cache/
+!training/**/*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+reports/
+
+# Logs / temp / agent scratch / swarm state
+*.log
+tmp/
+.tmp/
+.swarm/
+agent_files/
+fastel_llm.iml
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

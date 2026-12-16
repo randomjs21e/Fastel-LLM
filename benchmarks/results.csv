@@ -1,0 +1,15 @@
+model,config,context,tokens_generated,ttft_ms,decode_tps,prefill_tps,peak_rss_gb,working_set_cap_gb,notes
+Edge0-8B-A1B,GPU Vulkan 1.5 GB limit,4096,48,799,38.51,NA,1.50,1.50,rtx4060-8gb
+Edge0-8B-A1B,GPU Vulkan 2 GB limit (auto),4096,48,811,35.44,NA,2.00,2.00,rtx4060-8gb
+Edge0-8B-A1B,GPU Vulkan 2 GB limit (auto run2),4096,48,967,39.78,NA,2.00,2.00,rtx4060-8gb
+Gemma-3-4B,Q4_K_M GPU Vulkan auto,4096,48,291,48.05,NA,2.45,3.17,rtx4060-8gb
+Gemma-3-4B,Q4_K_M CPU auto,4096,48,616,10.90,NA,3.17,3.17,cpu-only
+Edge0-8B-A1B,CPU 2 GB limit (auto),4096,48,3639,13.17,NA,2.00,2.00,cpu-only
+Edge0-8B-A1B,1.5 GB limit,4096,48,3333,11.26,NA,1.50,1.50,cpu-only
+Edge0-8B-A1B,2.5 GB limit,4096,48,2797,15.59,NA,2.50,2.50,cpu-only
+Edge0-8B-A1B,no budget,4096,48,2353,20.34,NA,4.87,0,cpu-only
+Edge0-8B-A1B,2 GB limit (auto) ctx 8192,8192,48,2789,14.59,NA,2.00,2.00,cpu-only
+Gemma-3-1B,Q4_K_M auto,4096,48,359,27.70,NA,0.96,2.00,cpu-only
+FastLLM-2.3-Lite-1B,Q4_K_M auto,4096,35,334,32.41,NA,1.03,2.00,cpu-only; stopped at EOS after 35 tokens (48 target)
+Edge0-8B-A1B,multi-turn turn 1 (arithmetic prompt),4096,2,3881,4.30,NA,2.00,2.00,cpu-only; 2 generated pieces
+Edge0-8B-A1B,multi-turn turn 2 (KV prefix reuse),4096,8,935,10.70,NA,2.00,2.00,cpu-only; KV prefix reuse; 8 generated pieces

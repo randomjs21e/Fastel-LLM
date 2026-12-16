@@ -1,0 +1,18 @@
+name: fastel_core
+description: Native FastelCore inference engine (llama.cpp + tiered MoE expert cache) exposed to Dart over FFI.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+# This is a plain Dart package, not a Flutter plugin: the native library is
+# built by the host application (app/windows/CMakeLists.txt,
+# app/android/app/build.gradle.kts) from ../../engine. Keeping it plugin-free
+# avoids platform symlink requirements and keeps one build definition.
+dependencies:
+  ffi: ^2.1.3
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
