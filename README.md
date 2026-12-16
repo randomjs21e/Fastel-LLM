@@ -118,14 +118,14 @@ engine:
 * Edge0-style **hard working-set cap** (Windows `SetProcessWorkingSetSizeEx`)
   over mmap'd weights — cold experts are evicted and streamed back from disk.
 * Auto budget by physical RAM (1.5–3 GB; 2 GB on a 16 GB machine); on this
-  machine a 48-token CPU bench used **2.00 GB peak RSS at 13.2 tok/s** vs
-  4.87 GB at 20.3 tok/s without the cap.
-* With Vulkan GPU offload on an RTX 4060 8 GB: **Edge0-8B 35–40 tok/s** (2 GB
-  cap) and **Gemma 3 4B 48 tok/s**.
-* Physical-core thread sizing, multi-turn KV prefix reuse (turn-2 TTFT 0.94 s
-  vs 3.88 s), hybrid bailingmoe3 per-layer KV sizing and thinking-off default
-  for low latency.
-* Monochrome ChatGPT-style black UI (default dark).
+  machine a 48-token CPU bench (2-run average) used **2.00 GB peak RSS at
+  19.8 tok/s** vs **2.92 GB at 29.3 tok/s** without the cap.
+* With Vulkan GPU offload on an RTX 4060 8 GB: **Edge0-8B 40.6 tok/s**
+  (auto 2 GB cap) and **Gemma 3 4B 41.7 tok/s** auto (43.2 tok/s at 2 GB cap).
+  Full 2-run table: [benchmarks/REPORT.md](benchmarks/REPORT.md).
+* Physical-core thread sizing, multi-turn KV prefix reuse, hybrid bailingmoe3
+  per-layer KV sizing and thinking-off default for low latency.
+* Monochrome Ollama-style desktop UI (default dark).
 
 See [docs/edge0-integration.md](docs/edge0-integration.md) for the research
 notes, measurements, CLI commands and licensing details.

@@ -76,21 +76,25 @@ C ABI without touching the Flutter app.
   local commands.
 - GPU: when built with the LunarG Vulkan SDK (`VULKAN_SDK` set at build time),
   `n_gpu_layers=-1` now auto-offloads to an available GPU backend instead of
-  falling back to CPU. On the RTX 4060 test machine this reaches 35–40 tok/s
-  for Edge0-8B (2 GB cap) and 48.05 tok/s for Gemma 3 4B.
+  falling back to CPU. On the RTX 4060 test machine this reaches 40.6 tok/s
+  for Edge0-8B (auto 2 GB cap) and 41.7 tok/s for Gemma 3 4B (43.2 tok/s at
+  2 GB cap).
 
 ## Measured on this machine
 
 Intel Core i7-13620H (10 physical cores), 16 GB RAM, Windows, RTX 4060 Laptop 8 GB (Vulkan) with CPU fallback;
-`fastel_cli bench`, context 4096, 48 generated tokens. CPU rows:
+`fastel_cli bench`, context 4096, 48 generated tokens, 2 runs averaged per row.
+Full double-run tables are in [benchmarks/REPORT.md](../benchmarks/REPORT.md).
+Selected CPU rows:
 
-| Configuration | Peak RSS | Decode | Prefill |
+| Configuration | Peak RSS | Decode (2-run mean) | Prefill |
 |---|---:|---:|---:|
-| Edge0 auto budget (2.00 GB cap) | **2.00 GB** | **13.17 tok/s** | NA |
-| Explicit 1.5 GB cap | 1.50 GB | 11.26 tok/s | NA |
-| 2.5 GB cap | 2.50 GB | 15.59 tok/s | NA |
-| No budget | 4.87 GB | 20.34 tok/s | NA |
-| 2 GB cap, ctx 8192 | 2.00 GB | 14.59 tok/s | NA |
+| Edge0 auto budget (2.00 GB cap) | **2.00 GB** | **19.76 tok/s** | NA |
+| Explicit 1.5 GB cap | 1.50 GB | 13.43 tok/s | NA |
+| 2.5 GB cap | 2.50 GB | 19.34 tok/s | NA |
+| 3 GB cap | 2.92 GB | 24.01 tok/s | NA |
+| No budget | 2.92 GB | 29.30 tok/s | NA |
+| 2 GB cap, ctx 8192 | 2.00 GB | 18.98 tok/s | NA |
 
 Multi-turn chat with the cap enabled: turn 1 TTFT 3.88 s, turn 2 TTFT 0.94 s
 (KV prefix reuse) on a short arithmetic prompt.

@@ -17,13 +17,16 @@ class _ReferenceRow {
 // Measured on this machine with the CLI bench (ctx 4096, 48 tokens, GPU/CPU).
 // Updated together with benchmarks/REPORT.md.
 const List<_ReferenceRow> _referenceRows = [
-  _ReferenceRow('Edge0-8B-A1B', 'GPU · 1.5 GB limit', '38.5 tok/s', '1.50 GB'),
-  _ReferenceRow('Edge0-8B-A1B', 'GPU · 2 GB limit (avtomatik)', '35.4 tok/s', '2.00 GB'),
-  _ReferenceRow('Edge0-8B-A1B', 'CPU · 2 GB limit', '13.2 tok/s', '2.00 GB'),
-  _ReferenceRow('Gemma 3 4B', 'GPU · avtomatik', '48.0 tok/s', '2.45 GB'),
-  _ReferenceRow('Gemma 3 4B', 'CPU · avtomatik', '10.9 tok/s', '3.17 GB'),
-  _ReferenceRow('Gemma 3 1B', 'CPU · avtomatik', '27.7 tok/s', '960 MB'),
-  _ReferenceRow('Fastel LLM 2.3 Lite 1B', 'CPU · avtomatik', '32.4 tok/s', '1.03 GB'),
+  _ReferenceRow('Edge0-8B-A1B', 'GPU · 1.5 GB limit', '37.9 tok/s', '1.45 GB'),
+  _ReferenceRow('Edge0-8B-A1B', 'GPU · auto (2 GB)', '40.6 tok/s', '1.95 GB'),
+  _ReferenceRow('Edge0-8B-A1B', 'GPU · auto, ctx 8192', '41.0 tok/s', '1.95 GB'),
+  _ReferenceRow('Edge0-8B-A1B', 'CPU · auto (2 GB)', '19.8 tok/s', '2.00 GB'),
+  _ReferenceRow('Edge0-8B-A1B', 'CPU · limitsiz', '29.3 tok/s', '2.92 GB'),
+  _ReferenceRow('Gemma 3 4B', 'GPU · auto (3.17 GB)', '41.7 tok/s', '2.45 GB'),
+  _ReferenceRow('Gemma 3 4B', 'GPU · 2 GB limit', '43.2 tok/s', '1.79 GB'),
+  _ReferenceRow('Gemma 3 4B', 'GPU · auto, ctx 8192', '47.4 tok/s', '2.46 GB'),
+  _ReferenceRow('Gemma 3 4B', 'CPU · auto', '6.5 tok/s', '2.72 GB'),
+  _ReferenceRow('Gemma 3 4B', 'CPU · 2 GB limit (tövbəsiz)', '0.64 tok/s', '2.00 GB'),
 ];
 
 class BenchmarkScreen extends StatefulWidget {
