@@ -372,7 +372,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         const FastelWordmark(logoSize: 34),
                         const SizedBox(height: 12),
                         Text(
-                          'FastLLM — cihazınızda tam offline işləyən süni intellekt '
+                          'Fastel LLM — cihazınızda tam offline işləyən süni intellekt '
                           'tətbiqi. Mühərrik: FastelCore (llama.cpp + Edge0 aşağı-RAM '
                           'rejimi). Modellər: Gemma 3 4B (4 GB+), Edge0-8B-A1B (8 GB+). '
                           'Lokal agent alətləri də daxildir. Söhbətlər cihazda qalır; '

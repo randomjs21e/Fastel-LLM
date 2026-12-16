@@ -23,7 +23,7 @@ const List<_ReferenceRow> _referenceRows = [
   _ReferenceRow('Gemma 3 4B', 'GPU · avtomatik', '48.0 tok/s', '2.45 GB'),
   _ReferenceRow('Gemma 3 4B', 'CPU · avtomatik', '10.9 tok/s', '3.17 GB'),
   _ReferenceRow('Gemma 3 1B', 'CPU · avtomatik', '27.7 tok/s', '960 MB'),
-  _ReferenceRow('FastLLM 2.3 Lite 1B', 'CPU · avtomatik', '32.4 tok/s', '1.03 GB'),
+  _ReferenceRow('Fastel LLM 2.3 Lite 1B', 'CPU · avtomatik', '32.4 tok/s', '1.03 GB'),
 ];
 
 class BenchmarkScreen extends StatefulWidget {

@@ -105,7 +105,7 @@ class FastelWordmark extends StatelessWidget {
       return Align(
         alignment: Alignment.centerLeft,
         child: Text(
-          'FastLLM',
+          'Fastel LLM',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: style,

@@ -26,8 +26,8 @@ class AppSettings extends ChangeNotifier {
     required this.hfToken,
   });
 
-  static const String defaultPersonaName = 'FastLLM 2.3';
-  static const String defaultPersonaPrompt = r'''You are FastLLM, a precise local assistant.
+  static const String defaultPersonaName = 'Fastel LLM 2.3';
+  static const String defaultPersonaPrompt = r'''You are Fastel LLM, a precise local assistant.
 Default language: Azerbaijani. Answer in Azerbaijani unless the user asks for another language or asks for code/output in a specific language.
 
 Rules:
@@ -119,15 +119,17 @@ Assistant: Bakı.''';
         });
         if (parsed.isNotEmpty) personas = parsed;
       }
-      // Migrate the old verbose identity prompt to the concise, task-focused
-      // FastLLM prompt introduced in v0.3.
-      final schema = json['schema'] as int? ?? 1;
-      if (schema < 2) {
-        for (final entry in personas.entries.toList()) {
-          if (entry.value.contains('You are FastLLM 2.3') ||
-              entry.value.contains('FastLLM 2.3, an open-source')) {
-            personas[entry.key] = defaultPersonaPrompt;
-          }
+      // Migrate old identity prompts (FastLLM branding or verbose v2.3 prompt)
+      // to the concise Fastel LLM prompt.
+      for (final entry in personas.entries.toList()) {
+        final v = entry.value;
+        final oldBrand = v.contains('You are FastLLM') ||
+            v.contains('FastLLM 2.3');
+        final oldVerbose = v.contains('You are Fastel LLM 2.3') ||
+            v.contains('Fastel LLM 2.3, an open-source');
+        if ((oldBrand || oldVerbose) &&
+            !v.contains('You are Fastel LLM, a precise')) {
+          personas[entry.key] = defaultPersonaPrompt;
         }
       }
       var active = json['activePersona'] as String? ?? d.activePersona;

@@ -267,7 +267,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'FastLLM offline işləyir · cavablar cihazınızda yaradılır',
+                  'Fastel LLM offline işləyir · cavablar cihazınızda yaradılır',
                   style: TextStyle(
                     fontSize: 10.5,
                     color: FastelPalette.muted,
@@ -319,7 +319,7 @@ class _TopBar extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            loaded ? chat.model!.displayName : 'FastLLM',
+                            loaded ? chat.model!.displayName : 'Fastel LLM',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleSmall?.copyWith(
@@ -472,7 +472,7 @@ class _EmptyChat extends StatelessWidget {
               const FastelLogo(size: 36),
               const SizedBox(height: 14),
               Text(
-                loaded ? 'Sizə necə kömək edə bilərəm?' : 'FastLLM-ə xoş gəlmisiniz',
+                loaded ? 'Sizə necə kömək edə bilərəm?' : 'Fastel LLM-ə xoş gəlmisiniz',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 22,

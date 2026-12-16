@@ -1,12 +1,12 @@
-# FastLLM — İstifadəçi Bələdçisi
+# Fastel LLM — İstifadəçi Bələdçisi
 
-FastLLM cihazınızda **offline** işləyən süni intellekt tətbiqidir. Mesajlarınız,
+Fastel LLM cihazınızda **offline** işləyən süni intellekt tətbiqidir. Mesajlarınız,
 modellər və söhbətlər cihazınızdan çıxmır.
 
 ## 1. Proqramı açmaq
 
-- Windows: `FastLLM.exe` faylına iki dəfə klikləyin.
-  (Portativ qovluq: `FastLLM-Windows/FastLLM.exe`)
+- Windows: `FastelLLM.exe` faylına iki dəfə klikləyin.
+  (Portativ qovluq: `FastelLLM-Windows/FastelLLM.exe`)
 - İlk açılışda cihazınız yoxlanılır və sizə uyğun model tövsiyə olunur.
 
 ## 2. Model seçimi

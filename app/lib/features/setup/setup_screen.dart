@@ -58,7 +58,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   ),
                   const SizedBox(height: 18),
                   const Text(
-                    'FastLLM-ə xoş gəlmisiniz',
+                    'Fastel LLM-ə xoş gəlmisiniz',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 28,

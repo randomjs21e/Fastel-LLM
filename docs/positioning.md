@@ -38,7 +38,7 @@ promising a single figure.
 * Public benchmark table: tok/s, TTFT, peak RSS and temperature on 3/4/6/8 GB
   Android devices, against PocketPal and raw llama.cpp, same GGUF.
 * 99%+ crash-free sessions; download resume verified after process death.
-* A curated catalog: FastLLM Lite (1B), FastLLM 4B, Granite MoE, Gemma 3.
+* A curated catalog: Fastel LLM Lite (1B), Fastel LLM 4B, Granite MoE, Gemma 3.
 * Signed APK/AAB, model cards, license notices, privacy policy.
 * A 4 GB phone can install, download, load and chat without manual tuning.
 
@@ -46,7 +46,7 @@ promising a single figure.
 
 | Window | Milestone |
 |---|---|
-| Week 1 | Publish FastLLM 2.3 Lite to HF; signed APK; real-device smoke test |
+| Week 1 | Publish Fastel LLM 2.3 Lite to HF; signed APK; real-device smoke test |
 | Week 2–3 | Benchmark harness + first public numbers; 4B fine-tune on Colab |
 | Week 4–6 | Chat modes (sequential/group), file attachment, model manager |
 | Week 7–8 | Beta cohort, opt-in telemetry, landing page, launch post |

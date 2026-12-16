@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "ai.fastel" "\0"
-            VALUE "FileDescription", "FastLLM" "\0"
+            VALUE "FileDescription", "Fastel LLM" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "fastel_llm" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 ai.fastel. All rights reserved." "\0"
             VALUE "OriginalFilename", "fastel_llm.exe" "\0"
-            VALUE "ProductName", "FastLLM" "\0"
+            VALUE "ProductName", "Fastel LLM" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

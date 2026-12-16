@@ -24,7 +24,7 @@ swap. The result is an OOM or a 0.1–0.5 tok/s crawl.
 | RAM | Practical target |
 |---|---|
 | 3 GB | 0.5–1.5B dense (Q4) or a 1B-active MoE |
-| 4 GB | 1–2B dense (Q4) or FastLLM 2.3 Lite (1B, Q2/Q4) |
+| 4 GB | 1–2B dense (Q4) or Fastel LLM 2.3 Lite (1B, Q2/Q4) |
 | 6 GB | 3–4B dense (Q4) with a small context |
 | 8 GB+ | 4B comfortably, or a 3B-active MoE (e.g. Qwen3-30B-A3B) |
 | 12 GB+ | larger MoE with expert streaming |
@@ -50,6 +50,6 @@ a demo, not a usable assistant.
 
 ## Recommendation
 
-For a 3 GB phone, ship a **1B dense** model (FastLLM 2.3 Lite Q2/Q4) or a
+For a 3 GB phone, ship a **1B dense** model (Fastel LLM 2.3 Lite Q2/Q4) or a
 **1B-active MoE**. For a 10B-class experience, target **8 GB+** and use an MoE
 checkpoint with Fastel's expert streaming. Do not promise 10B on 3 GB.

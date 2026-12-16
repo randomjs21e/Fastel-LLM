@@ -1,8 +1,8 @@
-FastLLM v0.3.0 - Windows portativ versiya
+Fastel LLM v0.3.0 - Windows portativ versiya
 ==========================================
 
 NECƏ İŞƏ SALMAQ:
-1. "FastLLM.exe" faylına iki dəfə klikləyin.
+1. "FastelLLM.exe" faylına iki dəfə klikləyin.
 2. İlk açılışda cihazınız (RAM, boş yaddaş, prosessor) yoxlanılır və sizə
    uyğun model tövsiyə olunur.
 3. "Modellər" bölməsində modeli açın və ya yükləyin.

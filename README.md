@@ -102,7 +102,7 @@ not at all. The 35B tier is listed as upcoming until its engine path lands.
 
 ## Quick start for users
 
-Run `FastLLM.exe` from the Windows release bundle. The app scans the device,
+Run `FastelLLM.exe` from the Windows release bundle. The app scans the device,
 recommends the right model tier (Gemma 3 4B / Edge0-8B-A1B / Edge0-35B-A3B)
 and opens chat, benchmark and settings from a single monochrome window. See
 [docs/USER_GUIDE_AZ.md](docs/USER_GUIDE_AZ.md) for the Azerbaijani user guide

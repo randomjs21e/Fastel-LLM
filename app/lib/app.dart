@@ -22,7 +22,7 @@ class FastelApp extends StatelessWidget {
     return AppScope(
       state: state,
       child: MaterialApp(
-        title: 'FastLLM',
+        title: 'Fastel LLM',
         debugShowCheckedModeBanner: false,
         locale: locale,
         supportedLocales: const [Locale('az'), Locale('en')],

@@ -39,7 +39,7 @@ Available tools:
 - system_info  args: {}
 - list_dir     args: {"path":"..."}   (empty path = user home folder)
 - read_file    args: {"path":"..."}   (text files up to 2 MB)
-- write_file   args: {"path":"...","content":"..."}  (writes inside the FastLLM agent sandbox; relative paths are inside the sandbox)
+- write_file   args: {"path":"...","content":"..."}  (writes inside the Fastel LLM agent sandbox; relative paths are inside the sandbox)
 - run_python   args: {"code":"..."}   (runs Python with the agent folder as cwd, 20 s timeout; not an OS sandbox)
 
 Rules:
