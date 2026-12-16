@@ -1,4 +1,4 @@
-# Fastel LLM
+# Fastel LLM #
 
 **Local AI that fits in your pocket — and on your desk.**
 
