@@ -392,11 +392,12 @@ abstract final class DeviceAdvisor {
         'Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated.Q4_K_M.gguf')!;
 
     if (d.platform == FastelPlatform.android) {
-      // Phones: stay with dense 4B unless there is plenty of RAM; Android
-      // does not have the Windows hard working-set cap yet.
-      if (ram >= 12 && free >= 6) return edge0;
-      if (ram >= 6 && free >= 3) return qwen4;
-      return gemma;
+      // Phones are CPU/bandwidth-limited: default to the fastest 1.5B model
+      // (Q4_K_M, ~1.1 GB) so first-run chat is responsive even on 4 GB
+      // devices. Bigger 4B / MoE models stay one tap away in the library.
+      final qwen15 = _byFileName('qwen2.5-1.5b-instruct-q4_k_m.gguf')!;
+      if (free < qwen15.storageGbMin + 1) return gemma;
+      return qwen15;
     }
     if (ram >= 12 && free >= 20 && qwen30.available) return qwen30;
     if (ram >= 8 && free >= 5) return edge0;

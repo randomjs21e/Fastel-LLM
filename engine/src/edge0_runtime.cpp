@@ -56,7 +56,44 @@ int32_t edge0_physical_cores() {
     }
     const DWORD cpus = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
     return cpus > 0 ? static_cast<int32_t>(cpus) : 1;
-#elif defined(__linux__) || defined(__ANDROID__)
+#elif defined(__ANDROID__)
+    // big.LITTLE phones: running llama.cpp on the little efficiency cores
+    // slows token generation down. Pick the performance cluster (cores whose
+    // max frequency is within 25% of the fastest core) instead of all CPUs.
+    long max_freq = 0;
+    long freqs[64];
+    int n = 0;
+    for (int i = 0; i < 64; ++i) {
+        char path[128];
+        std::snprintf(path, sizeof(path),
+                      "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", i);
+        FILE * f = std::fopen(path, "r");
+        if (!f) continue;
+        long khz = 0;
+        if (std::fscanf(f, "%ld", &khz) == 1 && khz > 0) {
+            freqs[n++] = khz;
+            if (khz > max_freq) max_freq = khz;
+        }
+        std::fclose(f);
+    }
+    if (max_freq > 0 && n > 0) {
+        int big = 0;
+        for (int i = 0; i < n; ++i) {
+            if (freqs[i] * 4 >= max_freq * 3) ++big;
+        }
+        if (big <= 0) big = n;
+        if (big > 6) big = 6;
+        if (big >= 2) return static_cast<int32_t>(big);
+    }
+    const long hw = sysconf(_SC_NPROCESSORS_ONLN);
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    if (sched_getaffinity(0, sizeof(set), &set) == 0) {
+        const int cores = CPU_COUNT(&set);
+        if (cores > 0) return static_cast<int32_t>(std::min(cores, 4));
+    }
+    return hw > 0 ? static_cast<int32_t>(std::min<long>(hw, 4)) : 1;
+#elif defined(__linux__)
     const long n = sysconf(_SC_NPROCESSORS_ONLN);
     cpu_set_t set;
     CPU_ZERO(&set);

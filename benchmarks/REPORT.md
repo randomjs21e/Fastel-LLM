@@ -160,3 +160,35 @@ Hər mühitdən əvvəl model boşaldılıb, VRAM yoxlanılıb. Xam nəticələr
   Turkish-Llama-8B-Instruct (4.92 GB) və Qwen3-30B-A3B-abliterated (18.56 GB)
   kitabxanada HF linkləri ilə var, lakin bu hesabatda ölçülməyib (yaddaş
   məhdudiyyətinə görə lokal yüklənmədilər).
+
+## 9. Windows CUDA təcrübəsi və mobil optimallaşdırma (17 dekabr 2026, axşam)
+
+- **CUDA backend build:** CUDA 13.1 Toolkit (yalnız sm_89 / RTX 4060) ilə
+  `GGML_CUDA=ON` build uğurla tamamlandı (`D:\LocalAI\build\engine-win-cuda`,
+  `fastel_core.dll` 47 MB + `cudart64_13.dll`, `cublas64_13.dll`,
+  `cublasLt64_13.dll`). İlk ölçmələr: Qwen2.5-1.5B-Instruct GPU **79–93 tok/s**
+  (Vulkan: 46–75, Ollama CUDA: 124); Qwen3-4B-2507 GPU **45–54 tok/s**
+  (Vulkan: 48–54, Ollama: 55). Nəticə: CUDA build işləyir, amma Fastel-in
+  mövcud `llama_process` decode yolu və qrafik idarəetməsi səbəbindən Ollama
+  səviyyəsinə çatmır; 4B-də Vulkan-dan əhəmiyyətli üstünlük yoxdur. 480 MB-lıq
+  `cublasLt` DLL-i paketi böyütdüyü və aydın qazanc olmadığı üçün CUDA build
+  release paketinə **daxil edilmədi** (yalnız təcrübə kimi qalır).
+- **Mobil (Android) optimallaşdırmaları:** `edge0_runtime.cpp`-də Android üçün
+  big.LITTLE performans klasteri seçimi (maks. tezliyin ≥75%-i, maks. 6 thread,
+  əvvəl bütün 8 nüvə); telefonda default model **Qwen2.5-1.5B-Instruct** (ən
+  sürətli, ~1.12 GB) edildi. Yenidən qurulmuş arm64 APK: CPU backend,
+  `armv8.2-a+dotprod+fp16` + OpenMP. Real cihaz qoşulu olmadığı üçün telefonda
+  ölçmə aparılmadı.
+- **PocketPal müqayisəsi:** PocketPal `llama.rn` (llama.cpp b12292) üzərində
+  işləyir və Android-də CPU + Adreno OpenCL GPU + Qualcomm Hexagon NPU
+  offload-unu dəstəkləyir; bizim Android APK hələ yalnız CPU-dur. Ona görə
+  GPU-lu telefonlarda PocketPal-ı ötmək üçün Vulkan/OpenCL backend lazımdır.
+  Android Vulkan build konfiqurasiyası (MSVC host toolchain ilə) işlək hala
+  gətirildi, amma kompilyasiya vaxtı çatmadığı üçün release-ə salınmadı.
+- **MLC LLM qiymətləndirməsi:** MLC LLM TVM əsaslı kompilyator/runtime-dır,
+  modelləri GGUF deyil, əvvəlcədən compile olunmuş MLC formatına çevirmək
+  lazımdır (hər model + cihaz arxitekturası üçün ayrıca kitabxana). 12 GGUF
+  modeldən ibarət kataloqu və offline GGUF axınını saxlamaqla 20 dəqiqədə
+  inteqrasiya real deyil; PocketPal onsuz da llama.cpp + Adreno OpenCL
+  istifadə etdiyi üçün MLC-nin qısa müddətdə aydın üstünlük verəcəyi
+  sübut deyil.
