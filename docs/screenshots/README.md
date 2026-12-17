@@ -14,7 +14,11 @@ Video təqdimatı üçün sərbəst istifadə oluna bilər.
 | `06-models.png` | Modellər (Model Hub) | Cihaz kartı (Windows kompüter, 15 GB RAM, tövsiyə), filtrlər (Hamısı, Sensursuz, Cihazıma uyğun, AZ/TR/RU/EN), 11 model kartı: badge-lər (Rahat işləyir, 4B, 2.3 GB, 4+ GB RAM, AZ·EN·TR·RU, lisenziya, ~9–22 tok/s), HF linki, "Aç və söhbətə başla" / "Quraşdırılıb" |
 | `07-benchmark.png` | Benchmark | "Cihazınızda sürət testi" paneli + "Cihazda ölçülmüş nəticələr" cədvəli (Edge0-8B GPU 40.6 tok/s, Gemma 3 4B GPU 41.7 tok/s, Qwen2.5-1.5B GPU 67.2 tok/s, CPU sətirləri, RSS/limit) |
 | `08-settings.png` | Ayarlar | Performans: RAM limiti (Avtomatik / 1.5 / 2 / 3 GB / Limitsiz), kontekst pəncərəsi (2K/4K/8K), yaradıcılıq slayderi (0.70), modellər qovluğu, Benchmark tarixçəsi, Hugging Face token, Agent rejimi bölməsi |
+| `09-chat-html-code.png` | Kod yazdırma | Qwen3-4B-Instruct-2507 "HTML, CSS və JavaScript ilə tək faylda işləyən, qara temalı müasir kalkulyator tətbiqi yaz." tapşırığına tam HTML faylını yazır; altında **48.6 tok/s · 2.63 s** |
+| `10-code-and-result.png` | Kod + nəticə (birləşmiş) | Solda Fastel LLM çatı, sağda həmin kodun Chrome-da açılmış real nəticəsi (qara temalı kalkulyator, 7 × 8 = 56 yoxlanılıb) |
 
 Qeyd: `07-benchmark.png`-dəki rəqəmlər tətbiqin daxilində saxlanılan köhnə
 (2 GB working-set limitli) referans ölçmələrdir; limitsiz vahid matrisa
 rəqəmləri üçün `benchmarks/REPORT.md` bölmə 10-a bax.
+
+`demo/calculator.html` — modelin yazdığı HTML faylı (headless Chrome-da yoxlanılıb: 7 × 8 = 56).

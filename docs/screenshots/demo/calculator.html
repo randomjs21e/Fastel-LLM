@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <title>Qara Tema Kalkulyator</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      width: 300px;
+    }
+    .display {
+      font-size: 2rem;
+      text-align: right;
+      margin-bottom: 20px;
+      height: 40px;
+      overflow: hidden;
+      border-bottom: 1px solid #333;
+    }
+    button {
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+      margin: 5px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button onclick="append('/')">/</button>
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('*')">×</button>
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="append('-')">-</button>
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+    <button onclick="append('+')">+</button>
+    <button onclick="calculate()">=</button>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+    let value = "0";
+
+    function append(num) {
+      if (value === "0") value = num;
+      else value += num;
+      updateDisplay();
+    }
+
+    function clearDisplay() {
+      value = "0";
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      display.textContent = value;
+    }
+
+    function calculate() {
+      try {
+        let result = eval(value);
+        value = result.toString();
+        updateDisplay();
+      } catch (e) {
+        value = "Error";
+        updateDisplay();
+        setTimeout(() => { value = "0"; }, 1500);
+      }
+    }
+  </script>
+</body>
+</html>
