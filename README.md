@@ -1,4 +1,4 @@
-# Fastel LLM #
+# Fastel LLM
 
 **Local AI that fits in your pocket — and on your desk.**
 
@@ -21,7 +21,7 @@ still on the roadmap.
 | Model stores show hundreds of models, most won't run | Engine-aware catalog: every model is scored against **your** device |
 | "Offline" apps still phone home | 100 % local inference after download; no telemetry |
 | Desktop and mobile are separate products | One Flutter UI + one C++ engine for all four platforms |
-| Generic models, generic answers | Curated tiers: **Gemma 3 4B** (default), **Edge0-8B-A1B**, and upcoming **Edge0-35B-A3B** |
+| Generic models, generic answers | 12 curated models across 1.5B–30B: Qwen, Gemma, Edge0 and Turkish-Llama **plus uncensored (abliterated) variants**, and our own **Fastel LLM 2.3 Lite** |
 
 ---
 
@@ -46,7 +46,7 @@ still on the roadmap.
 * **UI:** Flutter 3.50+ (single codebase, four targets)
 * **Engine:** llama.cpp (vendored) + `libfastelcore` C wrapper
 * **Bridge:** `dart:ffi` with a long-lived inference isolate
-* **Models:** curated **Gemma 3 4B**, **Edge0-8B-A1B**, upcoming **Edge0-35B-A3B**; any engine-compatible GGUF (Q4_K_M / Q4_0 / Q6_K / IQ-quants)
+* **Models:** 12 curated models (dense 1.5B–8B Qwen/Gemma/Llama, Edge0-8B MoE, Qwen3-30B-A3B MoE, uncensored abliterated variants, our own Fastel LLM 2.3 Lite); any engine-compatible GGUF (Q4_K_M / Q4_0 / Q6_K / IQ-quants)
 
 Read more: [architecture](docs/architecture.md) · [engine](docs/engine.md) ·
 [model compatibility](docs/model-compatibility.md) · [branding](docs/branding.md).
@@ -88,23 +88,40 @@ Detailed build instructions live in [docs/build.md](docs/build.md).
 
 ## Curated models
 
-The app recommends three curated tiers:
+The app lists 12 curated models, all Q4_K_M and all downloadable from Hugging
+Face (the first-party model ships as a GitHub release asset). Filters in the
+model library: **Hamısı**, **Sensorsuz**, **Cihazıma uyğun**, **AZ**, **TR**,
+**RU**, **EN**.
 
-* **Gemma 3 4B** (Q4_K_M, ~2.5 GB) — default for 4 GB+ RAM devices.
-* **Edge0-8B-A1B** (Q4_K_M, 4.49 GiB ≈ 4.82 GB decimal) — sparse MoE for 8 GB+ RAM devices.
-* **Edge0-35B-A3B** — upcoming tier for 12 GB+ RAM / ~25 GB storage; not active yet.
+| Model | Size | Class | Min device | Languages | License | Notes |
+|---|---:|---|---|---|---|---|
+| [Gemma 3 4B](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF) | 2.49 GB | dense 4B | 4 GB RAM, 3 GB disk | AZ·TR·RU·EN | Gemma Terms | Featured: default on weak devices |
+| [Qwen3-4B-Instruct-2507](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) | 2.50 GB | dense 4B | 6 GB RAM, 3 GB disk | AZ·TR·RU·EN | Apache-2.0 | Featured: strong math/code |
+| [Edge0-8B-A1B](https://huggingface.co/Proairos/Edge0-8B-A1B-preview-AideMemo-GGUF) | 4.82 GB | MoE 8B (A1B) | 8 GB RAM, 5 GB disk | AZ·TR·EN | Apache-2.0 | Featured: 2 GB low-RAM mode |
+| [Qwen3-30B-A3B-abliterated](https://huggingface.co/mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF) | 18.56 GB | MoE 30B (A3B) | 12 GB RAM, 20 GB disk | AZ·TR·RU·EN | Apache-2.0 | Featured: uncensored, workstations only |
+| [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) | 1.12 GB | dense 1.5B | 4 GB RAM, 2 GB disk | AZ·TR·RU·EN | Apache-2.0 | Smallest official model |
+| [Qwen2.5-1.5B-abliterated](https://huggingface.co/mradermacher/Qwen2.5-1.5B-Instruct-abliterated-GGUF) | 0.99 GB | dense 1.5B | 3 GB RAM, 2 GB disk | AZ·TR·RU·EN | Apache-2.0 | Uncensored, weakest devices |
+| [Qwen3-4B-2507-abliterated](https://huggingface.co/mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF) | 2.50 GB | dense 4B | 6 GB RAM, 3 GB disk | AZ·TR·RU·EN | Apache-2.0 | Uncensored, 6–8 GB devices |
+| [Gemma 3 4B abliterated](https://huggingface.co/mradermacher/gemma-3-4b-it-abliterated-GGUF) | 2.49 GB | dense 4B | 4 GB RAM, 3 GB disk | AZ·TR·RU·EN | Gemma Terms | Uncensored, 4 GB+ devices |
+| [Qwen3-8B-abliterated-v2](https://huggingface.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF) | 5.03 GB | dense 8B | 8 GB RAM, 6 GB disk | AZ·TR·RU·EN | Apache-2.0 | Uncensored, strongest dense 8B |
+| [Turkish-Llama-8B-Instruct](https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1-GGUF) | 4.92 GB | dense 8B | 8 GB RAM, 6 GB disk | TR·EN | Llama 3 | Specialised Turkish model |
+| [Fastel LLM 2.3 Lite](https://github.com/randomjs21e/Fastel-LLM/releases/download/v0.3.0/fastellm-2.3-lite-Q4_K_M.gguf) | 1.02 GB | dense 1B | 4 GB RAM, 2 GB disk | AZ·EN·TR | Apache-2.0 | Optional first-party fine-tune (Gemma 3 1B base) |
 
-The app's model folder also auto-adopts any GGUF file copied into it, and the
-device advisor shows whether each curated model will run comfortably, slowly or
-not at all. The 35B tier is listed as upcoming until its engine path lands.
+Recommended pick is device-aware: Android phones prefer dense 4B models unless
+RAM ≥ 12 GB; Windows picks Qwen3-30B-A3B only with ≥ 12 GB RAM and ≥ 20 GB free
+storage, otherwise Edge0-8B-A1B at 8 GB+ RAM, Qwen3-4B at 6 GB+, Gemma 3 4B
+below that. The app's model folder also auto-adopts any GGUF file copied into
+it, and the device advisor shows whether each curated model will run
+comfortably, slowly or not at all.
 
 ---
 
 ## Quick start for users
 
 Run `FastelLLM.exe` from the Windows release bundle. The app scans the device,
-recommends the right model tier (Gemma 3 4B / Edge0-8B-A1B / Edge0-35B-A3B)
-and opens chat, benchmark and settings from a single monochrome window. See
+recommends the right model for your device (from the 12-model curated library,
+including uncensored variants) and opens chat, benchmark and settings from a
+single monochrome window. See
 [docs/USER_GUIDE_AZ.md](docs/USER_GUIDE_AZ.md) for the Azerbaijani user guide
 and [benchmarks/REPORT.md](benchmarks/REPORT.md) for the measured results.
 
@@ -134,4 +151,7 @@ notes, measurements, CLI commands and licensing details.
 
 App code: Apache-2.0. Engine: llama.cpp (MIT), Edge0 runtime pieces
 (Apache-2.0, see `engine/THIRD_PARTY_NOTICES.md`). Models: their own licenses
-(Gemma Terms of Use for Gemma derivatives; Edge0 models Apache-2.0).
+(Gemma Terms of Use for Gemma derivatives; Llama 3 for Turkish-Llama; Apache-2.0
+for Qwen, Edge0 and the Fastel LLM 2.3 Lite fine-tune). Uncensored variants are
+community abliterated derivatives of the base models and remain under the base
+model's license.

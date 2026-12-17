@@ -56,11 +56,18 @@ C ABI without touching the Flutter app.
 - Rebuilt the UI around a clean monochrome black theme: slim sidebar with
   Söhbət / Modellər / Benchmark / Ayarlar, welcome/onboarding device scan,
   GPT-style chat, model cards and a dedicated benchmark tab.
-- **Recommended tiers** (`core/device_advisor.dart`): Gemma 3 4B (small,
-  4 GB RAM+), Edge0-8B-A1B (medium, 8 GB RAM+), Edge0-35B-A3B (large, 12 GB
-  RAM+ / 25 GB storage, marked as upcoming). The app reads RAM, free storage
-  and CPU cores, recommends one tier and explains in plain language which
-  models will run comfortably, slowly or not at all.
+- **Recommended library** (`core/device_advisor.dart`): 12 curated Q4_K_M
+  models — featured Gemma 3 4B (4 GB RAM+), Qwen3-4B-Instruct-2507 (6 GB+),
+  Edge0-8B-A1B (8 GB+, low-RAM MoE) and Qwen3-30B-A3B-abliterated (12 GB+ /
+  20 GB storage); uncensored variants Qwen2.5-1.5B, Qwen3-4B-2507, Gemma 3 4B,
+  Qwen3-8B-abliterated-v2 and Qwen3-30B-A3B; plus Qwen2.5-1.5B-Instruct,
+  Turkish-Llama-8B-Instruct and our optional Fastel LLM 2.3 Lite. The app reads
+  RAM, free storage and CPU cores, recommends one model (Android stays on dense
+  4B unless RAM ≥ 12 GB; Windows only picks the 30B MoE with ≥ 20 GB free) and
+  explains in plain language which models will run comfortably, slowly or not
+  at all. The library has language (AZ/TR/RU/EN), uncensored and device-fit
+  filters, shows Hugging Face repo IDs, and every card reports language,
+  license, size and uncensored/MoE badges.
 - Model cards show size, RAM requirement, estimated tok/s, verdict, and offer
   one-click load or one-click Hugging Face download (resumable). Models already
   in the models folder are listed automatically.

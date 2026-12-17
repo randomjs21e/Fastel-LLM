@@ -27,6 +27,18 @@ const List<_ReferenceRow> _referenceRows = [
   _ReferenceRow('Gemma 3 4B', 'GPU · auto, ctx 8192', '47.4 tok/s', '2.46 GB'),
   _ReferenceRow('Gemma 3 4B', 'CPU · auto', '6.5 tok/s', '2.72 GB'),
   _ReferenceRow('Gemma 3 4B', 'CPU · 2 GB limit (tövbəsiz)', '0.64 tok/s', '2.00 GB'),
+  _ReferenceRow('Qwen2.5-1.5B-Instruct', 'GPU · auto (2 GB)', '43.3 tok/s', '1.06 GB'),
+  _ReferenceRow('Qwen2.5-1.5B-Instruct', 'CPU · auto (2 GB)', '26.9 tok/s', '1.12 GB'),
+  _ReferenceRow('Qwen2.5-1.5B-abliterated', 'GPU · auto (2 GB)', '37.1 tok/s', '1.08 GB'),
+  _ReferenceRow('Qwen2.5-1.5B-abliterated', 'CPU · auto (2 GB)', '26.3 tok/s', '1.12 GB'),
+  _ReferenceRow('Qwen3-4B-Instruct-2507', 'GPU · auto (3.01 GB)', '33.3 tok/s', '1.80 GB'),
+  _ReferenceRow('Qwen3-4B-Instruct-2507', 'CPU · auto (3.01 GB)', '6.5 tok/s', '2.75 GB'),
+  _ReferenceRow('Qwen3-4B-2507-abliterated', 'GPU · auto (3.01 GB)', '34.1 tok/s', '2.47 GB'),
+  _ReferenceRow('Qwen3-4B-2507-abliterated', 'CPU · auto (3.01 GB)', '6.7 tok/s', '2.77 GB'),
+  _ReferenceRow('Gemma 3 4B abliterated', 'GPU · auto (3.17 GB)', '30.9 tok/s', '2.45 GB'),
+  _ReferenceRow('Gemma 3 4B abliterated', 'CPU · auto (3.17 GB)', '6.8 tok/s', '2.74 GB'),
+  _ReferenceRow('Fastel LLM 2.3 Lite', 'GPU · auto (2 GB, EOS*)', '33.2 tok/s', '1.00 GB'),
+  _ReferenceRow('Fastel LLM 2.3 Lite', 'CPU · auto (2 GB, EOS*)', '31.1 tok/s', '1.03 GB'),
 ];
 
 class BenchmarkScreen extends StatefulWidget {
@@ -228,8 +240,11 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
                   const SizedBox(height: 8),
                   Text(
                     'Qeyd: rəqəmlər bu kompüterdə (i7-13620H, 16 GB RAM, RTX 4060 8 GB, '
-                    'Windows) ölçülüb. GPU sətirləri Vulkan ilə, CPU sətirləri CPU ilə '
-                    'ölçülmüşdür. Telefonda və digər cihazlarda sürət fərqli olacaq.',
+                    'Windows) 2 ölçmənin ortalamasıdır; GPU sətirləri Vulkan ilə, CPU '
+                    'sətirləri CPU ilə ölçülmüşdür. 4B modellərdə GPU sürəti uzun '
+                    'işləmədə ±25% dəyişə bilər. * Fastel LLM 2.3 Lite cavabı EOS ilə '
+                    'tez bitir (GPU 30, CPU 42 token). Telefonda və digər cihazlarda '
+                    'sürət fərqli olacaq.',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: FastelPalette.muted,
                       height: 1.45,

@@ -11,15 +11,34 @@ modellər və söhbətlər cihazınızdan çıxmır.
 
 ## 2. Model seçimi
 
-Tətbiqin **Modellər** bölməsində üç pillə göstərilir:
+Tətbiqin **Modellər** bölməsində 12 kurasiyalı model göstərilir. Yuxarıdakı
+filtrlərlə seçim edə bilərsiniz: **Hamısı**, **Sensorsuz**, **Cihazıma uyğun**,
+**AZ**, **TR**, **RU**, **EN**. Hər kartda Hugging Face repo adı, ölçü, dil
+dəstəyi, lisenziya və sizin cihazınız üçün nəticə (məs. “Rahat işləyir”,
+“Yavaş ola bilər”, “Yer çatışmır”) göstərilir.
 
-| Pillə | Model | Ölçü | Kimə uyğundur |
+| Model | Ölçü (Q4_K_M) | Kimə uyğundur | Qeyd |
 |---|---|---|---|
-| Kiçik | Gemma 3 4B | ~2.5 GB | 4 GB RAM-lı telefonlar, zəif kompüterlər |
-| Orta | Edge0-8B-A1B | ~4.5 GiB (4.82 GB onluq) | 8 GB+ RAM-lı telefonlar, 16 GB noutbuklar |
-| Böyük | Edge0-35B-A3B | ~23 GB | 12+ GB RAM və ~25 GB boş yer (hazırlanır) |
+| Gemma 3 4B | 2.49 GB | 4 GB+ RAM | Tövsiyə olunan: zəif cihazlar, 140 dil |
+| Qwen3-4B-Instruct-2507 | 2.50 GB | 6 GB+ RAM | Tövsiyə olunan: riyaziyyat və kod |
+| Edge0-8B-A1B | 4.82 GB | 8 GB+ RAM | Tövsiyə olunan MoE, 2 GB aşağı-RAM rejimi |
+| Qwen3-30B-A3B-abliterated | 18.56 GB | 12 GB+ RAM, 20 GB+ boş yer | Tövsiyə olunan, sensorsuz MoE |
+| Qwen2.5-1.5B-Instruct | 1.12 GB | 4 GB+ RAM | Ən kiçik rəsmi model |
+| Qwen2.5-1.5B-abliterated | 0.99 GB | 3 GB+ RAM | Sensorsuz, çox zəif cihazlar |
+| Qwen3-4B-2507-abliterated | 2.50 GB | 6 GB+ RAM | Sensorsuz 4B |
+| Gemma 3 4B abliterated | 2.49 GB | 4 GB+ RAM | Sensorsuz Gemma |
+| Qwen3-8B-abliterated-v2 | 5.03 GB | 8 GB+ RAM | Sensorsuz güclü 8B |
+| Turkish-Llama-8B-Instruct | 4.92 GB | 8 GB+ RAM | Türk dili üçün xüsusi model |
+| Fastel LLM 2.3 Lite | 1.02 GB | 4 GB+ RAM | Bizim opsional 1B modelimiz |
 
 Qeyd: Edge0-8B model faylı 4.5 GiB (ikilik) ≈ 4.82 GB (onluq) ölçüdədir.
+Bütün modellər Hugging Face-dən (Fastel LLM 2.3 Lite isə GitHub Release-dən)
+yüklənir; linklər kartdakı repo adı əsasında mövcuddur.
+
+Tövsiyə cihaza görə dəyişir: Android telefonlarda 12 GB+ RAM olmadıqca
+4B modellər üstün tutulur; Windows-da 12 GB+ RAM və 20 GB+ boş yer varsa
+Qwen3-30B-A3B, 8 GB+ RAM varsa Edge0-8B-A1B, 6 GB+ varsa Qwen3-4B,
+əks halda Gemma 3 4B təklif olunur.
 
 Sistem cihazınızın RAM-ına və boş yaddaşına baxıb hansı modelin rahat,
 hansının yavaş və ya uyğunsuz olduğunu göstərir.

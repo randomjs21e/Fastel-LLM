@@ -115,11 +115,20 @@ Estimates are ranges (`~6–10 tok/s`) because thermal state and page cache matt
 
 ## 6. Catalog UX rules
 
-1. The default model (`Fastel-4B`) is pinned first with a "Tövsiyə olunur" badge.
-2. Incompatible models are still visible but disabled, with the reason.
-3. A "Nə üçün?" (Why?) sheet explains the estimate in plain language.
-4. Filters: size, quant, language support, MoE, vision, license.
-5. Sort: recommended → best fit → smallest → newest → downloads.
+1. The device-recommended model (see `device_advisor.dart`) is marked with the
+   "TÖVSİYƏ" badge; the recommended pick depends on RAM, free storage and
+   platform (Android stays on dense 4B below 12 GB RAM; Windows only selects the
+   30B MoE with ≥ 12 GB RAM and ≥ 20 GB free storage).
+2. Incompatible models are still visible with a plain-language reason
+   ("Yer çatışmır", "Uyğun deyil", "Yavaş ola bilər").
+3. Every card explains the verdict in plain language and shows size, RAM
+   requirement, estimated tok/s, language codes, license, MoE and "Sensorsuz"
+   badges plus the Hugging Face repo ID.
+4. Filters (v0.3.0): Hamısı, Sensorsuz, Cihazıma uyğun, AZ, TR, RU, EN.
+5. Curated library (v0.3.0): 12 Q4_K_M models — Gemma 3 4B, Qwen3-4B-Instruct-2507,
+   Edge0-8B-A1B, Qwen3-30B-A3B-abliterated, Qwen2.5-1.5B-Instruct and
+   Qwen2.5-1.5B-abliterated, Qwen3-4B-2507-abliterated, Gemma 3 4B abliterated,
+   Qwen3-8B-abliterated-v2, Turkish-Llama-8B-Instruct and Fastel LLM 2.3 Lite.
 6. Never auto-download anything above 500 MB on cellular.
 
 ## 7. Caching

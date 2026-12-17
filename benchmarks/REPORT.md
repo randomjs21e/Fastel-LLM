@@ -1,6 +1,6 @@
 # FastLLM Benchmark Hesabatı
 
-**Tarix:** 16 dekabr 2026  
+**Tarix:** 16–17 dekabr 2026  
 **Cihaz:** Intel Core i7-13620H (10 fiziki nüvə / 16 thread), 16 GB RAM, NVIDIA RTX 4060 Laptop 8 GB (Vulkan), Windows  
 **Mühərrik:** FastelCore v0.3.0 (llama.cpp commit `196ccf4` + Edge0 aşağı-RAM runtime + Vulkan backend)  
 **Metod:** `fastel_cli bench <model> --ctx <N> --tokens 48` (eyni prompt, temperature 0.2, seed 42, 48 token hədəf).  
@@ -79,3 +79,44 @@ Bu rəqəmlər `SABAHIN ALIMLERI/neticeler/edge0-slots-cpu.jsonl` faylından və
 - CPU fallback rəqəmləri də saxlanılıb (GPU olmayan cihazlar üçün).
 - Rəqəmlər cihazdan cihaza dəyişir; telefonlarda daha aşağı olacaq.
 - Xam məlumatlar: `benchmarks/results.csv` (GPU üçün ayrıca xam log faylı saxlanılmayıb).
+
+## 7. Genişləndirilmiş model kitabxanası — yeni modellər (17 dekabr 2026)
+
+6 əlavə model (2 standart, 3 sensorsuz/abliterated, 1 öz modelimiz) eyni metodla
+(`fastel_cli bench <model> --ctx 4096 --tokens 48`, GPU Vulkan avtomatik / CPU
+avtomatik, hər rejimdə 2 ölçmə) yoxlanılıb. Xam nəticələr:
+`benchmarks/extra_models_results.csv`, `benchmarks/raw_extra_models.txt`.
+
+| Model | Rejim | İlk token (ms) | Decode ort. (tok/s) | Aralıq (tok/s) | Pik RSS | Working-set limiti |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen2.5-1.5B-Instruct | GPU · auto | 253 | 43.3 | 41.0–45.6 | 1.06 GB | 2.00 GB |
+| Qwen2.5-1.5B-Instruct | CPU · auto | 1007 | 26.9 | 26.8–27.0 | 1.12 GB | 2.00 GB |
+| Qwen2.5-1.5B-abliterated | GPU · auto | 1848 | 37.1 | 34.0–40.3 | 1.08 GB | 2.00 GB |
+| Qwen2.5-1.5B-abliterated | CPU · auto | 778 | 26.3 | 25.6–26.9 | 1.12 GB | 2.00 GB |
+| Qwen3-4B-Instruct-2507 | GPU · auto | 936 | 33.3 | 29.1–37.6 | 1.80 GB | 3.01 GB |
+| Qwen3-4B-Instruct-2507 | CPU · auto | 2252 | 6.5 | 6.4–6.5 | 2.75 GB | 3.01 GB |
+| Qwen3-4B-2507-abliterated | GPU · auto | 220 | 34.1 | 27.6–40.5 | 2.47 GB | 3.01 GB |
+| Qwen3-4B-2507-abliterated | CPU · auto | 1578 | 6.7 | 6.6–6.9 | 2.77 GB | 3.01 GB |
+| Gemma-3-4B-abliterated | GPU · auto | 368 | 30.9 | 29.8–31.9 | 2.45 GB | 3.17 GB |
+| Gemma-3-4B-abliterated | CPU · auto | 1547 | 6.8 | 6.7–6.8 | 2.74 GB | 3.17 GB |
+| Fastel-LLM-2.3-Lite | GPU · auto | 4713 | 33.2 | 20.6–45.8 | 1.00 GB | 2.00 GB |
+| Fastel-LLM-2.3-Lite | CPU · auto | 1183 | 31.1 | 30.9–31.2 | 1.03 GB | 2.00 GB |
+
+Qeydlər:
+
+- **Sürət:** ən sürətli yeni modellər kiçik 1.5B sinifidir (GPU 37–43 tok/s,
+  CPU 26–27 tok/s). 4B sinfi GPU-da ~31–34 tok/s, CPU-da ~6.5–6.8 tok/s verdi.
+- **GPU dəyişkənliyi:** 4B modellərdə uzun benchmark sessiyası zamanı GPU
+  tezliyi/power throttling səbəbindən təkrar ölçmələr 21.6–45.8 tok/s aralığında
+  dəyişdi (±25%-ə qədər). Cədvəldə ilk 2 ölçmənin ortalaması verilib; əlavə
+  yoxlama `benchmarks/raw_gpu_recheck.txt` faylındadır. Başqa cihazda/soyuq
+  başlanğıcda rəqəmlər daha yüksək ola bilər.
+- **Fastel LLM 2.3 Lite:** cavab EOS ilə tez bitir — GPU-da 30 token, CPU-da 42
+  token (48 əvəzinə), ona görə ilk token gecikməsi və decode rəqəmləri qismən
+  müqayisəsizdir. İlk GPU ölçməsində şader kompilyasiyası 9.2 saniyə çəkib.
+- **Yaddaş:** bütün 4B/1.5B modellər 3.17 GB working-set limiti daxilində
+  qalıb; 1.5B modellər ~1.1 GB RSS ilə 4 GB RAM-lı cihazlara uyğundur.
+- **Hələ yüklənməyən modellər:** Qwen3-8B-abliterated-v2 (5.03 GB),
+  Turkish-Llama-8B-Instruct (4.92 GB) və Qwen3-30B-A3B-abliterated (18.56 GB)
+  kitabxanada HF linkləri ilə var, lakin bu hesabatda ölçülməyib (yaddaş
+  məhdudiyyətinə görə lokal yüklənmədilər).

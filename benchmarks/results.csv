@@ -19,3 +19,15 @@ Gemma 3 4B,CPU,auto cap,auto,8192,6.67,6.54,6.61,6.54,6.67,1454,3.03,3.52 GB,2
 Edge0-8B-A1B,GPU,3 GB cap,3072,4096,37.79,37.10,37.45,37.10,37.79,712,2.95,3.00 GB,2
 Edge0-8B-A1B,CPU,3 GB cap,3072,4096,22.95,25.07,24.01,22.95,25.07,1398,2.92,3.00 GB,2
 Gemma 3 4B,GPU,1.5 GB cap,1536,4096,45.33,42.22,43.77,42.22,45.33,236,1.29,1.50 GB,2
+Qwen2.5-1.5B-abliterated,GPU,auto cap,auto,4096,40.28,33.96,37.12,33.96,40.28,1848,1.08,2.00 GB,2
+Qwen2.5-1.5B-abliterated,CPU,auto cap,auto,4096,25.61,26.90,26.25,25.61,26.90,778,1.12,2.00 GB,2
+Qwen2.5-1.5B-Instruct,GPU,auto cap,auto,4096,45.60,40.97,43.29,40.97,45.60,253,1.06,2.00 GB,2
+Qwen2.5-1.5B-Instruct,CPU,auto cap,auto,4096,27.00,26.83,26.91,26.83,27.00,1006,1.12,2.00 GB,2
+Qwen3-4B-Instruct-2507,GPU,auto cap,auto,4096,37.62,29.06,33.34,29.06,37.62,936,1.80,3.01 GB,2
+Qwen3-4B-Instruct-2507,CPU,auto cap,auto,4096,6.38,6.51,6.45,6.38,6.51,2252,2.75,3.01 GB,2
+Qwen3-4B-2507-abliterated,GPU,auto cap,auto,4096,40.54,27.61,34.08,27.61,40.54,220,2.47,3.01 GB,2
+Qwen3-4B-2507-abliterated,CPU,auto cap,auto,4096,6.56,6.91,6.73,6.56,6.91,1578,2.77,3.01 GB,2
+Gemma-3-4B-abliterated,GPU,auto cap,auto,4096,31.91,29.82,30.87,29.82,31.91,368,2.45,3.17 GB,2
+Gemma-3-4B-abliterated,CPU,auto cap,auto,4096,6.83,6.69,6.76,6.69,6.83,1547,2.74,3.17 GB,2
+Fastel-LLM-2.3-Lite,GPU,"auto cap (EOS, 30/30 tok)",auto,4096,20.56,45.83,33.20,20.56,45.83,4712,0.99,2.00 GB,2
+Fastel-LLM-2.3-Lite,CPU,"auto cap (EOS, 42/42 tok)",auto,4096,30.92,31.24,31.08,30.92,31.24,1183,1.03,2.00 GB,2

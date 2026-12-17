@@ -10,12 +10,45 @@ import '../../core/theme/fastel_theme.dart';
 import '../../core/theme/palette.dart';
 import '../../core/util/format.dart';
 
-/// Model library: device summary, the three recommended tiers, and every
-/// installed GGUF file (including files copied into the models folder by hand).
-class ModelsScreen extends StatelessWidget {
+/// Model library: device summary, language/type filters, recommended cards
+/// (including uncensored variants) and every installed GGUF file.
+class ModelsScreen extends StatefulWidget {
   const ModelsScreen({super.key, this.visible = true});
 
   final bool visible;
+
+  @override
+  State<ModelsScreen> createState() => _ModelsScreenState();
+}
+
+class _ModelsScreenState extends State<ModelsScreen> {
+  String _filter = 'all';
+
+  static const _filters = [
+    ('all', 'Hamısı'),
+    ('uncensored', 'Sensorsuz'),
+    ('fit', 'Cihazıma uyğun'),
+    ('az', 'AZ'),
+    ('tr', 'TR'),
+    ('ru', 'RU'),
+    ('en', 'EN'),
+  ];
+
+  bool _matches(DeviceProfile device, CuratedModel m) {
+    switch (_filter) {
+      case 'uncensored':
+        return m.uncensored;
+      case 'fit':
+        return m.available && DeviceAdvisor.verdictLevel(device, m) != 2;
+      case 'az':
+      case 'tr':
+      case 'ru':
+      case 'en':
+        return m.languages.contains(_filter);
+      default:
+        return true;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +59,9 @@ class ModelsScreen extends StatelessWidget {
     final curatedFiles = kCuratedModels.map((m) => m.fileName).toSet();
     final extra = state.store.models
         .where((m) => !curatedFiles.contains(m.fileName))
+        .toList(growable: false);
+    final models = kCuratedModels
+        .where((m) => _matches(device, m))
         .toList(growable: false);
 
     return Scaffold(
@@ -39,7 +75,7 @@ class ModelsScreen extends StatelessWidget {
                 await AppPaths.openModelsFolder();
               } catch (_) {}
             },
-            icon: const Icon(Icons.folder_open_rounded, size: 18),
+            icon: const Icon(Icons.folder_open_rounded, size: 17),
             label: const Text('Qovluq'),
           ),
           const SizedBox(width: 6),
@@ -54,24 +90,34 @@ class ModelsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _DeviceCard(
-                    device: device,
-                    recommended: recommended,
+                  _DeviceCard(device: device, recommended: recommended),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final f in _filters)
+                        _FilterChip(
+                          label: f.$2,
+                          selected: _filter == f.$1,
+                          onTap: () => setState(() => _filter = f.$1),
+                        ),
+                    ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   Row(
                     children: [
                       Text(
                         'TÖVSİYƏ OLUNAN MODELLƏR',
                         style: theme.textTheme.labelSmall?.copyWith(
-                          letterSpacing: 1.1,
+                          letterSpacing: 1.0,
                           fontWeight: FontWeight.w700,
                           color: FastelPalette.muted,
                         ),
                       ),
                       const Spacer(),
                       Text(
-                        '${DeviceAdvisor.ramGb(device)} GB RAM-a görə',
+                        '${models.length} model · ${DeviceAdvisor.ramGb(device)} GB RAM',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: FastelPalette.muted,
                         ),
@@ -79,32 +125,42 @@ class ModelsScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  for (final model in kCuratedModels) ...[
-                    _TierCard(
-                      model: model,
-                      state: state,
-                      isRecommended: model.fileName == recommended.fileName,
-                    ),
-                    const SizedBox(height: 12),
-                  ],
+                  if (models.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20),
+                      child: Text(
+                        'Bu filtrə uyğun model tapılmadı.',
+                        style: TextStyle(color: FastelPalette.muted, fontSize: 12.5),
+                      ),
+                    )
+                  else
+                    for (final model in models) ...[
+                      _TierCard(
+                        model: model,
+                        state: state,
+                        isRecommended: model.fileName == recommended.fileName,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                   if (extra.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     Text(
                       'DİGƏR QURAŞDIRILMIŞ MODELLƏR',
                       style: theme.textTheme.labelSmall?.copyWith(
-                        letterSpacing: 1.1,
+                        letterSpacing: 1.0,
                         fontWeight: FontWeight.w700,
                         color: FastelPalette.muted,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     for (final model in extra)
                       _InstalledRow(model: model, state: state),
                   ],
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   Text(
                     'Bütün modellər cihazınızda saxlanılır və offline işləyir. '
-                    'Yeni GGUF faylını modellər qovluğuna atsanız, avtomatik görünəcək.',
+                    'Yükləmə Hugging Face-dən (və ya GitHub Release-dən) gedir; '
+                    'yeni GGUF faylını modellər qovluğuna atsanız, avtomatik görünəcək.',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: FastelPalette.muted,
                       height: 1.45,
@@ -120,6 +176,49 @@ class ModelsScreen extends StatelessWidget {
   }
 }
 
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected
+          ? FastelPalette.primary.withValues(alpha: 0.12)
+          : FastelPalette.surface,
+      borderRadius: BorderRadius.circular(7),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(7),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(7),
+            border: Border.all(
+              color: selected ? const Color(0xFF5A5A5A) : FastelPalette.stroke,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected ? FastelPalette.text : FastelPalette.muted,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _DeviceCard extends StatelessWidget {
   const _DeviceCard({required this.device, required this.recommended});
 
@@ -130,39 +229,39 @@ class _DeviceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: FastelPalette.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: FastelPalette.stroke),
       ),
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 38,
+            height: 38,
             decoration: BoxDecoration(
               color: FastelPalette.surfaceHigh,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(9),
               border: Border.all(color: FastelPalette.stroke),
             ),
-            child: const Icon(Icons.laptop_rounded, size: 22),
+            child: const Icon(Icons.laptop_rounded, size: 19),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   DeviceAdvisor.deviceTitle(device),
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 2),
                 Text(
                   DeviceAdvisor.deviceSummary(device),
                   style: theme.textTheme.bodySmall?.copyWith(color: FastelPalette.muted),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 5),
                 Text(
                   'Sizin üçün tövsiyə: ${recommended.title} — '
                   '${DeviceAdvisor.verdictLabel(device, recommended)}',
@@ -184,30 +283,27 @@ class _VerdictPill extends StatelessWidget {
   const _VerdictPill({required this.label, required this.level});
 
   final String label;
-
   /// 0 good, 1 warning, 2 bad, 3 upcoming/unavailable.
   final int level;
 
-  Color get _color => switch (level) {
-        0 => FastelPalette.success,
-        1 => FastelPalette.accent,
-        2 => FastelPalette.danger,
-        _ => FastelPalette.muted,
-      };
-
   @override
   Widget build(BuildContext context) {
-    final color = _color;
+    final color = switch (level) {
+      0 => FastelPalette.success,
+      1 => FastelPalette.accent,
+      2 => FastelPalette.danger,
+      _ => FastelPalette.muted,
+    };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: color.withValues(alpha: 0.40)),
       ),
       child: Text(
         label,
-        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: color),
+        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: color),
       ),
     );
   }
@@ -237,6 +333,13 @@ class _TierCard extends StatelessWidget {
     return task.variant.fileName == model.fileName ? task : null;
   }
 
+  static String _licenseLabel(String license) => switch (license) {
+        'gemma-terms' => 'Gemma Terms',
+        'apache-2.0' => 'Apache-2.0',
+        'llama3' => 'Llama 3',
+        _ => license,
+      };
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -249,14 +352,12 @@ class _TierCard extends StatelessWidget {
     final task = _download;
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: FastelPalette.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: isRecommended
-              ? FastelPalette.primary.withValues(alpha: 0.45)
-              : FastelPalette.stroke,
+          color: isRecommended ? const Color(0xFF5A5A5A) : FastelPalette.stroke,
         ),
       ),
       child: Column(
@@ -266,20 +367,20 @@ class _TierCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 46,
-                height: 46,
+                width: 38,
+                height: 38,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: FastelPalette.surfaceHigh,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(9),
                   border: Border.all(color: FastelPalette.stroke),
                 ),
                 child: Text(
-                  model.tier.substring(0, 1),
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                  model.title.substring(0, 1).toUpperCase(),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 11),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,48 +392,61 @@ class _TierCard extends StatelessWidget {
                             model.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
+                            style: theme.textTheme.titleSmall
+                                ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                         ),
                         if (isRecommended) ...[
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 7),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                             decoration: BoxDecoration(
                               color: FastelPalette.primary.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: BorderRadius.circular(5),
                             ),
                             child: const Text(
                               'TÖVSİYƏ',
-                              style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, letterSpacing: 0.6),
+                              style: TextStyle(
+                                  fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 0.5),
                             ),
                           ),
                         ],
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
                       model.subtitle,
                       style: theme.textTheme.bodySmall?.copyWith(color: FastelPalette.muted),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
+                      spacing: 6,
+                      runSpacing: 5,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         _VerdictPill(label: verdict, level: verdictLevel),
                         _Fact(icon: Icons.memory_rounded, text: model.tier),
-                        _Fact(icon: Icons.sd_storage_outlined, text: '${formatBytes(model.bytes)} disk'),
+                        _Fact(icon: Icons.sd_storage_outlined, text: formatBytes(model.bytes)),
                         _Fact(icon: Icons.speed_rounded, text: '${model.ramGbMin}+ GB RAM'),
                         _Fact(
-                          icon: Icons.auto_graph_rounded,
-                          text: '~${fit.tokensPerSecondMin}–${fit.tokensPerSecondMax} tok/s (təxmini)',
+                          icon: Icons.translate_rounded,
+                          text: model.languages.map((l) => l.toUpperCase()).join(' · '),
                         ),
-                        if (model.isMoe)
-                          const _Fact(icon: Icons.bolt_rounded, text: 'MoE'),
+                        if (model.uncensored)
+                          _Fact(
+                            icon: Icons.lock_open_rounded,
+                            text: 'Sensorsuz',
+                            accent: FastelPalette.accent,
+                          ),
+                        if (model.isMoe) const _Fact(icon: Icons.bolt_rounded, text: 'MoE'),
+                        _Fact(
+                          icon: Icons.balance_rounded,
+                          text: _licenseLabel(model.license),
+                        ),
+                        _Fact(
+                          icon: Icons.auto_graph_rounded,
+                          text: '~${fit.tokensPerSecondMin}–${fit.tokensPerSecondMax} tok/s',
+                        ),
                       ],
                     ),
                   ],
@@ -340,75 +454,75 @@ class _TierCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             DeviceAdvisor.recommendationReason(device, model),
             style: theme.textTheme.bodySmall?.copyWith(
               color: FastelPalette.muted,
-              height: 1.45,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 6),
+          SelectableText(
+            'Hugging Face: ${model.repoId}',
+            style: FastelText.mono.copyWith(
+              fontSize: 10.5,
+              color: const Color(0xFF8A8A8A),
             ),
           ),
           if (task != null && task.state == DownloadState.running) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(value: task.progress, minHeight: 5),
+              borderRadius: BorderRadius.circular(3),
+              child: LinearProgressIndicator(value: task.progress, minHeight: 4),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Row(
               children: [
                 Text(
                   '${(task.progress * 100).round()}% · '
                   '${formatBytes(task.received)} / ${formatBytes(task.total)}',
-                  style: FastelText.mono.copyWith(fontSize: 11, color: FastelPalette.muted),
+                  style: FastelText.mono.copyWith(fontSize: 10.5, color: FastelPalette.muted),
                 ),
                 const Spacer(),
-                TextButton(
-                  onPressed: state.downloads.cancel,
-                  child: const Text('Ləğv et'),
-                ),
+                TextButton(onPressed: state.downloads.cancel, child: const Text('Ləğv et')),
               ],
             ),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Row(
             children: [
               if (installed != null) ...[
                 if (loaded)
                   FilledButton.icon(
                     onPressed: () => state.selectTab(0),
-                    icon: const Icon(Icons.chat_bubble_rounded, size: 17),
+                    icon: const Icon(Icons.chat_bubble_rounded, size: 16),
                     label: const Text('Söhbətə keç'),
                   )
                 else
                   FilledButton.icon(
                     onPressed: () => state.openModel(installed),
-                    icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                    icon: const Icon(Icons.play_arrow_rounded, size: 17),
                     label: const Text('Aç və söhbətə başla'),
                   ),
                 const SizedBox(width: 8),
                 OutlinedButton.icon(
                   onPressed: () => _confirmDelete(context, installed),
-                  icon: const Icon(Icons.delete_outline_rounded, size: 17),
+                  icon: const Icon(Icons.delete_outline_rounded, size: 16),
                   label: const Text('Sil'),
                 ),
               ] else if (!model.available)
-                OutlinedButton(
-                  onPressed: null,
-                  child: const Text('Hazırlanır'),
-                )
+                const OutlinedButton(onPressed: null, child: Text('Hazırlanır'))
               else if (task != null && task.state == DownloadState.failed)
                 FilledButton.icon(
                   onPressed: () => _startDownload(context),
-                  icon: const Icon(Icons.refresh_rounded, size: 17),
+                  icon: const Icon(Icons.refresh_rounded, size: 16),
                   label: const Text('Yenidən yüklə'),
                 )
               else
                 FilledButton.icon(
-                  onPressed: state.downloads.isBusy
-                      ? null
-                      : () => _startDownload(context),
-                  icon: const Icon(Icons.download_rounded, size: 17),
+                  onPressed: state.downloads.isBusy ? null : () => _startDownload(context),
+                  icon: const Icon(Icons.download_rounded, size: 16),
                   label: Text('Yüklə (${formatBytes(model.bytes)})'),
                 ),
               const Spacer(),
@@ -416,7 +530,7 @@ class _TierCard extends StatelessWidget {
                 Text(
                   'Quraşdırılıb',
                   style: FastelText.mono.copyWith(
-                    fontSize: 11,
+                    fontSize: 10.5,
                     color: FastelPalette.success,
                   ),
                 ),
@@ -424,28 +538,19 @@ class _TierCard extends StatelessWidget {
           ),
           if (task != null && task.state == DownloadState.failed)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(top: 6),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(top: 1),
-                    child: Icon(
-                      Icons.error_outline_rounded,
-                      size: 15,
-                      color: FastelPalette.danger,
-                    ),
-                  ),
+                  const Icon(Icons.error_outline_rounded, size: 14, color: FastelPalette.danger),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       _shortError(task.error),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontSize: 11.5,
-                        color: FastelPalette.danger,
-                      ),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(fontSize: 11, color: FastelPalette.danger),
                     ),
                   ),
                 ],
@@ -514,29 +619,32 @@ class _TierCard extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact({required this.icon, required this.text});
+  const _Fact({required this.icon, required this.text, this.accent});
 
   final IconData icon;
   final String text;
+  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
+    final color = accent ?? FastelPalette.muted;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: FastelPalette.surfaceHigh,
-        borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: FastelPalette.stroke),
+        color: accent != null
+            ? accent!.withValues(alpha: 0.10)
+            : FastelPalette.surfaceHigh,
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(
+          color: accent != null ? accent!.withValues(alpha: 0.35) : FastelPalette.stroke,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: FastelPalette.muted),
+          Icon(icon, size: 11, color: color),
           const SizedBox(width: 4),
-          Text(
-            text,
-            style: const TextStyle(fontSize: 10.5, color: FastelPalette.muted),
-          ),
+          Text(text, style: TextStyle(fontSize: 10, color: color)),
         ],
       ),
     );
@@ -554,24 +662,24 @@ class _InstalledRow extends StatelessWidget {
     final theme = Theme.of(context);
     final loaded = state.chat.model?.fileName == model.fileName;
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
       decoration: BoxDecoration(
         color: FastelPalette.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: FastelPalette.stroke),
       ),
       child: Row(
         children: [
           CircleAvatar(
-            radius: 17,
+            radius: 14,
             backgroundColor: FastelPalette.surfaceHigh,
             child: Text(
               model.displayName.isEmpty ? '?' : model.displayName[0].toUpperCase(),
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -580,33 +688,26 @@ class _InstalledRow extends StatelessWidget {
                   model.displayName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                const SizedBox(height: 2),
                 Text(
                   '${model.quant} · ${formatBytes(model.bytes)}'
                   '${model.architecture.isNotEmpty ? ' · ${model.architecture}' : ''}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontSize: 11,
-                    color: FastelPalette.muted,
-                  ),
+                  style: const TextStyle(fontSize: 10.5, color: FastelPalette.muted),
                 ),
               ],
             ),
           ),
           if (loaded)
-            TextButton(
-              onPressed: () => state.selectTab(0),
-              child: const Text('Açıqdır'),
-            )
+            TextButton(onPressed: () => state.selectTab(0), child: const Text('Açıqdır'))
           else
-            TextButton(
-              onPressed: () => state.openModel(model),
-              child: const Text('Aç'),
-            ),
+            TextButton(onPressed: () => state.openModel(model), child: const Text('Aç')),
           IconButton(
             tooltip: 'Sil',
-            iconSize: 18,
+            iconSize: 16,
             onPressed: () async {
               if (state.chat.model?.fileName == model.fileName) {
                 await state.chat.unload();
