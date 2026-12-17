@@ -144,6 +144,8 @@ engine:
   per-layer KV sizing and thinking-off default for low latency.
 * Monochrome Ollama-style desktop UI (default dark).
 
+UI screenshots for presentations/video: [docs/screenshots/](docs/screenshots/).
+
 See [docs/edge0-integration.md](docs/edge0-integration.md) for the research
 notes, measurements, CLI commands and licensing details.
 
