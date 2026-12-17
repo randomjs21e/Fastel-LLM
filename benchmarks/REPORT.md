@@ -259,3 +259,12 @@ Prompt: `"Write a short paragraph about Baku in Azerbaijani."`, `num_ctx=4096`,
    (28.2 tok/s, `num_parallel=1` ilə); köhnə ölçmə fərqli server konfiqurasiyasında
    aparılmışdı. Bu bölmə 7–9-dakı köhnə rəqəmlərlə ziddiyyət təşkil edən yerlərdə
    **cari, vahid metodikalı ölçmə üstün sayılır**.
+9. **Mobil (Android) — bu gün ÖLÇÜLMƏYİB, planlaşdırılıb:** arm64 APK
+   (`dist/Fastel-LLM-Android-v0.3.0-arm64.apk`, CPU backend, big-core threading,
+   default Qwen2.5-1.5B) real cihazda benchmark edilməyib və PocketPal ilə
+   müqayisə rəqəmləri yoxdur. Səbəb: dev kompüterdə Android emulyatoru host
+   ANGLE/D3D11 assert ilə çökür (`StateManager11.cpp:1197 syncState`, 3 fərqli
+   GPU rejimində), telefonun ADB bağlantısı isə bu raundda alınmadı (yalnız MTP).
+   PocketPal v1.25.1 APK (`llama.rn`, llama.cpp b12292, Adreno OpenCL + Hexagon
+   NPU offload) yüklənib, test növbəti raunda qalır. Mobil nəticələr
+   **ölçülmüş deyil, planlaşdırılmış** kimi qəbul edilməlidir.

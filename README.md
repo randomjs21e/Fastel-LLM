@@ -197,6 +197,24 @@ models (1.11–1.39×), is on par with tuned Ollama (1.5B +8–16%, 4B/Gemma ±3
 Edge0 −4%, Lite −8%); CUDA gives no clear win over Vulkan. Full notes:
 [benchmarks/REPORT.md](benchmarks/REPORT.md) section 10.
 
+### Mobile (Android) — status: not benchmarked yet
+
+Mobile support is planned for the next round; **no on-device numbers are
+published yet**:
+
+* The arm64 APK (`dist/Fastel-LLM-Android-v0.3.0-arm64.apk`, CPU backend,
+  big.LITTLE big-core threading, default Qwen2.5-1.5B) builds and is meant for
+  Android phones, but it has not been benchmarked on a real device in this
+  round.
+* PocketPal v1.25.1 (`llama.rn` / llama.cpp b12292, CPU + Adreno OpenCL +
+  Hexagon NPU offload) was downloaded for a side-by-side comparison; the test
+  did not run: the Android emulator on the dev PC crashes in host ANGLE/D3D11
+  (`StateManager11.cpp:1197 syncState`), and phone ADB access was not
+  available.
+* Next round: real-device Fastel vs PocketPal tok/s, then Vulkan/OpenCL
+  backend evaluation for Adreno GPUs. Until then treat mobile results as
+  **planned, not measured**.
+
 ## License
 
 App code: Apache-2.0. Engine: llama.cpp (MIT), Edge0 runtime pieces
