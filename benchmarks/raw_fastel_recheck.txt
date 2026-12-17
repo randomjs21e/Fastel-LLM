@@ -1,0 +1,643 @@
+﻿# Fastel recheck (same day, matched conditions) 2026-12-17T18:42:35.4814381+04:00
+
+=== Qwen2.5-1.5B-Instruct | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 144 ms
+decode            67.76 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 12107
+
+=== Qwen2.5-1.5B-Instruct | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 168 ms
+decode            66.68 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 9485
+
+=== Qwen2.5-1.5B-Instruct | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 625 ms
+decode            23.09 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 9898
+
+=== Qwen2.5-1.5B-Instruct | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 851 ms
+decode            21.64 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 9199
+
+=== Qwen2.5-1.5B-abliterated | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 161 ms
+decode            70.15 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 10465
+
+=== Qwen2.5-1.5B-abliterated | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 139 ms
+decode            68.14 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 9624
+
+=== Qwen2.5-1.5B-abliterated | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 620 ms
+decode            21.27 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 10019
+
+=== Qwen2.5-1.5B-abliterated | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 611 ms
+decode            19.52 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 9787
+
+=== Qwen3-4B-Instruct-2507 | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 231 ms
+decode            47.78 tok/s
+peak rss          2.44 GB
+resident          2.44 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 19992
+
+=== Qwen3-4B-Instruct-2507 | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 177 ms
+decode            49.77 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 14965
+
+=== Qwen3-4B-Instruct-2507 | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1602 ms
+decode            5.93 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 24919
+
+=== Qwen3-4B-Instruct-2507 | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1561 ms
+decode            5.37 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 18454
+
+=== Qwen3-4B-2507-abliterated | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 215 ms
+decode            45.96 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 16706
+
+=== Qwen3-4B-2507-abliterated | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 154 ms
+decode            50.68 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 13615
+
+=== Qwen3-4B-2507-abliterated | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1445 ms
+decode            4.58 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 15889
+
+=== Qwen3-4B-2507-abliterated | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1434 ms
+decode            4.70 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+
+ELAPSED_MS: 19287
+
+=== Gemma-3-4B | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 200 ms
+decode            39.27 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 24780
+
+=== Gemma-3-4B | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 183 ms
+decode            46.01 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 21465
+
+=== Gemma-3-4B | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1719 ms
+decode            5.03 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 26270
+
+=== Gemma-3-4B | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1625 ms
+decode            4.78 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 25278
+
+=== Gemma-3-4B-abliterated | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 234 ms
+decode            44.50 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 24222
+
+=== Gemma-3-4B-abliterated | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 185 ms
+decode            37.01 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 23196
+
+=== Gemma-3-4B-abliterated | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1715 ms
+decode            4.83 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 26849
+
+=== Gemma-3-4B-abliterated | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 1793 ms
+decode            5.06 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+
+ELAPSED_MS: 26037
+
+=== Edge0-8B-A1B | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 773 ms
+decode            34.03 tok/s
+peak rss          1.95 GB
+resident          1.95 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 55272
+
+=== Edge0-8B-A1B | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 834 ms
+decode            38.05 tok/s
+peak rss          1.95 GB
+resident          1.95 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 33736
+
+=== Edge0-8B-A1B | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 2284 ms
+decode            18.61 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 13270
+
+=== Edge0-8B-A1B | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         48 tokens
+time to 1st token 3166 ms
+decode            14.82 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 13083
+
+=== Fastel-LLM-2.3-Lite | GPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         30 tokens
+time to 1st token 185 ms
+decode            58.69 tok/s
+peak rss          995 MB
+resident          995 MB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 20492
+
+=== Fastel-LLM-2.3-Lite | GPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         30 tokens
+time to 1st token 152 ms
+decode            58.82 tok/s
+peak rss          995 MB
+resident          995 MB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 20663
+
+=== Fastel-LLM-2.3-Lite | CPU | run 1 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         42 tokens
+time to 1st token 784 ms
+decode            30.45 tok/s
+peak rss          1.03 GB
+resident          1.03 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 18225
+
+=== Fastel-LLM-2.3-Lite | CPU | run 2 ===
+fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
+At C:\Users\USER\AppData\Local\Temp\opencode\fastel_recheck.ps1:28 char:14
++       $out = & $cli bench $c.path @extra 2>&1
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ggml_vulkan: Found 1 Vulkan devices::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp 
+size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+generated         42 tokens
+time to 1st token 695 ms
+decode            30.20 tok/s
+peak rss          1.03 GB
+resident          1.03 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+
+ELAPSED_MS: 19404
+
+DONE

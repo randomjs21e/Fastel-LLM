@@ -82,40 +82,80 @@ Bu rəqəmlər `SABAHIN ALIMLERI/neticeler/edge0-slots-cpu.jsonl` faylından və
 
 ## 7. Genişləndirilmiş model kitabxanası — yeni modellər (17 dekabr 2026)
 
-6 əlavə model (2 standart, 3 sensorsuz/abliterated, 1 öz modelimiz) eyni metodla
+8 model (6 yeni + Gemma 3 4B və Edge0-8B müqayisə üçün) eyni metodla
 (`fastel_cli bench <model> --ctx 4096 --tokens 48`, GPU Vulkan avtomatik / CPU
-avtomatik, hər rejimdə 2 ölçmə) yoxlanılıb. Xam nəticələr:
-`benchmarks/extra_models_results.csv`, `benchmarks/raw_extra_models.txt`.
+avtomatik, hər rejimdə 2 ölçmə) yoxlanılıb.
+
+İlk keçid (17:48–18:07, `extra_models_results.csv`) fon prosesləri (Roblox,
+Firefox, Windows xidmətləri) səbəbindən aşağı çıxdı: 1.5B GPU 37–43, 4B GPU
+29–38 tok/s. Aşağıdakı cədvəl 18:43–18:53-də eyni şəraitdə təkrarlanan
+ölçmədir (`fastel_recheck_results.csv`, `raw_fastel_recheck.txt`); fərq
+~5–60% arasında dəyişdi, yəni Windows-da fon yükü benchmark nəticələrinə çox
+təsir edir.
 
 | Model | Rejim | İlk token (ms) | Decode ort. (tok/s) | Aralıq (tok/s) | Pik RSS | Working-set limiti |
 |---|---|---:|---:|---:|---:|---:|
-| Qwen2.5-1.5B-Instruct | GPU · auto | 253 | 43.3 | 41.0–45.6 | 1.06 GB | 2.00 GB |
-| Qwen2.5-1.5B-Instruct | CPU · auto | 1007 | 26.9 | 26.8–27.0 | 1.12 GB | 2.00 GB |
-| Qwen2.5-1.5B-abliterated | GPU · auto | 1848 | 37.1 | 34.0–40.3 | 1.08 GB | 2.00 GB |
-| Qwen2.5-1.5B-abliterated | CPU · auto | 778 | 26.3 | 25.6–26.9 | 1.12 GB | 2.00 GB |
-| Qwen3-4B-Instruct-2507 | GPU · auto | 936 | 33.3 | 29.1–37.6 | 1.80 GB | 3.01 GB |
-| Qwen3-4B-Instruct-2507 | CPU · auto | 2252 | 6.5 | 6.4–6.5 | 2.75 GB | 3.01 GB |
-| Qwen3-4B-2507-abliterated | GPU · auto | 220 | 34.1 | 27.6–40.5 | 2.47 GB | 3.01 GB |
-| Qwen3-4B-2507-abliterated | CPU · auto | 1578 | 6.7 | 6.6–6.9 | 2.77 GB | 3.01 GB |
-| Gemma-3-4B-abliterated | GPU · auto | 368 | 30.9 | 29.8–31.9 | 2.45 GB | 3.17 GB |
-| Gemma-3-4B-abliterated | CPU · auto | 1547 | 6.8 | 6.7–6.8 | 2.74 GB | 3.17 GB |
-| Fastel-LLM-2.3-Lite | GPU · auto | 4713 | 33.2 | 20.6–45.8 | 1.00 GB | 2.00 GB |
-| Fastel-LLM-2.3-Lite | CPU · auto | 1183 | 31.1 | 30.9–31.2 | 1.03 GB | 2.00 GB |
+| Qwen2.5-1.5B-Instruct | GPU · auto | 156 | 67.2 | 66.7–67.8 | 1.06 GB | 2.00 GB |
+| Qwen2.5-1.5B-Instruct | CPU · auto | 738 | 22.4 | 21.6–23.1 | 1.12 GB | 2.00 GB |
+| Qwen2.5-1.5B-abliterated | GPU · auto | 150 | 69.2 | 68.1–70.2 | 1.06 GB | 2.00 GB |
+| Qwen2.5-1.5B-abliterated | CPU · auto | 616 | 20.4 | 19.5–21.3 | 1.12 GB | 2.00 GB |
+| Qwen3-4B-Instruct-2507 | GPU · auto | 204 | 48.8 | 47.8–49.8 | 2.47 GB | 3.01 GB |
+| Qwen3-4B-Instruct-2507 | CPU · auto | 1582 | 5.7 | 5.4–5.9 | 2.77 GB | 3.01 GB |
+| Qwen3-4B-2507-abliterated | GPU · auto | 185 | 48.3 | 46.0–50.7 | 2.47 GB | 3.01 GB |
+| Qwen3-4B-2507-abliterated | CPU · auto | 1440 | 4.6 | 4.6–4.7 | 2.77 GB | 3.01 GB |
+| Gemma-3-4B | GPU · auto | 192 | 42.6 | 39.3–46.0 | 2.45 GB | 3.17 GB |
+| Gemma-3-4B | CPU · auto | 1672 | 4.9 | 4.8–5.0 | 2.74 GB | 3.17 GB |
+| Gemma-3-4B-abliterated | GPU · auto | 210 | 40.8 | 37.0–44.5 | 2.45 GB | 3.17 GB |
+| Gemma-3-4B-abliterated | CPU · auto | 1754 | 5.0 | 4.8–5.1 | 2.74 GB | 3.17 GB |
+| Edge0-8B-A1B | GPU · auto (2 GB) | 804 | 36.0 | 34.0–38.1 | 1.95 GB | 2.00 GB |
+| Edge0-8B-A1B | CPU · auto (2 GB) | 2725 | 16.7 | 14.8–18.6 | 2.00 GB | 2.00 GB |
+| Fastel-LLM-2.3-Lite | GPU · auto | 169 | 58.8* | 58.7–58.8 | 1.00 GB | 2.00 GB |
+| Fastel-LLM-2.3-Lite | CPU · auto | 740 | 30.3* | 30.2–30.5 | 1.03 GB | 2.00 GB |
 
-Qeydlər:
+\* Fastel LLM 2.3 Lite cavabı EOS ilə tez bitir — GPU-da 30 token, CPU-da 42
+token (48 əvəzinə).
 
-- **Sürət:** ən sürətli yeni modellər kiçik 1.5B sinifidir (GPU 37–43 tok/s,
-  CPU 26–27 tok/s). 4B sinfi GPU-da ~31–34 tok/s, CPU-da ~6.5–6.8 tok/s verdi.
-- **GPU dəyişkənliyi:** 4B modellərdə uzun benchmark sessiyası zamanı GPU
-  tezliyi/power throttling səbəbindən təkrar ölçmələr 21.6–45.8 tok/s aralığında
-  dəyişdi (±25%-ə qədər). Cədvəldə ilk 2 ölçmənin ortalaması verilib; əlavə
-  yoxlama `benchmarks/raw_gpu_recheck.txt` faylındadır. Başqa cihazda/soyuq
-  başlanğıcda rəqəmlər daha yüksək ola bilər.
-- **Fastel LLM 2.3 Lite:** cavab EOS ilə tez bitir — GPU-da 30 token, CPU-da 42
-  token (48 əvəzinə), ona görə ilk token gecikməsi və decode rəqəmləri qismən
-  müqayisəsizdir. İlk GPU ölçməsində şader kompilyasiyası 9.2 saniyə çəkib.
-- **Yaddaş:** bütün 4B/1.5B modellər 3.17 GB working-set limiti daxilində
-  qalıb; 1.5B modellər ~1.1 GB RSS ilə 4 GB RAM-lı cihazlara uyğundur.
+## 8. Ollama ilə müqayisə (eyni GGUF fayllar, 17 dekabr 2026)
+
+Ollama 0.40.22 (CUDA 13 runner, RTX 4060 Laptop 8 GB) quraşdırılıb, Fastel-in
+yüklədiyi **eyni 8 GGUF faylı** `FROM <gguf>` Modelfile ilə Ollama-ya idxal
+edilib (`fastel-test/*`). Prompt və parametrlər Fastel benchmarkı ilə eynidir:
+`"Write a short paragraph about Baku in Azerbaijani."`, `num_ctx=4096`,
+`num_predict=48`, `temperature=0.2`, `top_k=20`, `top_p=0.9`, `min_p=0.05`,
+`repeat_penalty=1.05`, `seed=42`; GPU üçün `num_gpu=99`, CPU üçün `num_gpu=0`.
+Hər mühitdən əvvəl model boşaldılıb, VRAM yoxlanılıb. Xam nəticələr:
+`benchmarks/ollama_results.csv`, `benchmarks/raw_ollama.txt`.
+
+| Model | Fastel GPU (tok/s) | Ollama GPU (tok/s) | GPU fərqi | Fastel CPU (tok/s) | Ollama CPU (tok/s) | CPU fərqi |
+|---|---:|---:|---|---:|---:|---|
+| Qwen2.5-1.5B-Instruct | 67.2 | 123.7 | Ollama 1.84× | 22.4 | 22.5 | bərabər |
+| Qwen2.5-1.5B-abliterated | 69.2 | 120.7 | Ollama 1.75× | 20.4 | 18.7 | Fastel 1.09× |
+| Qwen3-4B-Instruct-2507 | 48.8 | 55.4 | Ollama 1.14× | 5.7 | 8.0 | Ollama 1.41× |
+| Qwen3-4B-2507-abliterated | 48.3 | 57.4 | Ollama 1.19× | 4.6 | 8.7 | Ollama 1.86× |
+| Gemma-3-4B | 42.6 | 49.4 | Ollama 1.16× | 4.9 | 9.0 | Ollama 1.83× |
+| Gemma-3-4B-abliterated | 40.8 | 51.8 | Ollama 1.27× | 5.0 | 9.1 | Ollama 1.83× |
+| Edge0-8B-A1B | 36.0 | 111.5* | Ollama 3.09× | 16.7 | 8.5 | Fastel 1.96× |
+| Fastel-LLM-2.3-Lite | 58.8* | 78.1* | Ollama 1.33× | 30.3* | 21.6* | Fastel 1.40× |
+
+- **Edge0 (Ollama):** soyuq ilk GPU ölçməsi 2.87 tok/s (12.9 s yüklənmə + 16.7 s
+  ilk eval/kompilyasiya), isti ölçmələr 113.53 və 109.54 tok/s (orta 111.5);
+  Ollama modeli tam GPU-ya yerləşdirir (VRAM 4.81 GB). Fastel isə 2 GB
+  aşağı-RAM rejimində (RSS 1.95 GB) 36.0 tok/s verir — buna görə fərq qismən
+  fərqli yaddaş rejimidir. Fastel `--no-budget` ilə əvvəlki ölçmədə 35.1 tok/s
+  (RSS 4.47 GB) göstərmişdi.
+- **Fastel Lite:** Fastel 30 (GPU) / 42 (CPU) token, Ollama 43 (GPU) / 48, 40
+  (CPU) token yaradıb (hamısı EOS ilə dayanıb); token sayı fərqli olduğu üçün
+  müqayisə təxminidir.
+- **Nəticə:** GPU-da Ollama (CUDA) Fastel-dən (Vulkan) 1.1–1.8× sürətlidir
+  (Edge0-də tam GPU yerləşməsi ilə 3×); CPU-da nəticə qarışıqdır — Ollama 4B
+  modellərdə ~1.4–1.9× sürətli, Fastel isə Edge0 və kiçik 1.5B modellərdə
+  sürətli/ bərabərdir.
+- **Windows sürətləndirməsi:** bu raundda Fastel mühərrikində heç bir
+  optimallaşdırma edilmədi; əvvəlki kimi Vulkan backend istifadə olunur (CUDA
+  backend yoxdur, CUDA Toolkit quraşdırılmayıb). `--kv f16` testi 1.5B modeldə
+  74.9 → 84.9 tok/s (+13%) göstərdi, amma 4B modeldə 50.6 vs 51.8 tok/s
+  (fayda yoxdur), ona görə default dəyişdirilmədi. GPU-da Ollama ilə fərqi
+  bağlamaq üçün əsas yol CUDA backend ilə build etməkdir.
 - **Hələ yüklənməyən modellər:** Qwen3-8B-abliterated-v2 (5.03 GB),
   Turkish-Llama-8B-Instruct (4.92 GB) və Qwen3-30B-A3B-abliterated (18.56 GB)
   kitabxanada HF linkləri ilə var, lakin bu hesabatda ölçülməyib (yaddaş

@@ -147,6 +147,34 @@ engine:
 See [docs/edge0-integration.md](docs/edge0-integration.md) for the research
 notes, measurements, CLI commands and licensing details.
 
+## Benchmarks vs Ollama (Windows, RTX 4060 Laptop 8 GB)
+
+The same 8 GGUF files from the curated library were imported into **Ollama
+0.40.22** (`FROM <gguf>`) and measured with the identical prompt and sampling
+options (ctx 4096, 48 tokens, temp 0.2, top-k 20, top-p 0.9, min-p 0.05,
+repeat penalty 1.05, seed 42). Fastel uses its Vulkan backend; Ollama uses its
+bundled CUDA 13 runner. Full tables and caveats: [benchmarks/REPORT.md](benchmarks/REPORT.md)
+(sections 7–8), raw data in `benchmarks/ollama_results.csv` and
+`benchmarks/fastel_recheck_results.csv`.
+
+| Model | Fastel GPU | Ollama GPU | Fastel CPU | Ollama CPU |
+|---|---:|---:|---:|---:|
+| Qwen2.5-1.5B-Instruct | 67.2 tok/s | 123.7 tok/s | 22.4 tok/s | 22.5 tok/s |
+| Qwen2.5-1.5B-abliterated | 69.2 tok/s | 120.7 tok/s | 20.4 tok/s | 18.7 tok/s |
+| Qwen3-4B-Instruct-2507 | 48.8 tok/s | 55.4 tok/s | 5.7 tok/s | 8.0 tok/s |
+| Qwen3-4B-2507-abliterated | 48.3 tok/s | 57.4 tok/s | 4.6 tok/s | 8.7 tok/s |
+| Gemma 3 4B | 42.6 tok/s | 49.4 tok/s | 4.9 tok/s | 9.0 tok/s |
+| Gemma 3 4B abliterated | 40.8 tok/s | 51.8 tok/s | 5.0 tok/s | 9.1 tok/s |
+| Edge0-8B-A1B | 36.0 tok/s | 111.5 tok/s* | 16.7 tok/s | 8.5 tok/s |
+| Fastel LLM 2.3 Lite | 58.8 tok/s* | 78.1 tok/s* | 30.3 tok/s* | 21.6 tok/s* |
+
+`*` Edge0 in Ollama runs fully on GPU (4.81 GB VRAM; first cold run 2.87 tok/s
+excluded, warm runs 113.5 / 109.5); Fastel keeps its 2 GB low-RAM mode (1.95 GB
+RSS). Fastel Lite stops early on EOS (Fastel 30/42 tokens vs Ollama 43/48–40).
+Background apps (Roblox, browser, Windows services) reduced all numbers by
+30–50%; recheck and raw logs are in `benchmarks/`. There was no Fastel engine
+speedup in the 17 Dec round: GPU is still Vulkan-only (CUDA backend not built).
+
 ## License
 
 App code: Apache-2.0. Engine: llama.cpp (MIT), Edge0 runtime pieces
