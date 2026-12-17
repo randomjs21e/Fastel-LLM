@@ -192,3 +192,70 @@ Hər mühitdən əvvəl model boşaldılıb, VRAM yoxlanılıb. Xam nəticələr
   inteqrasiya real deyil; PocketPal onsuz da llama.cpp + Adreno OpenCL
   istifadə etdiyi üçün MLC-nin qısa müddətdə aydın üstünlük verəcəyi
   sübut deyil.
+
+## 10. Vahid benchmark matrisi — D2 (17 dekabr 2026, 21:12–21:26)
+
+**Metod.** 8 model × 6 mühit × 2 run = **96 ölçmə**, hamısı eyni skriptlə
+(`D:\exp\desktop\work\bench\bench.py`, arxivlər `benchmarks/d2_matrix.csv`,
+`benchmarks/d2_raw_ollama.txt`, `benchmarks/d2_raw_fastel.txt`).
+Prompt: `"Write a short paragraph about Baku in Azerbaijani."`, `num_ctx=4096`,
+`num_predict=48`, `temperature=0.2`, `top_k=20`, `top_p=0.9`, `min_p=0.05`,
+`repeat_penalty=1.05`, `seed=42`.
+
+- **Ollama 0.40.22** (CUDA 13 runner, RTX 4060 8 GB) iki ayrı server kimi işə
+  salındı, hər ikisində `OLLAMA_MODELS=D:\ollama-models`, `OLLAMA_NUM_PARALLEL=1`,
+  `OLLAMA_CONTEXT_LENGTH=4096`:
+  `gpu-default` = flash-attention OFF, KV `f16`; `gpu-tuned` = flash-attention ON,
+  KV `q8_0`. Hər run-dan sonra model boşaldılır (`keep_alive=0`) və `/api/ps` ilə
+  VRAM yoxlanılır (GPU run-larda `size_vram>0`, CPU run-larda `=0` məcburi).
+- **Fastel CLI** `fastel_cli bench <gguf> --ctx 4096 --tokens 48`:
+  `gpu-vulkan` = `build/engine-win-vk/bin/Release/fastel_cli.exe`,
+  `gpu-cuda` = `build/engine-win-cuda/bin/fastel_cli.exe`,
+  `cpu` = Vulkan exe `--cpu` ilə. **Working-set limiti tətbiq edilmədi**
+  (əvvəlki bölmələrdəki 2 GB limitindən fərqli olaraq).
+
+### Decode sürəti (tok/s, 2 run-un ortası; mötərizədə min–maks)
+
+| Model | Fastel Vulkan GPU | Fastel CUDA GPU | Ollama default GPU | Ollama tuned GPU | Ollama CPU | Fastel CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen2.5-1.5B-Instruct | 127.1 (113.5–140.6) | 124.2 (123.6–124.9) | 91.7 (89.4–94.0) | 118.1 (114.8–121.3) | 24.6 | 28.8 |
+| Qwen2.5-1.5B-abliterated | 136.9 (136.2–137.5) | 116.4 (113.4–119.4) | 99.5 (98.9–100.0) | 118.5 (112.2–124.7) | 26.2 | 27.0 |
+| Qwen3-4B-Instruct-2507 | 65.7 (64.5–66.9) | 64.6 (63.5–65.7) | 55.9 (54.8–57.0) | 64.3 (64.2–64.5) | 10.9 | 6.7 |
+| Qwen3-4B-2507-abliterated | 62.8 (60.4–65.2) | 64.2 (63.8–64.6) | 56.7 (56.5–56.9) | 64.9 (63.5–66.2) | 10.8 | 6.9 |
+| Gemma-3-4B | 57.7 (57.4–58.0) | 58.9 (57.1–60.7) | 52.1 (51.9–52.2) | 59.7 (58.0–61.4) | 11.2 | 6.3 |
+| Gemma-3-4B-abliterated | 58.4 (56.7–60.1) | 59.1 (58.8–59.4) | 52.1 (50.7–53.5) | 58.5 (58.2–58.6) | 11.2 | 6.4 |
+| Edge0-8B-A1B | 105.7 (103.2–108.1) | 96.6 (65.2–128.0) | 122.5 (121.6–123.4) | 109.6 (109.2–110.0) | 28.2 | 18.3 |
+| Fastel-LLM-2.3-Lite | 100.1 (98.0–102.3) | 115.9 (112.7–119.0) | 99.8 (94.1–105.5) | 109.4 (109.0–109.8) | 31.9 | 30.9 |
+
+### Əsas nəticələr
+
+1. **Limitsiz Fastel Vulkan Ollama default-u 8 modeldən 7-də üstələyir**
+   (1.11–1.39×); yalnız Edge0-8B-də geri qalır (105.7 vs 122.5, 0.86×).
+2. **Ollama tuned (flash-attention + q8_0 KV) ilə Fastel Vulkan təxminən bərabərdir:**
+   Fastel 1.5B-də 8–16% sürətli, Qwen3-4B / Gemma-3-4B-də ±3% (bərabər),
+   Edge0-də 4% geri, Lite-də 8% geri.
+3. **2 GB working-set limiti əsas sürət itkisi idi** (bölmələr 7–9):
+   limitsiz rejimdə 1.5B 67→127 tok/s (+90%), Edge0 36→106 (+194%),
+   Lite 59→100 (+70%), Qwen3-4B 49→66 (+34%), Gemma 4B 43→58 (+35%).
+   Səbəb: Windows job memory limiti (`SetProcessWorkingSetSizeEx`) mmap
+   səhifələrini məcburi trim edir, decode zamanı ekspertlər diskdən yenidən oxunur.
+4. **Ollama tuning effekti:** 1.5B 91.7→118.1 (+29%), Qwen3-4B +15%, Gemma +15%,
+   Lite +10%; amma **Edge0-də əksinə** 122.5→109.6 (−11%) — flash-attention
+   MoE modeldə ziyan verir.
+5. **CUDA vs Vulkan (Fastel):** 4B/Gemma/1.5B-də fərq yoxdur (1.5B-də Vulkan
+   aralığı 113.5–140.6 CUDA-nın 123.6–124.9 aralığını əhatə edir); Edge0-də CUDA
+   qeyri-sabitdir (128.0 və 65.2), Vulkan sabitdir (103–108); Lite-də CUDA 16%
+   sürətli. Orta hesabla aydın qazanc yoxdur → release Vulkan build ilə qalır
+   (CUDA əlavə ~480 MB DLL tələb edir).
+6. **CPU:** Fastel 1.5B-də 17% sürətli (28.8 vs 24.6), Lite-də bərabər (30.9 vs 31.9);
+   Ollama 4B-də ~1.6×, Gemma-da 1.75×, Edge0-də 1.55× sürətlidir.
+7. **TTFT müqayisəsi birbaşa deyil:** Ollama-nın HTTP TTFT-i model yüklənməsini də
+   əhatə edir (hər run `keep_alive=0` ilə boşaldıldığı üçün 3.5–7 s), Fastel CLI-nin
+   "time to 1st token"-i isə model yükləndikdən sonra ölçülür (45–450 ms).
+   Yüklənmə + generasiya (`total_ms`, orta): Vulkan 10.3 s, CUDA 7.6 s,
+   Ollama default 6.2 s, Ollama tuned 5.9 s, Ollama CPU 7.7 s, Fastel CPU 11.2 s.
+   (Fastel CLI hər çağırışda modeli diskdən yükləyir; tətbiqdə model yaddaşda qalır.)
+8. **Qeyd:** bölmə 8-dəki Ollama CPU Edge0 dəyəri (8.5 tok/s) bu matrisdə təkrarlanmadı
+   (28.2 tok/s, `num_parallel=1` ilə); köhnə ölçmə fərqli server konfiqurasiyasında
+   aparılmışdı. Bu bölmə 7–9-dakı köhnə rəqəmlərlə ziddiyyət təşkil edən yerlərdə
+   **cari, vahid metodikalı ölçmə üstün sayılır**.

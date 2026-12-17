@@ -1,0 +1,88 @@
+| Model | fastel-gpu-vulkan (tok/s) | fastel-gpu-cuda (tok/s) | ollama-cpu (tok/s) | fastel-cpu (tok/s) | ollama-gpu-default (tok/s) | ollama-gpu-tuned (tok/s) |
+|---|---:|---:|---:|---:|---:|---:|
+| qwen25-1.5b-instruct | 127.1 | 124.2 | — | 28.8 | — | — |
+| qwen25-1.5b-abl | 136.9 | 116.4 | — | 27.0 | — | — |
+| qwen3-4b-2507 | 65.7 | 64.6 | — | 6.7 | — | — |
+| qwen3-4b-2507-abl | 62.8 | 64.2 | — | 6.9 | — | — |
+| gemma3-4b | 57.7 | 58.9 | — | 6.3 | — | — |
+| gemma3-4b-abl | 58.4 | 59.1 | — | 6.4 | — | — |
+| edge0-8b | 105.7 | 96.6 | — | 18.3 | — | — |
+| fastellm-2.3-lite | 100.1 | 115.9 | — | 30.9 | — | — |
+| fastel-test/qwen25-1.5b-instruct | — | — | 24.6 | — | 91.7 | 118.1 |
+| fastel-test/qwen25-1.5b-abl | — | — | 26.2 | — | 99.5 | 118.5 |
+| fastel-test/qwen3-4b-2507 | — | — | 10.9 | — | 55.9 | 64.3 |
+| fastel-test/qwen3-4b-2507-abl | — | — | 10.8 | — | 56.7 | 64.9 |
+| fastel-test/gemma3-4b | — | — | 11.2 | — | 52.1 | 59.7 |
+| fastel-test/gemma3-4b-abl | — | — | 11.2 | — | 52.1 | 58.5 |
+| fastel-test/edge0-8b | — | — | 28.2 | — | 122.5 | 109.6 |
+| fastel-test/fastellm-2.3-lite | — | — | 31.9 | — | 99.8 | 109.4 |
+
+TTFT (ms, mean):
+| Model | fastel-gpu-vulkan (ms) | fastel-gpu-cuda (ms) | ollama-cpu (ms) | fastel-cpu (ms) | ollama-gpu-default (ms) | ollama-gpu-tuned (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| qwen25-1.5b-instruct | 47 | 141 | — | 534 | — | — |
+| qwen25-1.5b-abl | 53 | 118 | — | 604 | — | — |
+| qwen3-4b-2507 | 88 | 100 | — | 1356 | — | — |
+| qwen3-4b-2507-abl | 81 | 94 | — | 1320 | — | — |
+| gemma3-4b | 108 | 90 | — | 1682 | — | — |
+| gemma3-4b-abl | 79 | 92 | — | 1590 | — | — |
+| edge0-8b | 450 | 530 | — | 1308 | — | — |
+| fastellm-2.3-lite | 66 | 138 | — | 896 | — | — |
+| fastel-test/qwen25-1.5b-instruct | — | — | 2403 | — | 5149 | 4127 |
+| fastel-test/qwen25-1.5b-abl | — | — | 2593 | — | 4390 | 4203 |
+| fastel-test/qwen3-4b-2507 | — | — | 5729 | — | 5344 | 4947 |
+| fastel-test/qwen3-4b-2507-abl | — | — | 4888 | — | 5273 | 4833 |
+| fastel-test/gemma3-4b | — | — | 4996 | — | 6420 | 5571 |
+| fastel-test/gemma3-4b-abl | — | — | 4876 | — | 5503 | 5359 |
+| fastel-test/edge0-8b | — | — | 9057 | — | 6908 | 6881 |
+| fastel-test/fastellm-2.3-lite | — | — | 3152 | — | 5249 | 6331 |
+
+Detail: engine env model -> runs (decode_tps values), n_tokens, vram
+fastel  gpu-vulkan  qwen25-1.5b-instruct     n=2 tps=['140.56', '113.55'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  qwen25-1.5b-abl          n=2 tps=['136.24', '137.54'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  qwen3-4b-2507            n=2 tps=['66.90', '64.54'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  qwen3-4b-2507-abl        n=2 tps=['65.15', '60.44'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  gemma3-4b                n=2 tps=['57.38', '58.05'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  gemma3-4b-abl            n=2 tps=['60.11', '56.73'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  edge0-8b                 n=2 tps=['108.14', '103.21'] tok=['48', '48'] vram=
+fastel  gpu-vulkan  fastellm-2.3-lite        n=2 tps=['97.98', '102.30'] tok=['30', '30'] vram=
+fastel  gpu-cuda    qwen25-1.5b-instruct     n=2 tps=['124.90', '123.58'] tok=['48', '48'] vram=
+fastel  gpu-cuda    qwen25-1.5b-abl          n=2 tps=['113.39', '119.43'] tok=['48', '48'] vram=
+fastel  gpu-cuda    qwen3-4b-2507            n=2 tps=['65.69', '63.53'] tok=['48', '48'] vram=
+fastel  gpu-cuda    qwen3-4b-2507-abl        n=2 tps=['63.80', '64.56'] tok=['48', '48'] vram=
+fastel  gpu-cuda    gemma3-4b                n=2 tps=['60.72', '57.10'] tok=['48', '48'] vram=
+fastel  gpu-cuda    gemma3-4b-abl            n=2 tps=['58.83', '59.40'] tok=['48', '48'] vram=
+fastel  gpu-cuda    edge0-8b                 n=2 tps=['128.03', '65.20'] tok=['48', '48'] vram=
+fastel  gpu-cuda    fastellm-2.3-lite        n=2 tps=['112.74', '119.01'] tok=['30', '30'] vram=
+ollama  cpu         fastel-test/qwen25-1.5b-instruct n=2 tps=['24.64', '24.57'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/qwen25-1.5b-abl n=2 tps=['26.56', '25.8'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/qwen3-4b-2507 n=2 tps=['11.16', '10.58'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/qwen3-4b-2507-abl n=2 tps=['10.81', '10.88'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/gemma3-4b    n=2 tps=['11.04', '11.31'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/gemma3-4b-abl n=2 tps=['11.22', '11.2'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/edge0-8b     n=2 tps=['27.62', '28.85'] tok=['48', '48'] vram=0
+ollama  cpu         fastel-test/fastellm-2.3-lite n=2 tps=['31.04', '32.67'] tok=['36', '36'] vram=0
+fastel  cpu         qwen25-1.5b-instruct     n=2 tps=['28.74', '28.91'] tok=['48', '48'] vram=
+fastel  cpu         qwen25-1.5b-abl          n=2 tps=['25.68', '28.28'] tok=['48', '48'] vram=
+fastel  cpu         qwen3-4b-2507            n=2 tps=['6.69', '6.76'] tok=['48', '48'] vram=
+fastel  cpu         qwen3-4b-2507-abl        n=2 tps=['6.49', '7.33'] tok=['48', '48'] vram=
+fastel  cpu         gemma3-4b                n=2 tps=['6.23', '6.35'] tok=['48', '48'] vram=
+fastel  cpu         gemma3-4b-abl            n=2 tps=['6.49', '6.31'] tok=['48', '48'] vram=
+fastel  cpu         edge0-8b                 n=2 tps=['18.83', '17.73'] tok=['48', '48'] vram=
+fastel  cpu         fastellm-2.3-lite        n=2 tps=['30.00', '31.73'] tok=['42', '42'] vram=
+ollama  gpu-default fastel-test/qwen25-1.5b-instruct n=2 tps=['89.43', '93.97'] tok=['48', '48'] vram=1220238376
+ollama  gpu-default fastel-test/qwen25-1.5b-abl n=2 tps=['98.9', '100.03'] tok=['48', '48'] vram=1220238376
+ollama  gpu-default fastel-test/qwen3-4b-2507 n=2 tps=['54.77', '57.0'] tok=['48', '48'] vram=3405690961
+ollama  gpu-default fastel-test/qwen3-4b-2507-abl n=2 tps=['56.85', '56.45'] tok=['48', '48'] vram=3405690961
+ollama  gpu-default fastel-test/gemma3-4b    n=2 tps=['51.93', '52.2'] tok=['48', '48'] vram=2774878125
+ollama  gpu-default fastel-test/gemma3-4b-abl n=2 tps=['50.68', '53.5'] tok=['48', '48'] vram=2774878125
+ollama  gpu-default fastel-test/edge0-8b     n=2 tps=['121.59', '123.39'] tok=['48', '48'] vram=4927237651
+ollama  gpu-default fastel-test/fastellm-2.3-lite n=2 tps=['94.12', '105.51'] tok=['43', '43'] vram=889517506
+ollama  gpu-tuned   fastel-test/qwen25-1.5b-instruct n=2 tps=['121.31', '114.82'] tok=['48', '48'] vram=1116649552
+ollama  gpu-tuned   fastel-test/qwen25-1.5b-abl n=2 tps=['124.73', '112.21'] tok=['48', '48'] vram=1116649552
+ollama  gpu-tuned   fastel-test/qwen3-4b-2507 n=2 tps=['64.25', '64.45'] tok=['48', '48'] vram=2905320979
+ollama  gpu-tuned   fastel-test/qwen3-4b-2507-abl n=2 tps=['66.21', '63.51'] tok=['48', '48'] vram=2905320979
+ollama  gpu-tuned   fastel-test/gemma3-4b    n=2 tps=['58.0', '61.36'] tok=['48', '48'] vram=2678031645
+ollama  gpu-tuned   fastel-test/gemma3-4b-abl n=2 tps=['58.25', '58.65'] tok=['48', '48'] vram=2678031645
+ollama  gpu-tuned   fastel-test/edge0-8b     n=2 tps=['110.0', '109.19'] tok=['48', '48'] vram=4809209935
+ollama  gpu-tuned   fastel-test/fastellm-2.3-lite n=2 tps=['108.96', '109.81'] tok=['43', '43'] vram=875141528

@@ -1,0 +1,528 @@
+=== fastel gpu-vulkan qwen25-1.5b-instruct run1 exit=0 wall_ms=5819.7 ===
+generated         48 tokens
+time to 1st token 45 ms
+decode            140.56 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen25-1.5b-instruct run2 exit=0 wall_ms=5297.3 ===
+generated         48 tokens
+time to 1st token 49 ms
+decode            113.55 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen25-1.5b-abl run1 exit=0 wall_ms=6117.0 ===
+generated         48 tokens
+time to 1st token 59 ms
+decode            136.24 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen25-1.5b-abl run2 exit=0 wall_ms=5797.0 ===
+generated         48 tokens
+time to 1st token 47 ms
+decode            137.54 tok/s
+peak rss          1.06 GB
+resident          1.06 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen3-4b-2507 run1 exit=0 wall_ms=11029.7 ===
+generated         48 tokens
+time to 1st token 111 ms
+decode            66.90 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen3-4b-2507 run2 exit=0 wall_ms=8480.9 ===
+generated         48 tokens
+time to 1st token 65 ms
+decode            64.54 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen3-4b-2507-abl run1 exit=0 wall_ms=11011.3 ===
+generated         48 tokens
+time to 1st token 92 ms
+decode            65.15 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan qwen3-4b-2507-abl run2 exit=0 wall_ms=8928.4 ===
+generated         48 tokens
+time to 1st token 70 ms
+decode            60.44 tok/s
+peak rss          2.47 GB
+resident          2.47 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan gemma3-4b run1 exit=0 wall_ms=13154.5 ===
+generated         48 tokens
+time to 1st token 141 ms
+decode            57.38 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan gemma3-4b run2 exit=0 wall_ms=9723.0 ===
+generated         48 tokens
+time to 1st token 76 ms
+decode            58.05 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan gemma3-4b-abl run1 exit=0 wall_ms=11576.0 ===
+generated         48 tokens
+time to 1st token 91 ms
+decode            60.11 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan gemma3-4b-abl run2 exit=0 wall_ms=9709.5 ===
+generated         48 tokens
+time to 1st token 67 ms
+decode            56.73 tok/s
+peak rss          2.45 GB
+resident          2.45 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan edge0-8b run1 exit=0 wall_ms=17939.2 ===
+generated         48 tokens
+time to 1st token 448 ms
+decode            108.14 tok/s
+peak rss          1.95 GB
+resident          1.95 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan edge0-8b run2 exit=0 wall_ms=22240.5 ===
+generated         48 tokens
+time to 1st token 453 ms
+decode            103.21 tok/s
+peak rss          1.95 GB
+resident          1.95 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan fastellm-2.3-lite run1 exit=0 wall_ms=9420.3 ===
+generated         30 tokens
+time to 1st token 71 ms
+decode            97.98 tok/s
+peak rss          995 MB
+resident          995 MB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-vulkan fastellm-2.3-lite run2 exit=0 wall_ms=9125.5 ===
+generated         30 tokens
+time to 1st token 61 ms
+decode            102.30 tok/s
+peak rss          995 MB
+resident          995 MB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel gpu-cuda qwen25-1.5b-instruct run1 exit=0 wall_ms=9819.6 ===
+generated         48 tokens
+time to 1st token 165 ms
+decode            124.90 tok/s
+peak rss          1.35 GB
+resident          1.35 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen25-1.5b-instruct run2 exit=0 wall_ms=4605.7 ===
+generated         48 tokens
+time to 1st token 117 ms
+decode            123.58 tok/s
+peak rss          1.35 GB
+resident          1.35 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen25-1.5b-abl run1 exit=0 wall_ms=5078.1 ===
+generated         48 tokens
+time to 1st token 137 ms
+decode            113.39 tok/s
+peak rss          1.35 GB
+resident          1.35 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen25-1.5b-abl run2 exit=0 wall_ms=4662.2 ===
+generated         48 tokens
+time to 1st token 100 ms
+decode            119.43 tok/s
+peak rss          1.35 GB
+resident          1.35 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen3-4b-2507 run1 exit=0 wall_ms=6564.9 ===
+generated         48 tokens
+time to 1st token 107 ms
+decode            65.69 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen3-4b-2507 run2 exit=0 wall_ms=6072.6 ===
+generated         48 tokens
+time to 1st token 94 ms
+decode            63.53 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen3-4b-2507-abl run1 exit=0 wall_ms=6533.7 ===
+generated         48 tokens
+time to 1st token 102 ms
+decode            63.80 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda qwen3-4b-2507-abl run2 exit=0 wall_ms=6302.0 ===
+generated         48 tokens
+time to 1st token 87 ms
+decode            64.56 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda gemma3-4b run1 exit=0 wall_ms=8280.9 ===
+generated         48 tokens
+time to 1st token 97 ms
+decode            60.72 tok/s
+peak rss          2.72 GB
+resident          2.72 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda gemma3-4b run2 exit=0 wall_ms=8033.3 ===
+generated         48 tokens
+time to 1st token 84 ms
+decode            57.10 tok/s
+peak rss          2.72 GB
+resident          2.72 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda gemma3-4b-abl run1 exit=0 wall_ms=8100.0 ===
+generated         48 tokens
+time to 1st token 89 ms
+decode            58.83 tok/s
+peak rss          2.72 GB
+resident          2.72 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda gemma3-4b-abl run2 exit=0 wall_ms=7719.2 ===
+generated         48 tokens
+time to 1st token 95 ms
+decode            59.40 tok/s
+peak rss          2.72 GB
+resident          2.72 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda edge0-8b run1 exit=0 wall_ms=10157.6 ===
+generated         48 tokens
+time to 1st token 439 ms
+decode            128.03 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda edge0-8b run2 exit=0 wall_ms=14106.0 ===
+generated         48 tokens
+time to 1st token 621 ms
+decode            65.20 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda fastellm-2.3-lite run1 exit=0 wall_ms=7646.8 ===
+generated         30 tokens
+time to 1st token 138 ms
+decode            112.74 tok/s
+peak rss          1.27 GB
+resident          1.27 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel gpu-cuda fastellm-2.3-lite run2 exit=0 wall_ms=8028.3 ===
+generated         30 tokens
+time to 1st token 138 ms
+decode            119.01 tok/s
+peak rss          1.27 GB
+resident          1.27 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+
+=== fastel cpu qwen25-1.5b-instruct run1 exit=0 wall_ms=6668.6 ===
+generated         48 tokens
+time to 1st token 573 ms
+decode            28.74 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen25-1.5b-instruct run2 exit=0 wall_ms=5940.3 ===
+generated         48 tokens
+time to 1st token 496 ms
+decode            28.91 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen25-1.5b-abl run1 exit=0 wall_ms=6670.8 ===
+generated         48 tokens
+time to 1st token 702 ms
+decode            25.68 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen25-1.5b-abl run2 exit=0 wall_ms=6035.1 ===
+generated         48 tokens
+time to 1st token 505 ms
+decode            28.28 tok/s
+peak rss          1.12 GB
+resident          1.12 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen3-4b-2507 run1 exit=0 wall_ms=13367.7 ===
+generated         48 tokens
+time to 1st token 1459 ms
+decode            6.69 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen3-4b-2507 run2 exit=0 wall_ms=12714.1 ===
+generated         48 tokens
+time to 1st token 1252 ms
+decode            6.76 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen3-4b-2507-abl run1 exit=0 wall_ms=13937.8 ===
+generated         48 tokens
+time to 1st token 1482 ms
+decode            6.49 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu qwen3-4b-2507-abl run2 exit=0 wall_ms=12185.1 ===
+generated         48 tokens
+time to 1st token 1158 ms
+decode            7.33 tok/s
+peak rss          2.77 GB
+resident          2.77 GB
+hot pool          0 MB
+working-set cap   3.01 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu gemma3-4b run1 exit=0 wall_ms=16693.1 ===
+generated         48 tokens
+time to 1st token 1895 ms
+decode            6.23 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu gemma3-4b run2 exit=0 wall_ms=15114.9 ===
+generated         48 tokens
+time to 1st token 1469 ms
+decode            6.35 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu gemma3-4b-abl run1 exit=0 wall_ms=16712.3 ===
+generated         48 tokens
+time to 1st token 1757 ms
+decode            6.49 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu gemma3-4b-abl run2 exit=0 wall_ms=15949.6 ===
+generated         48 tokens
+time to 1st token 1424 ms
+decode            6.31 tok/s
+peak rss          2.74 GB
+resident          2.74 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu edge0-8b run1 exit=0 wall_ms=9910.7 ===
+generated         48 tokens
+time to 1st token 1400 ms
+decode            18.83 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu edge0-8b run2 exit=0 wall_ms=7956.3 ===
+generated         48 tokens
+time to 1st token 1217 ms
+decode            17.73 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu fastellm-2.3-lite run1 exit=0 wall_ms=10549.8 ===
+generated         42 tokens
+time to 1st token 1087 ms
+decode            30.00 tok/s
+peak rss          1.03 GB
+resident          1.03 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+
+=== fastel cpu fastellm-2.3-lite run2 exit=0 wall_ms=9014.6 ===
+generated         42 tokens
+time to 1st token 706 ms
+decode            31.73 tok/s
+peak rss          1.03 GB
+resident          1.03 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 1 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+

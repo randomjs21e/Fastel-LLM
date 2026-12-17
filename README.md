@@ -172,8 +172,30 @@ bundled CUDA 13 runner. Full tables and caveats: [benchmarks/REPORT.md](benchmar
 excluded, warm runs 113.5 / 109.5); Fastel keeps its 2 GB low-RAM mode (1.95 GB
 RSS). Fastel Lite stops early on EOS (Fastel 30/42 tokens vs Ollama 43/48–40).
 Background apps (Roblox, browser, Windows services) reduced all numbers by
-30–50%; recheck and raw logs are in `benchmarks/`. There was no Fastel engine
-speedup in the 17 Dec round: GPU is still Vulkan-only (CUDA backend not built).
+30–50%; recheck and raw logs are in `benchmarks/`.
+
+### Unified matrix (17 Dec, evening) — uncapped
+
+The table above measured Fastel with its 2 GB working-set cap. In the unified
+D2 matrix (8 models × 6 environments × 2 runs = 96 runs, same prompt/options,
+`benchmarks/d2_matrix.csv`) the cap was removed for Fastel and Ollama was run
+in two server configurations (default: FA off + f16 KV; tuned: FA on + q8_0 KV):
+
+| Model | Fastel Vulkan | Ollama default | Ollama tuned | Ollama CPU | Fastel CPU |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-1.5B-Instruct | 127.1 | 91.7 | 118.1 | 24.6 | 28.8 |
+| Qwen2.5-1.5B-abliterated | 136.9 | 99.5 | 118.5 | 26.2 | 27.0 |
+| Qwen3-4B-Instruct-2507 | 65.7 | 55.9 | 64.3 | 10.9 | 6.7 |
+| Qwen3-4B-2507-abliterated | 62.8 | 56.7 | 64.9 | 10.8 | 6.9 |
+| Gemma-3-4B | 57.7 | 52.1 | 59.7 | 11.2 | 6.3 |
+| Gemma-3-4B-abliterated | 58.4 | 52.1 | 58.5 | 11.2 | 6.4 |
+| Edge0-8B-A1B | 105.7 | 122.5 | 109.6 | 28.2 | 18.3 |
+| Fastel-LLM-2.3-Lite | 100.1 | 99.8 | 109.4 | 31.9 | 30.9 |
+
+*Tok/s, 2-run mean.* Without the cap Fastel Vulkan beats Ollama default on 7/8
+models (1.11–1.39×), is on par with tuned Ollama (1.5B +8–16%, 4B/Gemma ±3%,
+Edge0 −4%, Lite −8%); CUDA gives no clear win over Vulkan. Full notes:
+[benchmarks/REPORT.md](benchmarks/REPORT.md) section 10.
 
 ## License
 
