@@ -1,0 +1,119 @@
+Fastel LLM — Source-Available, Testing and Evaluation Only License
+Version 1.0 (2026-12-27)
+
+Copyright (c) 2026 Fastel Project and its contributors. All rights reserved.
+
+This software was originally intended to remain proprietary. It is made public
+exclusively so that hackathon judges, organizers and other reviewers can inspect
+the source code and independently test and verify its functionality, benchmarks
+and published results.
+
+===============================================================================
+ENGLISH TERMS
+===============================================================================
+
+1. GRANT OF LIMITED PERMISSION (TESTING ONLY)
+Subject to all terms of this license, the copyright holder grants you a
+non-exclusive, non-transferable, revocable, royalty-free, limited permission to:
+  a) Read, view and inspect the source code and documentation in this repository.
+  b) Download or clone a local copy solely to build, run and test the software,
+     and to reproduce, benchmark or otherwise verify the claims and results
+     published by the Fastel Project.
+  c) Use GitHub's built-in Fork button on the GitHub platform solely to the extent
+     required by the GitHub Terms of Service, provided the forked copy is used
+     only for the testing and evaluation purposes stated above.
+
+2. PROHIBITIONS (STRICTLY FORBIDDEN WITHOUT PRIOR WRITTEN CONSENT)
+You may NOT:
+  a) Publish, redistribute, re-host, mirror, upload or make available the software
+     or any substantial portion of it to any third party or on any public or
+     private repository, website, archive, package registry, storage service or
+     messaging channel (other than a private GitHub fork kept solely for testing).
+  b) Copy, extract, adapt, port or incorporate the code (in whole or in part),
+     model weights, fine-tuning adapters, datasets or scripts, architecture
+     modifications, or substantial ideas/code structures into any other project,
+     product, application, service, model or hackathon competition entry.
+  c) Distribute, share or publish any modified version, derivative work, patch
+     set or reverse-engineered version of the software.
+  d) Use the software (or any part of it) for any commercial or monetized purpose,
+     including selling copies, offering paid or hosted services, SaaS, or
+     integrating it into commercial products or internal business workflows.
+  e) Use the software for production, day-to-day personal productivity or any
+     purpose other than testing, benchmarking and evaluation of this project.
+  f) Remove, alter or obscure any copyright notice, license notice or attribution.
+  g) Use the name "Fastel", "Fastel LLM" or logos to endorse or imply affiliation
+     of a third-party project or derivative work.
+
+3. NO IMPLIED RIGHTS
+No rights are granted by implication, estoppel or otherwise. Any use outside the
+scope of Section 1 automatically terminates your permission under this license.
+Ownership of all intellectual property rights remains exclusively with the
+copyright holder.
+
+4. THIRD-PARTY COMPONENTS
+This license applies to the original source code and materials authored by the
+Fastel Project in this repository. Third-party components (for example, llama.cpp
+under the MIT License and Qwen base models under the Apache-2.0 License, as well as
+datasets subject to their own terms) remain governed by their respective original
+licenses. This license does not limit rights that a third party grants you directly
+to their own separate components, but any original modifications, integration
+layers, runtime code and materials of the Fastel Project remain fully covered here.
+
+5. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+To request written permission for uses beyond testing and evaluation, contact
+the repository owner via GitHub: https://github.com/randomjs21e/Fastel-LLM
+
+===============================================================================
+AZƏRBAYCAN DİLİNDƏ MƏZMUN (EYNİ ŞƏRTLƏR)
+===============================================================================
+
+Bu layihə əvvəlcə bağlı (proprietar) olaraq qalmaq niyyətində idi. Kod yalnız
+hakaton münsiflərinin, təşkilatçıların və digər baxışçıların mənbəyə baxa və layihənin
+funksionallığını, sürət nəticələrini və məlumatlarının doğruluğunu müstəqil test
+edə bilməsi üçün ictimai (public) edilmişdir.
+
+1. VERİLƏN MƏHDUD İCAZƏ — YALNIZ TEST VƏ QİYMƏTLƏNDİRMƏ
+   - Bu repozitoriyadakı mənbə koduna və sənədlərə baxmaq və onları oxumaq.
+   - Yalnız bu proqramı qurmaq, işlətmək, test etmək, eləcə də Fastel layihəsinin
+     dərc etdiyi sürət və funksional nəticələri yenidən yoxlamaq məqsədilə yerli
+     kompüterə yükləmək (clone/download).
+   - GitHub xidmət şərtlərinin tələb etdiyi qədər GitHub daxilində Fork etmək —
+     şərtilə ki, fork yalnız yuxarıdakı test və qiymətləndirmə məqsədilə istifadə olunur.
+
+2. QADAĞANLAR — YAZILI İCAZƏ OLMASDAN KƏSKİN QADAĞANDIR
+   - Kodun tamamını və ya onun bir hissəsini başqa repozitoriyada, saytda, arxivdə,
+     paket rejistrində, messencer və ya digər vasitələrlə paylaşmaq, yenidən
+     yayımlamaq, kopyalayıb üçüncü şəxslərə vermək.
+   - Kodu (tam və ya hissə-hissə), model çəkilərini, LoRA adapterlərini, datasetləri
+     və ya skriptləri başqa layihəyə, məhsula, tətbiqə, servisə, modelə və ya başqa
+     müsabiqə işinə köçürmək və ya birləşdirmək.
+   - Dəyişdirilmiş versiyaları, törəmə işləri və ya yamaları paylaşmaq və yaymaq.
+   - Proqramı hər hansı kommersiya və ya gəlir əldə etmə məqsədilə istifadə etmək
+     (satmaq, pullu xidmət/SaaS göstərmək, kommersiya məhsuluna və ya biznes iş
+     prosesinə inteqrasiya etmək).
+   - Test və sınaqdan əlavə, real gündəlik istifadə və ya istehsalat (production)
+     məqsədilə istifadə etmək.
+   - Müəllif hüquqları və lisenziya qeydlərini silmək və ya dəyişmək.
+   - "Fastel" adından və loqotipindən üçüncü tərəf layihəsinin adından və ya onunla
+     əlaqəni təsdiqləmək üçün istifadə etmək.
+
+3. İCAZƏNİN DAYANMASI VƏ ÜÇÜNCÜ TƏRƏF KOMPONENTLƏR
+   1-ci bölmədə nəzərdə tutulmayan istifadə bu icazəni avtomatik ləğv edir. Bütün
+   hüquqlar müəllifdə qalır. Bu lisenziya yalnız Fastel layihəsinin orijinal kodu və
+   materiallarına şamildir; üçüncü tərəf komponentlər (məsələn, MIT lisenziyalı
+   llama.cpp, Apache-2.0 lisenziyalı Qwen baza modelləri və öz şərtləri olan
+   datasetlər) öz orijinal lisenziyaları ilə idarə olunur — lakin Fastel layihəsinin
+   onlara etdiyi orijinal dəyişikliklər, inteqrasiya və mühərrik kodu bu lisenziya
+   ilə qorunur.
+
+4. ZƏMANƏT VERİLMİR
+   Proqram təminatı "olduğu kimi" verilir, heç bir açıq və ya ziddiyyətli zəmanət
+   olmadan. Müəlliflər proqramdan istifadə nəticəsində yaranan zərərlərə görə
+   məsuliyyət daşımır.
+
+Hər iki mətn eyni şərtləri ifadə edir. Bu fayldakı ingiliscə və azərbaycanca
+mətinlərdən birində şübhəli fərq yarandıqda ingiliscə mətn əsas götürülür.
