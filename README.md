@@ -1,5 +1,10 @@
 # Fastel LLM
 
+> **License (Source-Available — Testing Only):** Public for hackathon judging, code review and independent testing only. Downloading and running to test/verify results is allowed; redistributing, publishing, copying into other projects, or commercial use is prohibited without written permission. See [LICENSE](LICENSE).
+>
+> **Lisenziya:** Kompüterə yükləyib test etmək və nəticələrin doğruluğunu yoxlamaq olar; paylaşmaq, yayımlamaq, kopyalayıb başqa layihədə və ya kommersiya məqsədilə istifadə etmək qadağandır. Bax: [LICENSE](LICENSE).
+
+
 **Local AI that fits in your pocket — and on your desk.**
 
 Fastel LLM is a cross-platform on-device LLM app for **Android, Windows, macOS and Linux**.
