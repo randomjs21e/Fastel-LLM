@@ -62,7 +62,7 @@ Assistant: Bakı.''';
         themeMode: ThemeMode.dark,
         threads: 0,
         contextLength: 0,
-        kvType: KvType.q8_0,
+        kvType: KvType.auto,
         memoryBudgetMb: 0,
         temperature: 0.7,
         showExperimental: false,

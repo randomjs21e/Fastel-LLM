@@ -41,13 +41,16 @@ class EngineConfig {
     this.useMmap = true,
     this.useMlock = false,
     this.flashAttention,
-    this.kvType = KvType.q8_0,
+    this.kvType = KvType.auto,
     this.cpuMoeLayers = -1,
     this.seed = -1,
     this.hotExpertBytes = 0,
     this.memoryBudgetMb = 0,
     this.reuseCache = true,
     this.thinking = 0,
+    this.moeCacheMb = 0,
+    this.moeCacheCpuShare = 0.0,
+    this.specNgram = 4,
   });
 
   /// 0 = physical cores - 1.
@@ -77,7 +80,7 @@ class EngineConfig {
   /// Tier-1 expert budget in bytes; 0 = auto.
   final int hotExpertBytes;
 
-  /// Edge0 working-set cap in MB: 0 = auto, -1 = off, N = MB.
+  /// Working-set cap in MB: 0 = auto (off unless extreme RAM pressure), -1 = off, N = MB.
   final int memoryBudgetMb;
 
   /// Reuse the KV prefix between turns instead of re-prefilling the whole chat.
@@ -85,6 +88,15 @@ class EngineConfig {
 
   /// -1 = model default, 0 = thinking off (fast), 1 = on.
   final int thinking;
+
+  /// MoE VRAM expert cache in MiB: 0 = auto, -1 = off, N = MiB.
+  final int moeCacheMb;
+
+  /// Share of MoE cache misses computed on the CPU (0..1).
+  final double moeCacheCpuShare;
+
+  /// Self-speculative n-gram draft length: 0 = off, N > 0 = max draft tokens.
+  final int specNgram;
 
   EngineConfig copyWith({
     int? threads,
@@ -102,6 +114,9 @@ class EngineConfig {
     int? memoryBudgetMb,
     bool? reuseCache,
     int? thinking,
+    int? moeCacheMb,
+    double? moeCacheCpuShare,
+    int? specNgram,
   }) {
     return EngineConfig(
       threads: threads ?? this.threads,
@@ -119,6 +134,9 @@ class EngineConfig {
       memoryBudgetMb: memoryBudgetMb ?? this.memoryBudgetMb,
       reuseCache: reuseCache ?? this.reuseCache,
       thinking: thinking ?? this.thinking,
+      moeCacheMb: moeCacheMb ?? this.moeCacheMb,
+      moeCacheCpuShare: moeCacheCpuShare ?? this.moeCacheCpuShare,
+      specNgram: specNgram ?? this.specNgram,
     );
   }
 
@@ -138,6 +156,9 @@ class EngineConfig {
         'memoryBudgetMb': memoryBudgetMb,
         'reuseCache': reuseCache,
         'thinking': thinking,
+        'moeCacheMb': moeCacheMb,
+        'moeCacheCpuShare': moeCacheCpuShare,
+        'specNgram': specNgram,
       };
 
   factory EngineConfig.fromJson(Map<String, Object?> json) => EngineConfig(
@@ -149,13 +170,16 @@ class EngineConfig {
         useMmap: json['useMmap'] as bool? ?? true,
         useMlock: json['useMlock'] as bool? ?? false,
         flashAttention: json['flashAttention'] as bool?,
-        kvType: json['kvType'] as int? ?? KvType.q8_0,
+        kvType: json['kvType'] as int? ?? KvType.auto,
         cpuMoeLayers: json['cpuMoeLayers'] as int? ?? -1,
         seed: json['seed'] as int? ?? -1,
         hotExpertBytes: json['hotExpertBytes'] as int? ?? 0,
         memoryBudgetMb: json['memoryBudgetMb'] as int? ?? 0,
         reuseCache: json['reuseCache'] as bool? ?? true,
         thinking: json['thinking'] as int? ?? 0,
+        moeCacheMb: json['moeCacheMb'] as int? ?? 0,
+        moeCacheCpuShare: (json['moeCacheCpuShare'] as num?)?.toDouble() ?? 0.0,
+        specNgram: json['specNgram'] as int? ?? 4,
       );
 }
 

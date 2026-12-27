@@ -1,0 +1,20 @@
+diff --git a/ggml/src/ggml-cpu/ggml-cpu-impl.h b/ggml/src/ggml-cpu/ggml-cpu-impl.h
+index 35aa0c3..5397245 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu-impl.h
++++ b/ggml/src/ggml-cpu/ggml-cpu-impl.h
+@@ -129,6 +129,7 @@ inline static float vmaxvq_f32(float32x4_t v) {
+             MAX(vgetq_lane_f32(v, 2), vgetq_lane_f32(v, 3)));
+ }
+ 
++#if !defined(__clang__) || __clang_major__ < 19
+ inline static int32x4_t vcvtnq_s32_f32(float32x4_t v) {
+     int32x4_t res;
+ 
+@@ -139,6 +140,7 @@ inline static int32x4_t vcvtnq_s32_f32(float32x4_t v) {
+ 
+     return res;
+ }
++#endif
+ 
+ inline static uint8x8_t vzip1_u8(uint8x8_t a, uint8x8_t b) {
+     uint8x8_t res;

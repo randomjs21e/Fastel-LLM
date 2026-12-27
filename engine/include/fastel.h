@@ -32,7 +32,7 @@
 extern "C" {
 #endif
 
-#define FASTEL_ABI_VERSION 2
+#define FASTEL_ABI_VERSION 3
 
 typedef struct fastel_engine fastel_engine;
 
@@ -49,6 +49,7 @@ typedef enum {
 } fastel_status;
 
 typedef enum {
+    FASTEL_KV_AUTO = -1, /* resolved to f16 for interactive contexts */
     FASTEL_KV_F16 = 0,
     FASTEL_KV_Q8_0 = 1,
     FASTEL_KV_Q4_0 = 2
@@ -75,13 +76,16 @@ typedef struct {
     int32_t use_mmap;         /* 1 = default */
     int32_t use_mlock;        /* 0 = default (never on mobile) */
     int32_t flash_attn;       /* -1 = auto, 0 = off, 1 = on */
-    int32_t kv_type;          /* fastel_kv_type */
+    int32_t kv_type;          /* -1 = auto (f16), 0 = f16, 1 = q8_0, 2 = q4_0 */
     int32_t n_cpu_moe;        /* -1 = auto, 0 = all on GPU, N = first N layers on CPU */
     int32_t seed;             /* -1 = random */
     size_t  hot_expert_bytes; /* Tier-1 budget, 0 = auto */
-    int32_t memory_budget_mb; /* Edge0 working-set cap: 0 = auto, -1 = off, N = MB */
+    int32_t memory_budget_mb; /* working-set cap: 0 = auto (only extreme RAM pressure), -1 = off, N = MB */
     int32_t reuse_cache;      /* 1 = reuse KV prefix across turns (faster chat) */
     int32_t thinking;         /* -1 = model default, 0 = off (fast), 1 = on */
+    int32_t moe_cache_mb;     /* MoE VRAM expert cache: 0 = auto (host experts + GPU), -1 = off, N = MiB */
+    float   moe_cache_cpu_share; /* 0..1 share of MoE cache misses computed on CPU */
+    int32_t spec_ngram;       /* 0 = off, N > 0 = n-gram self-speculative decode with max N draft tokens */
 } fastel_config;
 
 typedef struct {

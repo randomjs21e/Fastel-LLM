@@ -18,6 +18,9 @@
 
 namespace {
 
+void cli_log(int32_t level, const char * msg, void * user);
+
+
 double now_ms() {
     using namespace std::chrono;
     return duration<double, std::milli>(steady_clock::now().time_since_epoch()).count();
@@ -88,8 +91,9 @@ int cmd_plan(const char * path, fastel_config cfg) {
 }
 
 int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
-             int32_t max_tokens, float temp, bool multi_turn = false) {
-    fastel_engine * e = fastel_create(&cfg, nullptr, nullptr);
+             int32_t max_tokens, float temp, bool multi_turn = false,
+             const char * sys_prompt = nullptr) {
+    fastel_engine * e = fastel_create(&cfg, cli_log, nullptr);
     if (!e) {
         std::fprintf(stderr, "create failed\n");
         return 1;
@@ -102,7 +106,11 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
     }
     std::printf("loaded in %.0f ms\n\n", now_ms() - t0);
 
-    const fastel_message msgs[] = { { "user", prompt } };
+    const fastel_message msgs[] = {
+        { "system", sys_prompt ? sys_prompt : "" },
+        { "user", prompt },
+    };
+    const int32_t n_msgs = sys_prompt ? 2 : 1;
     fastel_sampling sp{};
     sp.temperature = temp;
     sp.top_k = 40;
@@ -122,7 +130,7 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
     std::string reply;
     st.reply = &reply;
 
-    const int rc = fastel_chat(e, msgs, 1, &sp,
+    const int rc = fastel_chat(e, msgs + (sys_prompt ? 0 : 1), n_msgs, &sp,
         [](const char * piece, int32_t len, void * user) -> int {
             auto * s = static_cast<stream_state *>(user);
             std::fwrite(piece, 1, static_cast<size_t>(len), stdout);
@@ -142,6 +150,7 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
 
     if (rc == FASTEL_OK && multi_turn) {
         const fastel_message msgs2[] = {
+            { "system", sys_prompt ? sys_prompt : "" },
             { "user", prompt },
             { "assistant", reply.c_str() },
             { "user", "Continue with one more short sentence." },
@@ -149,7 +158,8 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
         std::printf("\n--- turn 2 (KV prefix reuse) ---\n");
         const double t2 = now_ms();
         stream_state st2{ t2, 0.0, 0, nullptr };
-        const int rc2 = fastel_chat(e, msgs2, 3, &sp,
+        const int32_t base = sys_prompt ? 0 : 1;
+        const int rc2 = fastel_chat(e, msgs2 + base, 4 - base, &sp,
             [](const char * piece, int32_t len, void * user) -> int {
                 auto * s = static_cast<stream_state *>(user);
                 std::fwrite(piece, 1, static_cast<size_t>(len), stdout);
@@ -170,8 +180,14 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
     return rc == FASTEL_OK ? 0 : 1;
 }
 
+void cli_log(int32_t level, const char * msg, void *) {
+    if (level >= FASTEL_LOG_WARN || (msg && (std::strstr(msg, "MoE VRAM cache") != nullptr || std::strstr(msg, "ngram spec") != nullptr))) {
+        std::fprintf(stderr, "[fastel] %s\n", msg);
+    }
+}
+
 int cmd_bench(const char * path, fastel_config cfg, int32_t n_predict) {
-    fastel_engine * e = fastel_create(&cfg, nullptr, nullptr);
+    fastel_engine * e = fastel_create(&cfg, cli_log, nullptr);
     if (!e) return 1;
     if (fastel_load(e, path) != FASTEL_OK) {
         std::fprintf(stderr, "load failed: %s\n", fastel_last_error(e) ? fastel_last_error(e) : "?");
@@ -188,6 +204,7 @@ int cmd_bench(const char * path, fastel_config cfg, int32_t n_predict) {
     std::printf("generated         %d tokens\n", b.n_generated);
     std::printf("time to 1st token %.0f ms\n", b.ttft_ms);
     std::printf("decode            %.2f tok/s\n", b.decode_tps);
+    std::printf("prefill           %.2f tok/s\n", b.prefill_tps);
     std::printf("peak rss          %s\n", human(b.rss_peak_bytes, a, sizeof(a)));
 
     fastel_memory mem{};
@@ -209,7 +226,8 @@ void usage() {
         "  fastel_cli probe <model.gguf>\n"
         "  fastel_cli plan  <model.gguf> [--ctx N] [--kv f16|q8_0|q4_0] [--cpu-moe N] [--mem-mb N]\n"
         "  fastel_cli chat  <model.gguf> [--prompt TEXT] [--tokens N] [--temp F] [--ctx N] [--mem-mb N]\n"
-        "  fastel_cli bench <model.gguf> [--tokens N] [--ctx N] [--mem-mb N] [--ngl N|--cpu] [--cpu-moe N]\n",
+        "  fastel_cli bench <model.gguf> [--tokens N] [--ctx N] [--mem-mb N] [--ngl N|--cpu] [--cpu-moe N]\n"
+        "                  [--kv auto|f16|q8_0|q4_0] [--moe-cache-mb N|-1] [--moe-cpu-share F] [--spec N] [--fa auto|on|off]\n",
         fastel_version());
 }
 
@@ -226,17 +244,21 @@ int main(int argc, char ** argv) {
 
     fastel_config cfg{};
     cfg.abi_version = FASTEL_ABI_VERSION;
-    cfg.kv_type = FASTEL_KV_Q8_0;
+    cfg.kv_type = FASTEL_KV_AUTO;
     cfg.n_gpu_layers = -1;
     cfg.n_cpu_moe = -1;
     cfg.flash_attn = -1;
     cfg.use_mmap = 1;
     cfg.seed = 1234;
-    cfg.memory_budget_mb = 0;   // Edge0 auto working-set cap
+    cfg.memory_budget_mb = 0;   // auto (only extreme RAM pressure)
+    cfg.moe_cache_mb = 0;       // auto MoE VRAM cache for host experts
+    cfg.moe_cache_cpu_share = 0.0f;
+    cfg.spec_ngram = 0;         // off unless --spec N
     cfg.reuse_cache = 1;        // multi-turn KV prefix reuse
     cfg.thinking = 0;           // off by default for low latency
 
     const char * prompt = "Hello! Introduce yourself in one short sentence.";
+    const char * sys_prompt = nullptr;
     int32_t tokens = 128;
     float temp = 0.7f;
     bool multi_turn = false;
@@ -257,15 +279,26 @@ int main(int argc, char ** argv) {
         else if (a == "--tokens") tokens = std::atoi(next("--tokens"));
         else if (a == "--temp") temp = static_cast<float>(std::atof(next("--temp")));
         else if (a == "--prompt") prompt = next("--prompt");
+        else if (a == "--system") sys_prompt = next("--system");
         else if (a == "--mem-mb") cfg.memory_budget_mb = std::atoi(next("--mem-mb"));
         else if (a == "--no-budget") cfg.memory_budget_mb = -1;
         else if (a == "--no-reuse") cfg.reuse_cache = 0;
         else if (a == "--thinking") cfg.thinking = 1;
         else if (a == "--multi") multi_turn = true;
         else if (a == "--threads") cfg.n_threads = std::atoi(next("--threads"));
+        else if (a == "--moe-cache-mb") cfg.moe_cache_mb = std::atoi(next("--moe-cache-mb"));
+        else if (a == "--moe-cpu-share") cfg.moe_cache_cpu_share = static_cast<float>(std::atof(next("--moe-cpu-share")));
+        else if (a == "--spec") cfg.spec_ngram = std::atoi(next("--spec"));
+        else if (a == "--fa") {
+            const std::string v = next("--fa");
+            cfg.flash_attn = v == "on" ? 1 : v == "off" ? 0 : -1;
+        }
         else if (a == "--kv") {
             const std::string v = next("--kv");
-            cfg.kv_type = v == "f16" ? FASTEL_KV_F16 : v == "q4_0" ? FASTEL_KV_Q4_0 : FASTEL_KV_Q8_0;
+            cfg.kv_type = v == "f16" ? FASTEL_KV_F16
+                       : v == "q4_0" ? FASTEL_KV_Q4_0
+                       : v == "q8_0" ? FASTEL_KV_Q8_0
+                       : FASTEL_KV_AUTO;
         } else {
             std::fprintf(stderr, "unknown option: %s\n", a.c_str());
             return 2;
@@ -274,7 +307,7 @@ int main(int argc, char ** argv) {
 
     if (cmd == "probe") return cmd_probe(path);
     if (cmd == "plan") return cmd_plan(path, cfg);
-    if (cmd == "chat") return cmd_chat(path, cfg, prompt, tokens, temp, multi_turn);
+    if (cmd == "chat") return cmd_chat(path, cfg, prompt, tokens, temp, multi_turn, sys_prompt);
     if (cmd == "bench") return cmd_bench(path, cfg, tokens);
 
     usage();

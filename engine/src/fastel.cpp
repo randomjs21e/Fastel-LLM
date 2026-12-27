@@ -158,6 +158,56 @@ enum ggml_type kv_ggml_type(int kv_type) {
     }
 }
 
+int resolve_kv_type(int kv_type) {
+    return (kv_type >= FASTEL_KV_F16 && kv_type <= FASTEL_KV_Q4_0)
+        ? kv_type : static_cast<int>(FASTEL_KV_F16);
+}
+
+size_t free_gpu_vram_bytes() {
+    size_t sum = 0;
+    for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
+        ggml_backend_dev_t dev = ggml_backend_dev_get(i);
+        if (dev && ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_GPU) {
+            size_t free_b = 0, total_b = 0;
+            ggml_backend_dev_memory(dev, &free_b, &total_b);
+            sum += free_b;
+        }
+    }
+    return sum;
+}
+
+// Draft-less self-speculative lookup (n-gram prompt lookup): finds the most
+// recent earlier occurrence of the trailing n-gram (trying n = 4, 3, 2) and
+// returns the tokens that followed it.
+void ngram_draft_tokens(const std::vector<llama_token> & kv,
+                        llama_token next_tok,
+                        int32_t m_max,
+                        std::vector<llama_token> & out) {
+    out.clear();
+    if (m_max <= 0) return;
+    for (size_t n = 6; n >= 3; --n) {
+        if (kv.size() <= n + 1) continue;
+        std::array<llama_token, 8> pat{};
+        for (size_t k = 0; k < n - 1; ++k) {
+            pat[k] = kv[kv.size() - (n - 1) + k];
+        }
+        pat[n - 1] = next_tok;
+
+        for (int64_t j = static_cast<int64_t>(kv.size()) - static_cast<int64_t>(n) - 1; j >= 0; --j) {
+            bool match = true;
+            for (size_t k = 0; k < n; ++k) {
+                const llama_token t = (k == n - 1) ? next_tok : pat[k];
+                if (kv[static_cast<size_t>(j) + k] != t) { match = false; break; }
+            }
+            if (!match) continue;
+            const size_t start = static_cast<size_t>(j) + n;
+            const size_t copy = std::min(static_cast<size_t>(m_max), kv.size() - start);
+            for (size_t k = 0; k < copy; ++k) out.push_back(kv[start + k]);
+            return;
+        }
+    }
+}
+
 // KV-cache bytes for a context size. Uses the per-layer KV-head total parsed
 // from GGUF metadata so hybrid models (bailingmoe3 / Edge0-8B) are not charged
 // for KV heads on their linear-attention layers.
@@ -265,6 +315,10 @@ struct fastel_engine {
     double last_prefill_seconds = 0.0;
     double last_first_token_seconds = 0.0;
     double last_decode_seconds = 0.0;
+    double last_decode_tps_exact = 0.0;
+    size_t moe_cache_bytes = 0;
+    int32_t last_spec_checked = 0;
+    int32_t last_spec_accepted = 0;
     int32_t last_prompt_tokens = 0;
     int32_t last_computed_tokens = 0;
     int32_t last_generated_tokens = 0;
@@ -308,6 +362,14 @@ std::string gguf_err(std::string * err) {
 
 } // namespace
 
+#if defined(_MSC_VER)
+#  pragma warning(push)
+#  pragma warning(disable: 4996)
+#elif defined(__GNUC__) || defined(__clang__)
+#  pragma GCC diagnostic push
+#  pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
+
 extern "C" {
 
 const char * fastel_version(void) {
@@ -334,7 +396,10 @@ fastel_engine * fastel_create(const fastel_config * cfg, fastel_log_cb log_cb, v
     if (e->cfg.n_batch <= 0) e->cfg.n_batch = 512;
     if (e->cfg.n_ubatch <= 0) e->cfg.n_ubatch = std::min<int32_t>(128, e->cfg.n_batch);
     if (e->cfg.use_mmap < 0) e->cfg.use_mmap = 1;
-    if (e->cfg.kv_type < 0) e->cfg.kv_type = FASTEL_KV_Q8_0;
+    if (e->cfg.kv_type < -1 || e->cfg.kv_type > FASTEL_KV_Q4_0) e->cfg.kv_type = FASTEL_KV_AUTO;
+    if (e->cfg.moe_cache_cpu_share < 0.0f || e->cfg.moe_cache_cpu_share > 1.0f) {
+        e->cfg.moe_cache_cpu_share = 0.0f;
+    }
     if (e->cfg.seed < 0) e->cfg.seed = static_cast<int32_t>(time(nullptr) & 0x7fffffff);
     e->cfg.abi_version = FASTEL_ABI_VERSION;
     e->log_cb = log_cb;
@@ -351,6 +416,9 @@ void fastel_destroy(fastel_engine * e) {
     if (!e) return;
     if (e->ctx) llama_free(e->ctx);
     if (e->model) llama_model_free(e->model);
+    if (fastel::edge0_current_working_set_limit() > 0) {
+        fastel::edge0_clear_working_set_budget(nullptr, 0);
+    }
     {
         std::lock_guard<std::mutex> lock(g_log_mu);
         if (g_log_engine == e) g_log_engine = nullptr;
@@ -393,6 +461,7 @@ int fastel_plan(const char * path, const fastel_config * in, fastel_model_info *
     std::string gerr;
     if (!fastel::probe_gguf(path, &g, &gerr)) return FASTEL_ERR_MODEL;
 
+    const int32_t kv_t = resolve_kv_type(in->kv_type);
     const int32_t max_ctx = std::max<int32_t>(2048, info.n_ctx_train);
     int32_t chosen = 0;
     size_t chosen_kv = 0;
@@ -402,7 +471,7 @@ int fastel_plan(const char * path, const fastel_config * in, fastel_model_info *
         // but still reject it if dense weights + KV + scratch exceed the budget.
         chosen = std::min<int32_t>(in->n_ctx, max_ctx);
         if (chosen < 512) chosen = 512;
-        chosen_kv = kv_cache_bytes(g, chosen, in->kv_type);
+        chosen_kv = kv_cache_bytes(g, chosen, kv_t);
         if (info.dense_bytes + chosen_kv + compute > budget) {
             unsupported = true;
         }
@@ -412,7 +481,7 @@ int fastel_plan(const char * path, const fastel_config * in, fastel_model_info *
         const int32_t candidates[] = { 2048, 4096, 8192 };
         for (int32_t ctx : candidates) {
             if (ctx > max_ctx) break;
-            const size_t kv = kv_cache_bytes(g, ctx, in->kv_type);
+            const size_t kv = kv_cache_bytes(g, ctx, kv_t);
             if (info.dense_bytes + kv + compute <= budget) {
                 chosen = ctx;
                 chosen_kv = kv;
@@ -423,7 +492,7 @@ int fastel_plan(const char * path, const fastel_config * in, fastel_model_info *
 
     if (chosen == 0) chosen = 2048;
     if (chosen_kv == 0) {
-        chosen_kv = kv_cache_bytes(g, chosen, in->kv_type);
+        chosen_kv = kv_cache_bytes(g, chosen, kv_t);
     }
 
     size_t hot = 0;
@@ -472,40 +541,19 @@ int fastel_load(fastel_engine * e, const char * path) {
         return FASTEL_ERR_MODEL;
     }
 
+    e->cfg.kv_type = resolve_kv_type(e->cfg.kv_type);
+
     fastel_model_info planned{};
     const int prc = fastel_plan(path, &e->cfg, &planned);
     if (prc == FASTEL_ERR_OOM) {
         set_error(e, "model does not fit this device");
         return FASTEL_ERR_OOM;
     }
-    e->info = planned;
 
-    // Edge0 low-RAM runtime: cap the process working set before loading. With
-    // mmap'd weights the OS trims cold expert pages instead of keeping the whole
-    // 4.8 GB file resident; the next token faults them back from disk on demand.
-    {
-        size_t ws_bytes = 0;
-        if (e->cfg.memory_budget_mb > 0) {
-            ws_bytes = static_cast<size_t>(e->cfg.memory_budget_mb) * MB;
-        } else if (e->cfg.memory_budget_mb == 0) {
-            const size_t kv = kv_cache_bytes(g, planned.n_ctx, e->cfg.kv_type);
-            ws_bytes = fastel::edge0_auto_working_set_bytes(
-                total_ram_bytes(), g.dense_bytes, g.expert_bytes, kv);
-        }
-        e->ws_limit_bytes = 0;
-        if (ws_bytes > 0) {
-            char ebuf[192] = {0};
-            if (fastel::edge0_apply_working_set_budget(ws_bytes, ebuf, sizeof(ebuf))) {
-                e->ws_limit_bytes = fastel::edge0_current_working_set_limit();
-                char msg[192];
-                std::snprintf(msg, sizeof(msg),
-                              "edge0 memory budget: working set capped at %zu MB",
-                              (e->ws_limit_bytes ? e->ws_limit_bytes : ws_bytes) / MB);
-                engine_log(e, FASTEL_LOG_INFO, msg);
-            } else if (ebuf[0]) {
-                engine_log(e, FASTEL_LOG_WARN, ebuf);
-            }
-        }
+    // Always release any working-set cap left over from a previous model load.
+    e->ws_limit_bytes = 0;
+    if (fastel::edge0_current_working_set_limit() > 0) {
+        fastel::edge0_clear_working_set_budget(nullptr, 0);
     }
 
     llama_model_params mp = llama_model_default_params();
@@ -515,10 +563,49 @@ int fastel_load(fastel_engine * e, const char * path) {
     mp.load_mode = e->cfg.use_mmap ? LLAMA_LOAD_MODE_MMAP : LLAMA_LOAD_MODE_NONE;
     mp.lazy_mode = LLAMA_LAZY_MODE_AUTO;
 
+    // Hard working-set caps page-fault decode weights and cost 2-3x speed. Apply
+    // automatically only on genuinely RAM-starved CPU-only machines; explicit
+    // positive memory_budget_mb still forces the requested cap.
+    {
+        size_t ws_bytes = 0;
+        if (e->cfg.memory_budget_mb > 0) {
+            ws_bytes = static_cast<size_t>(e->cfg.memory_budget_mb) * MB;
+        } else if (e->cfg.memory_budget_mb == 0) {
+            const size_t ram = total_ram_bytes();
+            if (ram > 0 && ram < 10ull * 1024 * MB &&
+                resolved_gpu_layers == 0 &&
+                (g.dense_bytes + g.expert_bytes) > ram) {
+                const size_t kv = kv_cache_bytes(g, planned.n_ctx, e->cfg.kv_type);
+                ws_bytes = fastel::edge0_auto_working_set_bytes(ram, g.dense_bytes, g.expert_bytes, kv);
+            }
+        }
+        if (ws_bytes > 0) {
+            char ebuf[192] = {0};
+            if (fastel::edge0_apply_working_set_budget(ws_bytes, ebuf, sizeof(ebuf))) {
+                e->ws_limit_bytes = fastel::edge0_current_working_set_limit();
+                char msg[192];
+                std::snprintf(msg, sizeof(msg),
+                              "memory budget: working set capped at %zu MB",
+                              (e->ws_limit_bytes ? e->ws_limit_bytes : ws_bytes) / MB);
+                engine_log(e, FASTEL_LOG_INFO, msg);
+            } else if (ebuf[0]) {
+                engine_log(e, FASTEL_LOG_WARN, ebuf);
+            }
+        }
+    }
+
     e->patterns.clear();
     e->overrides.clear();
 
-    const int32_t n_cpu_moe = e->cfg.n_cpu_moe >= 0 ? e->cfg.n_cpu_moe : planned.n_cpu_moe;
+    int32_t n_cpu_moe = e->cfg.n_cpu_moe >= 0 ? e->cfg.n_cpu_moe : planned.n_cpu_moe;
+    // An explicit positive MoE cache size with auto placement keeps experts on
+    // the host so the VRAM cache has cold experts to cache.
+    if (e->cfg.moe_cache_mb > 0 && e->cfg.n_cpu_moe < 0 &&
+        g.expert_bytes > 0 && n_cpu_moe == 0 && resolved_gpu_layers > 0) {
+        n_cpu_moe = std::max(1, g.n_layer);
+    }
+    e->info = planned;
+    e->info.n_cpu_moe = n_cpu_moe;
     if (g.expert_bytes > 0 && n_cpu_moe > 0) {
         llama_model_tensor_buft_override * dummy = nullptr;
         (void) dummy;
@@ -573,11 +660,52 @@ int fastel_load(fastel_engine * e, const char * path) {
         : (e->cfg.flash_attn ? LLAMA_FLASH_ATTN_TYPE_ENABLED : LLAMA_FLASH_ATTN_TYPE_DISABLED);
     cp.offload_kqv = true;
     cp.no_perf = false;
-    // Device-side expert cache. On unified-memory phones this does not save RAM,
-    // so it stays disabled until the Tier-1 manager is in place.
-    cp.moe_cache_size = 0;
+
+    // Device-side expert cache for host-resident MoE layers. 0 = auto: active
+    // only when host experts and a GPU are both in play, sized from free VRAM
+    // minus KV cache and compute/graph headroom.
+    size_t moe_cache_size = 0;
+    const float moe_cpu_share = e->cfg.moe_cache_cpu_share;
+    const bool can_moe_cache = (g.expert_bytes > 0 && n_cpu_moe > 0 && resolved_gpu_layers > 0);
+    if (can_moe_cache && e->cfg.moe_cache_mb >= 0) {
+        const int32_t host_layers = std::max<int32_t>(1, std::min<int32_t>(n_cpu_moe, std::max(1, g.n_layer)));
+        const size_t per_expert = (g.n_expert > 0)
+            ? (g.expert_bytes / static_cast<size_t>(host_layers)) / static_cast<size_t>(g.n_expert)
+            : 0;
+        const size_t min_bytes = static_cast<size_t>(
+            static_cast<double>(per_expert) * host_layers *
+            static_cast<double>(std::max(1, g.n_expert_used) + 4) * 1.25);
+        const size_t free_vram = free_gpu_vram_bytes();
+        const size_t reserve = kv_cache_bytes(g, planned.n_ctx, e->cfg.kv_type) + 1024ull * MB;
+        const size_t avail = free_vram > reserve ? free_vram - reserve : 0;
+        if (e->cfg.moe_cache_mb > 0) {
+            moe_cache_size = static_cast<size_t>(e->cfg.moe_cache_mb) * MB;
+        } else if (avail > min_bytes) {
+            moe_cache_size = std::min<size_t>(avail, 6ull * 1024 * MB);
+        }
+        if (moe_cache_size > 0 && moe_cache_size < min_bytes) moe_cache_size = 0;
+    }
+    cp.moe_cache_size = moe_cache_size;
+    cp.moe_cache_cpu_share = moe_cpu_share;
 
     e->ctx = llama_init_from_model(e->model, cp);
+    if (!e->ctx && moe_cache_size > 0) {
+        char msg[160];
+        std::snprintf(msg, sizeof(msg),
+                      "MoE cache of %zu MB did not fit; retrying without it",
+                      moe_cache_size / MB);
+        engine_log(e, FASTEL_LOG_WARN, msg);
+        cp.moe_cache_size = 0;
+        moe_cache_size = 0;
+        e->ctx = llama_init_from_model(e->model, cp);
+    }
+    e->moe_cache_bytes = e->ctx ? moe_cache_size : 0;
+    if (moe_cache_size > 0 && e->ctx) {
+        char msg[160];
+        std::snprintf(msg, sizeof(msg), "MoE VRAM cache active: %zu MB (cpu_share=%.2f)",
+                      moe_cache_size / MB, static_cast<double>(moe_cpu_share));
+        engine_log(e, FASTEL_LOG_INFO, msg);
+    }
     if (!e->ctx) {
         e->ctx = nullptr;
         llama_model_free(e->model);
@@ -703,11 +831,29 @@ int fastel_chat(fastel_engine * e,
         return FASTEL_ERR_CONTEXT;
     }
 
-    llama_batch_ext * batch = llama_batch_ext_init(e->ctx);
-    if (!batch) {
-        set_error(e, "failed to allocate batch");
-        return FASTEL_ERR_OOM;
-    }
+    const int32_t n_batch = e->cfg.n_batch > 0 ? e->cfg.n_batch : 512;
+    const bool spec_allowed = e->cfg.spec_ngram > 0 &&
+        !llama_model_is_recurrent(e->model) && !llama_model_is_hybrid(e->model);
+    const int32_t spec_m_max = spec_allowed ? std::min<int32_t>(e->cfg.spec_ngram, 128) : 0;
+    const int32_t b_cap = std::max<int32_t>(n_batch, spec_m_max + 2);
+
+    // Preallocated token arrays avoid the per-token unordered_set allocations of
+    // llama_batch_ext on every decode step.
+    std::vector<llama_token> b_tok(static_cast<size_t>(b_cap));
+    std::vector<llama_pos> b_pos(static_cast<size_t>(b_cap));
+    std::vector<int32_t> b_nseq(static_cast<size_t>(b_cap), 1);
+    std::vector<llama_seq_id> b_seq_ids(static_cast<size_t>(b_cap), 0);
+    std::vector<llama_seq_id *> b_seq_ptr(static_cast<size_t>(b_cap));
+    std::vector<int8_t> b_logits(static_cast<size_t>(b_cap), 1);
+    for (int32_t i = 0; i < b_cap; ++i) b_seq_ptr[static_cast<size_t>(i)] = &b_seq_ids[static_cast<size_t>(i)];
+
+    llama_batch lbatch{};
+    lbatch.token = b_tok.data();
+    lbatch.embd = nullptr;
+    lbatch.pos = b_pos.data();
+    lbatch.n_seq_id = b_nseq.data();
+    lbatch.seq_id = b_seq_ptr.data();
+    lbatch.logits = b_logits.data();
 
     // Multi-turn prefix reuse: the previous turn left the whole conversation in
     // the KV cache. If the new rendered prompt shares a prefix, keep it and only
@@ -738,23 +884,19 @@ int fastel_chat(fastel_engine * e,
     }
 
     // prefill
-    const int32_t n_batch = e->cfg.n_batch > 0 ? e->cfg.n_batch : 512;
     int32_t n_past = static_cast<int32_t>(common_prefix);
     auto run_prefill = [&](int32_t start) -> int {
         n_past = start;
         while (n_past < n_prompt) {
             if (e->cancel.load()) return FASTEL_ERR_CANCELLED;
             const int32_t n = std::min(n_batch, n_prompt - n_past);
-            llama_batch_ext_clear(batch);
             for (int32_t i = 0; i < n; ++i) {
-                const int32_t idx = llama_batch_ext_add_token(
-                    batch, 0, tokens[static_cast<size_t>(n_past + i)]);
-                if (idx < 0) return FASTEL_ERR_INTERNAL;
-                llama_pos pos = n_past + i;
-                llama_batch_ext_set_pos(batch, idx, &pos);
+                b_tok[static_cast<size_t>(i)] = tokens[static_cast<size_t>(n_past + i)];
+                b_pos[static_cast<size_t>(i)] = n_past + i;
+                b_logits[static_cast<size_t>(i)] = (i == n - 1) ? 1 : 0;
             }
-            llama_batch_ext_set_output_logits(batch, n - 1, true);
-            if (llama_process(e->ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) {
+            lbatch.n_tokens = n;
+            if (llama_decode(e->ctx, lbatch) != 0) {
                 return FASTEL_ERR_CONTEXT;
             }
             n_past += n;
@@ -772,14 +914,13 @@ int fastel_chat(fastel_engine * e,
     if (prefill_rc != FASTEL_OK) {
         llama_memory_clear(mem, true);
         e->prev_tokens.clear();
-        llama_batch_ext_free(batch);
         set_error(e, prefill_rc == FASTEL_ERR_CANCELLED
                          ? "cancelled"
                          : "prompt evaluation failed");
         return prefill_rc;
     }
     const auto t_prefill = std::chrono::steady_clock::now();
-    std::vector<llama_token> evaluated = tokens;
+    std::vector<llama_token> kv_tokens(tokens.begin(), tokens.end());
 
     // sampler chain
     auto sparams = llama_sampler_chain_default_params();
@@ -798,31 +939,29 @@ int fastel_chat(fastel_engine * e,
 
     llama_sampler_chain_add(smpl, llama_sampler_init_penalties(
         llama_vocab_n_tokens(vocab), 64, repeat, 0.0f, 0.0f));
-    llama_sampler_chain_add(smpl, llama_sampler_init_top_k(top_k));
-    llama_sampler_chain_add(smpl, llama_sampler_init_top_p(top_p, 1));
-    llama_sampler_chain_add(smpl, llama_sampler_init_min_p(min_p, 1));
-    llama_sampler_chain_add(smpl, llama_sampler_init_temp(temp));
-    const int32_t seed_value = (sampling == nullptr)
-        ? e->cfg.seed
-        : (sp.seed >= 0 ? sp.seed : e->cfg.seed);
-    llama_sampler_chain_add(smpl, llama_sampler_init_dist(
-        static_cast<uint32_t>(seed_value)));
+    if (temp <= 0.0f) {
+        llama_sampler_chain_add(smpl, llama_sampler_init_greedy());
+    } else {
+        llama_sampler_chain_add(smpl, llama_sampler_init_top_k(top_k));
+        llama_sampler_chain_add(smpl, llama_sampler_init_top_p(top_p, 1));
+        llama_sampler_chain_add(smpl, llama_sampler_init_min_p(min_p, 1));
+        llama_sampler_chain_add(smpl, llama_sampler_init_temp(temp));
+        const int32_t seed_value = (sampling == nullptr)
+            ? e->cfg.seed
+            : (sp.seed >= 0 ? sp.seed : e->cfg.seed);
+        llama_sampler_chain_add(smpl, llama_sampler_init_dist(
+            static_cast<uint32_t>(seed_value)));
+    }
 
     const int32_t max_tokens = sp.max_tokens > 0 ? sp.max_tokens : (static_cast<int32_t>(n_ctx) - n_prompt);
     std::string pending;
     int32_t n_gen = 0;
     int rc = FASTEL_OK;
     bool have_first = false;
+    bool user_stopped = false;
     std::chrono::steady_clock::time_point t_first{};
 
-    for (;;) {
-        if (e->cancel.load()) { rc = FASTEL_ERR_CANCELLED; break; }
-        if (n_gen >= max_tokens) break;
-        if (static_cast<uint32_t>(n_past) + 1 >= n_ctx) break;
-
-        const llama_token tok = llama_sampler_sample(smpl, e->ctx, -1);
-        if (llama_vocab_is_eog(vocab, tok)) break;
-
+    auto emit_token = [&](llama_token tok, bool * stop_cb) {
         char buf[1024];
         int32_t n = llama_token_to_piece(vocab, tok, buf, sizeof(buf), 0, true);
         if (n < 0) {
@@ -832,43 +971,137 @@ int fastel_chat(fastel_engine * e,
         } else if (n > 0) {
             pending.append(buf, static_cast<size_t>(n));
         }
-
-        // emit only complete UTF-8 prefix
         size_t valid = 0;
         const bool complete = is_valid_utf8_prefix(pending, &valid);
         if (complete || valid > 0) {
+            if (!have_first) {
+                have_first = true;
+                t_first = std::chrono::steady_clock::now();
+            }
             if (on_token && valid > 0) {
-                if (!have_first) {
-                    have_first = true;
-                    t_first = std::chrono::steady_clock::now();
-                }
                 if (on_token(pending.data(), static_cast<int32_t>(valid), user) != 0) {
                     pending.erase(0, valid);
-                    rc = FASTEL_OK;
-                    break;
+                    *stop_cb = true;
                 }
             }
             pending.erase(0, valid);
         }
+    };
 
-        llama_batch_ext_clear(batch);
-        const int32_t idx = llama_batch_ext_add_token(batch, 0, tok);
-        if (idx < 0) { rc = FASTEL_ERR_INTERNAL; break; }
-        llama_pos pos = n_past;
-        llama_batch_ext_set_pos(batch, idx, &pos);
-        llama_batch_ext_set_output_logits(batch, idx, true);
-        if (llama_process(e->ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) {
+    std::vector<llama_token> drafts;
+    int32_t spec_checked = 0;
+    int32_t spec_accepted = 0;
+    int32_t m_adapt = std::min<int32_t>(spec_m_max, 4);
+    int32_t spec_cooldown = 0;
+    int32_t spec_zero_streak = 0;
+
+    llama_token last_tok = llama_sampler_sample(smpl, e->ctx, -1);
+    for (;;) {
+        if (e->cancel.load()) { rc = FASTEL_ERR_CANCELLED; break; }
+        if (n_gen >= max_tokens || user_stopped) break;
+        if (llama_vocab_is_eog(vocab, last_tok)) break;
+        if (static_cast<uint32_t>(n_past) + 1 >= n_ctx) break;
+
+        bool stop_cb = false;
+        emit_token(last_tok, &stop_cb);
+        ++n_gen;
+        if (stop_cb) { user_stopped = true; break; }
+
+        drafts.clear();
+        if (spec_m_max > 0) {
+            if (spec_cooldown > 0) {
+                --spec_cooldown;
+            } else {
+                size_t room = static_cast<size_t>(n_ctx) - static_cast<size_t>(n_past) - 2;
+                int32_t m_cap = std::min<int32_t>(m_adapt, static_cast<int32_t>(room));
+                m_cap = std::min<int32_t>(m_cap, std::max<int32_t>(0, max_tokens - n_gen));
+                if (m_cap > 0) ngram_draft_tokens(kv_tokens, last_tok, m_cap, drafts);
+            }
+        }
+        const int32_t m_draft = static_cast<int32_t>(drafts.size());
+        const int32_t n_verify = 1 + m_draft;
+        const int32_t batch_end_pos = n_past + n_verify;
+
+        b_tok[0] = last_tok;
+        b_pos[0] = n_past;
+        b_logits[0] = 1;
+        for (int32_t i = 0; i < m_draft; ++i) {
+            b_tok[static_cast<size_t>(i + 1)] = drafts[static_cast<size_t>(i)];
+            b_pos[static_cast<size_t>(i + 1)] = n_past + i + 1;
+            b_logits[static_cast<size_t>(i + 1)] = 1;
+        }
+        lbatch.n_tokens = n_verify;
+        if (llama_decode(e->ctx, lbatch) != 0) {
             rc = FASTEL_ERR_CONTEXT;
             break;
         }
-        evaluated.push_back(tok);
+        kv_tokens.push_back(last_tok);
         ++n_past;
-        ++n_gen;
+
+        if (m_draft == 0) {
+            last_tok = llama_sampler_sample(smpl, e->ctx, -1);
+            continue;
+        }
+
+        llama_token next_tok = LLAMA_TOKEN_NULL;
+        int32_t accepted_round = 0;
+        for (int32_t i = 0; i < m_draft; ++i) {
+            const llama_token cand = llama_sampler_sample(smpl, e->ctx, i);
+            ++spec_checked;
+            if (cand == drafts[static_cast<size_t>(i)] &&
+                !llama_vocab_is_eog(vocab, drafts[static_cast<size_t>(i)])) {
+                ++spec_accepted;
+                ++accepted_round;
+                kv_tokens.push_back(drafts[static_cast<size_t>(i)]);
+                ++n_past;
+                bool dstop = false;
+                emit_token(drafts[static_cast<size_t>(i)], &dstop);
+                ++n_gen;
+                if (dstop || n_gen >= max_tokens ||
+                    static_cast<uint32_t>(n_past) + 1 >= n_ctx) {
+                    if (n_past < batch_end_pos) {
+                        llama_memory_seq_rm(mem, 0, n_past, -1);
+                    }
+                    user_stopped = true;
+                    break;
+                }
+            } else {
+                next_tok = cand;
+                break;
+            }
+        }
+        if (spec_m_max > 0 && m_draft > 0) {
+            if (accepted_round == m_draft) {
+                spec_zero_streak = 0;
+                m_adapt = std::min<int32_t>(spec_m_max, m_adapt + 2);
+            } else if (accepted_round == 0) {
+                ++spec_zero_streak;
+                if (spec_zero_streak >= 3) {
+                    spec_cooldown = 24;
+                    spec_zero_streak = 0;
+                    m_adapt = std::min<int32_t>(spec_m_max, 4);
+                } else {
+                    m_adapt = std::max<int32_t>(2, m_adapt / 2);
+                }
+            } else {
+                spec_zero_streak = 0;
+                m_adapt = std::max<int32_t>(2, std::min<int32_t>(m_adapt, accepted_round + 2));
+            }
+        }
+        if (user_stopped) break;
+        if (next_tok == LLAMA_TOKEN_NULL) {
+            next_tok = llama_sampler_sample(smpl, e->ctx, m_draft);
+        }
+        if (n_past < batch_end_pos) {
+            llama_memory_seq_rm(mem, 0, n_past, -1);
+        }
+        last_tok = next_tok;
     }
 
-    if (!pending.empty() && on_token) {
+    if (rc == FASTEL_OK && !pending.empty() && on_token) {
         on_token(pending.data(), static_cast<int32_t>(pending.size()), user);
     }
+    if (user_stopped) rc = FASTEL_OK;
 
     const auto t_end = std::chrono::steady_clock::now();
     auto secs = [](std::chrono::steady_clock::time_point a,
@@ -881,16 +1114,29 @@ int fastel_chat(fastel_engine * e,
     e->last_generated_tokens = n_gen;
     e->last_first_token_seconds = have_first ? secs(t_start, t_first) : 0.0;
     e->last_decode_seconds = have_first ? secs(t_first, t_end) : 0.0;
+    e->last_decode_tps_exact = (have_first && n_gen > 1 && e->last_decode_seconds > 0.0)
+        ? static_cast<double>(n_gen - 1) / e->last_decode_seconds : 0.0;
+    e->last_spec_checked = spec_checked;
+    e->last_spec_accepted = spec_accepted;
+
+    if (spec_m_max > 0 && spec_checked > 0) {
+        char sbuf[192];
+        std::snprintf(sbuf, sizeof(sbuf),
+                      "ngram spec: %d/%d accepted (%.1f%%), max draft %d",
+                      spec_accepted, spec_checked,
+                      100.0 * static_cast<double>(spec_accepted) / spec_checked,
+                      spec_m_max);
+        engine_log(e, FASTEL_LOG_INFO, sbuf);
+    }
 
     if (rc == FASTEL_OK || rc == FASTEL_ERR_CANCELLED) {
-        e->prev_tokens.swap(evaluated);
+        e->prev_tokens.swap(kv_tokens);
     } else {
         e->prev_tokens.clear();
         llama_memory_clear(mem, true);
     }
 
     llama_sampler_free(smpl);
-    llama_batch_ext_free(batch);
 
     e->rss_peak = std::max(e->rss_peak, current_rss_bytes());
     if (rc == FASTEL_ERR_CONTEXT) set_error(e, "generation failed");
@@ -959,13 +1205,17 @@ int fastel_benchmark(fastel_engine * e, int32_t n_predict, fastel_bench * out) {
     if (rc != FASTEL_OK && rc != FASTEL_ERR_CANCELLED) return rc;
 
     memset(out, 0, sizeof(*out));
-    out->n_generated = state.count;
+    out->n_generated = e->last_generated_tokens > 0 ? e->last_generated_tokens : state.count;
     out->ttft_ms = e->last_first_token_seconds > 0.0
         ? e->last_first_token_seconds * 1000.0
         : state.first_ms;
-    out->decode_tps = (state.count > 1 && state.last_ms > state.first_ms)
-        ? (state.count - 1) * 1000.0 / (state.last_ms - state.first_ms)
-        : 0.0;
+    if (e->last_decode_tps_exact > 0.0) {
+        out->decode_tps = e->last_decode_tps_exact;
+    } else {
+        out->decode_tps = (state.count > 1 && state.last_ms > state.first_ms)
+            ? (state.count - 1) * 1000.0 / (state.last_ms - state.first_ms)
+            : 0.0;
+    }
     out->n_prompt = e->last_prompt_tokens;
     out->prefill_tps = (e->last_prefill_seconds > 0.0 && e->last_computed_tokens > 0)
         ? static_cast<double>(e->last_computed_tokens) / e->last_prefill_seconds
@@ -1070,3 +1320,9 @@ int fastel_storage_free(const char * path, size_t * out_bytes) {
 }
 
 } // extern "C"
+
+#if defined(_MSC_VER)
+#  pragma warning(pop)
+#elif defined(__GNUC__) || defined(__clang__)
+#  pragma GCC diagnostic pop
+#endif

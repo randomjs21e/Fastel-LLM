@@ -1,0 +1,88 @@
+﻿=== Edge0-8B auto cap ctx4096 48tok ===
+CMD: fastel_cli bench edge0-recover-q4_k_m.gguf --ctx 4096 --tokens 48
+generated         48 tokens
+time to 1st token 3639 ms
+decode            13.17 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          3.77 GB
+working-set cap   2.00 GB
+ELAPSED_MS: 42051
+
+=== Edge0-8B 1536MB cap ctx4096 48tok ===
+CMD: fastel_cli bench edge0-recover-q4_k_m.gguf --ctx 4096 --tokens 48 --mem-mb 1536
+generated         48 tokens
+time to 1st token 3333 ms
+decode            11.26 tok/s
+peak rss          1.50 GB
+resident          1.50 GB
+hot pool          6.98 GB
+working-set cap   1.50 GB
+ELAPSED_MS: 57809
+
+=== Edge0-8B 2560MB cap ctx4096 48tok ===
+CMD: fastel_cli bench edge0-recover-q4_k_m.gguf --ctx 4096 --tokens 48 --mem-mb 2560
+generated         48 tokens
+time to 1st token 2797 ms
+decode            15.59 tok/s
+peak rss          2.50 GB
+resident          2.50 GB
+hot pool          6.91 GB
+working-set cap   2.50 GB
+ELAPSED_MS: 49899
+
+=== Edge0-8B no budget ctx4096 48tok ===
+CMD: fastel_cli bench edge0-recover-q4_k_m.gguf --ctx 4096 --tokens 48 --no-budget
+generated         48 tokens
+time to 1st token 2353 ms
+decode            20.34 tok/s
+peak rss          4.87 GB
+resident          4.87 GB
+hot pool          8.34 GB
+ELAPSED_MS: 42066
+
+=== Edge0-8B auto cap ctx8192 48tok ===
+CMD: fastel_cli bench edge0-recover-q4_k_m.gguf --ctx 8192 --tokens 48
+generated         48 tokens
+time to 1st token 2789 ms
+decode            14.59 tok/s
+peak rss          2.00 GB
+resident          2.00 GB
+hot pool          8.80 GB
+working-set cap   2.00 GB
+ELAPSED_MS: 48774
+
+=== Gemma-3-4B auto cap ctx4096 48tok ===
+CMD: fastel_cli bench gemma-3-4b-it-Q4_K_M.gguf --ctx 4096 --tokens 48
+generated         48 tokens
+time to 1st token 616 ms
+decode            10.90 tok/s
+peak rss          3.17 GB
+resident          3.16 GB
+hot pool          0 MB
+working-set cap   3.17 GB
+ELAPSED_MS: 25292
+
+=== Gemma-3-1B auto cap ctx4096 48tok ===
+CMD: fastel_cli bench gemma-3-1b-it-Q4_K_M.gguf --ctx 4096 --tokens 48
+generated         48 tokens
+time to 1st token 359 ms
+decode            27.70 tok/s
+peak rss          960 MB
+resident          960 MB
+hot pool          0 MB
+working-set cap   2.00 GB
+ELAPSED_MS: 12151
+
+=== FastLLM-2.3-Lite-1B auto cap ctx4096 48tok ===
+CMD: fastel_cli bench fastellm-2.3-lite-Q4_K_M.gguf --ctx 4096 --tokens 48
+generated         35 tokens
+time to 1st token 334 ms
+decode            32.41 tok/s
+peak rss          1.03 GB
+resident          1.03 GB
+hot pool          0 MB
+working-set cap   2.00 GB
+ELAPSED_MS: 18139
+
+DONE

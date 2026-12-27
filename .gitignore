@@ -46,7 +46,10 @@ models/
 *.safetensors
 training/models/
 training/checkpoints/
-training/data/
+training/data/*
+!training/data/*.py
+!training/data/*.jsonl
+!training/data/*.json
 training/release/
 training/dist-*/
 training/unsloth_compiled_cache/

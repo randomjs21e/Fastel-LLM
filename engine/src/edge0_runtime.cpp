@@ -184,11 +184,39 @@ bool edge0_apply_working_set_budget(size_t bytes, char * err, size_t err_len) {
 #endif
 }
 
+bool edge0_clear_working_set_budget(char * err, size_t err_len) {
+#if defined(_WIN32)
+    SIZE_T cur_min = 0, cur_max = 0;
+    DWORD flags = 0;
+    if (!GetProcessWorkingSetSizeEx(GetCurrentProcess(), &cur_min, &cur_max, &flags)) {
+        if (err && err_len) std::snprintf(err, err_len, "GetProcessWorkingSetSizeEx failed err=%lu", GetLastError());
+        return false;
+    }
+    if (!(flags & QUOTA_LIMITS_HARDWS_MAX_ENABLE)) {
+        if (err && err_len) err[0] = '\0';
+        return true;
+    }
+    if (!SetProcessWorkingSetSizeEx(GetCurrentProcess(), cur_min, cur_max,
+            QUOTA_LIMITS_HARDWS_MIN_DISABLE | QUOTA_LIMITS_HARDWS_MAX_DISABLE)) {
+        if (err && err_len) {
+            std::snprintf(err, err_len, "clear working-set cap failed err=%lu", GetLastError());
+        }
+        return false;
+    }
+    if (err && err_len) err[0] = '\0';
+    return true;
+#else
+    (void) err; (void) err_len;
+    return true;
+#endif
+}
+
 size_t edge0_current_working_set_limit() {
 #if defined(_WIN32)
     SIZE_T cur_min = 0, cur_max = 0;
     DWORD flags = 0;
-    if (GetProcessWorkingSetSizeEx(GetCurrentProcess(), &cur_min, &cur_max, &flags)) {
+    if (GetProcessWorkingSetSizeEx(GetCurrentProcess(), &cur_min, &cur_max, &flags) &&
+        (flags & QUOTA_LIMITS_HARDWS_MAX_ENABLE)) {
         return static_cast<size_t>(cur_max);
     }
 #endif

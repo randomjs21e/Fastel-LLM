@@ -1,0 +1,19 @@
+# Optional: regenerate raw bindings from the C ABI.
+#
+# The hand-written bindings in lib/src/native_bindings.dart are the source of
+# truth for the Dart side because they pair each function with a documented
+# high-level wrapper. This config exists so a future ABI change can be diffed
+# against generated output:
+#
+#   dart run ffigen --config ffigen.yaml
+#
+# ffigen needs libclang on PATH.
+name: FastelCoreBindings
+description: Raw bindings for engine/include/fastel.h (reference only).
+output: 'build/ffigen/fastel_core_bindings_generated.dart'
+headers:
+  entry-points:
+    - '../../engine/include/fastel.h'
+comments:
+  style: any
+  length: full

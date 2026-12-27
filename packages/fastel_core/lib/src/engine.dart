@@ -310,7 +310,7 @@ class FastelEngine {
 
 void _fillConfig(FastelConfigNative ref, EngineConfig config) {
   ref
-    ..abiVersion = 2
+    ..abiVersion = 3
     ..nThreads = config.threads
     ..nGpuLayers = config.gpuLayers
     ..nCtx = config.contextLength
@@ -326,7 +326,10 @@ void _fillConfig(FastelConfigNative ref, EngineConfig config) {
     ..hotExpertBytes = config.hotExpertBytes
     ..memoryBudgetMb = config.memoryBudgetMb
     ..reuseCache = config.reuseCache ? 1 : 0
-    ..thinking = config.thinking;
+    ..thinking = config.thinking
+    ..moeCacheMb = config.moeCacheMb
+    ..moeCacheCpuShare = config.moeCacheCpuShare
+    ..specNgram = config.specNgram;
 }
 
 // ---------------------------------------------------------------------------

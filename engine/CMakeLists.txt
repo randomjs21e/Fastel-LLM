@@ -119,6 +119,7 @@ endif()
 
 set_target_properties(fastel_core PROPERTIES
     OUTPUT_NAME "fastel_core"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
     PUBLIC_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/include/fastel.h"
     CXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN OFF

@@ -57,6 +57,7 @@ abstract final class FastelStatus {
 
 /// `fastel_kv_type`
 abstract final class KvType {
+  static const int auto = -1;
   static const int f16 = 0;
   static const int q8_0 = 1;
   static const int q4_0 = 2;
@@ -95,6 +96,12 @@ final class FastelConfigNative extends Struct {
   external int reuseCache;
   @Int32()
   external int thinking;
+  @Int32()
+  external int moeCacheMb;
+  @Float()
+  external double moeCacheCpuShare;
+  @Int32()
+  external int specNgram;
 }
 
 final class FastelModelInfoNative extends Struct {

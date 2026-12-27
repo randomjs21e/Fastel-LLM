@@ -37,6 +37,10 @@ size_t edge0_auto_working_set_bytes(size_t total_ram,
 // `err` (optional) receives a short diagnostic on failure.
 bool edge0_apply_working_set_budget(size_t bytes, char * err, size_t err_len);
 
+// Removes a previously applied hard working-set ceiling so the OS manages the
+// process working set normally again.
+bool edge0_clear_working_set_budget(char * err, size_t err_len);
+
 // Current working-set limit in bytes (0 when unknown/unlimited).
 size_t edge0_current_working_set_limit();
 
