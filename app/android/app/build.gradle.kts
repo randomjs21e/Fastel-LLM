@@ -54,12 +54,20 @@ android {
             }
         }
 
-        // NOTE: no `ndk.abiFilters` here on purpose — AGP rejects it together
-        // with `--split-per-abi`. Build the supported ABIs explicitly:
+        // NOTE: no unconditional `ndk.abiFilters` — AGP rejects it together
+        // with `--split-per-abi`. Build per-ABI split APKs with:
         //   flutter build apk --release --split-per-abi \
         //     --target-platform android-arm64,android-x64
-        // (arm64-v8a for phones, x86_64 for the emulator; 32-bit ARM is below
-        // the memory floor for any useful model and has no jniLibs).
+        // For a single universal APK (arm64-v8a + x86_64) set
+        // FASTEL_ANDROID_ABI_FILTER=1 in the environment and build WITHOUT
+        // --split-per-abi (the filter then keeps armeabi-v7a out; 32-bit ARM
+        // has no jniLibs and is below the memory floor for useful models).
+        if (System.getenv("FASTEL_ANDROID_ABI_FILTER") == "1") {
+            ndk {
+                abiFilters.clear()
+                abiFilters += listOf("arm64-v8a", "x86_64")
+            }
+        }
     }
 
     buildTypes {
