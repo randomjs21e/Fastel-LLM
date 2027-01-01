@@ -54,13 +54,12 @@ android {
             }
         }
 
-        ndk {
-            // 32-bit ARM is below the memory floor for any useful model.
-            // x86_64 is kept so the prototype also runs on the Pixel_9a
-            // (API 37, 16 KB pages) emulator during development.
-            abiFilters.clear()
-            abiFilters += listOf("arm64-v8a", "x86_64")
-        }
+        // NOTE: no `ndk.abiFilters` here on purpose — AGP rejects it together
+        // with `--split-per-abi`. Build the supported ABIs explicitly:
+        //   flutter build apk --release --split-per-abi \
+        //     --target-platform android-arm64,android-x64
+        // (arm64-v8a for phones, x86_64 for the emulator; 32-bit ARM is below
+        // the memory floor for any useful model and has no jniLibs).
     }
 
     buildTypes {
@@ -68,6 +67,15 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    // Fastel Server on Android runs the bundled llama-server binary from
+    // jniLibs (libfastel_llama_server.so + llama.cpp libs). Legacy packaging
+    // extracts native libs into nativeLibraryDir so the executable can be run.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
         }
     }
 }

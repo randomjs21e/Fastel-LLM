@@ -100,6 +100,15 @@ curl http://127.0.0.1:11435/v1/chat/completions -H "Content-Type: application/js
 
 Models live in `D:\Fastel\models` (not committed; GGUF downloads from Hugging Face).
 
+### Quick start (Android phone)
+
+1. Install `dist/Fastel-LLM-mobile-arm64-v8a.apk` (release, debug-signed).
+2. Open the app → **Modellər** → **Gemma 4 E2B-it (Telefon · 4B sinfi)** → download (~3.1 GB) and open it. The app starts the
+   bundled llama.cpp server (`libfastel_llama_server.so`) on `127.0.0.1:11435` and connects the chat; subsequent launches
+   auto-start when the model file exists.
+3. Rebuild APKs: `flutter build apk --release --split-per-abi --target-platform android-arm64,android-x64` from `D:\Fastel\app`
+   (needs the prebuilt libs copied into `android/app/src/main/jniLibs/{arm64-v8a,x86_64}/`).
+
 ## Quality smoke (all 6 models, AC)
 
 4 prompts each: “Azərbaycanın paytaxtı haradır?”, 17×23, “What is the capital of France?”, Python `add(a, b)`.
@@ -118,20 +127,32 @@ Raw results: `swarm/reports/M04_quality_smoke.json`.
 ## Tests & builds
 
 - `flutter analyze`: **0 issues**
-- `flutter test`: **47 passed, 2 skipped** (live tests are gated by `FASTEL_LIVE=1`)
+- `flutter test`: **49 passed, 2 skipped** (live tests are gated by `FASTEL_LIVE=1`)
 - `flutter build windows --release`: **OK** (57.3 s; Release folder is self-contained with `engine\` next to `fastel_llm.exe`)
 - Live smoke (Release exe, AC): app auto-started `qwen3-30b-a3b` in **16.1 s**, `/health` 200, chat replied
   “Azərbaycanın paytaxtı Bakıdır.” in 7.0 s; graceful window close killed the `tandem-server.exe` child (port 11435 free).
+- Android release APKs (I06): `flutter build apk --release --split-per-abi --target-platform android-arm64,android-x64`
+  → `app-arm64-v8a-release.apk` (19.7 MB) and `app-x86_64-release.apk` (20.6 MB); copies in `dist/Fastel-LLM-mobile-arm64-v8a.apk`
+  and `dist/Fastel-LLM-mobile-x86_64.apk`. (32-bit ARM is not built; no `ndk.abiFilters` — target-platforms select ABIs.)
 
 ## Phone / Android status
 
 - `llama.cpp` commit `13deddea` (2026-12-31) compiled with NDK 28.2 / CMake 4.4.4 for **x86_64** and **arm64-v8a**
   (`llama-cli` + `llama-server`; builds live locally in `forks/phone-llamacpp/android/`, not committed).
   The arm64 baseline is generic `armv8-a`; an optimized rebuild with `-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16` is the next step for real phones.
-- App: Gemma 4 E2B-it is the default phone/Android model card; Qwen2.5-7B is the second (flagship tier).
+- **Engine in the APK (I06):** the 8 llama.cpp libs + `llama-server` (packaged as `libfastel_llama_server.so`) are copied into
+  `app/android/app/src/main/jniLibs/{arm64-v8a,x86_64}/` and extracted to `nativeLibraryDir` (`useLegacyPackaging = true`,
+  `extractNativeLibs="true"`). On Android `FastelServerManager` resolves `nativeLibraryDir` via `ai.fastel/system`, runs the bundled
+  server on `127.0.0.1:11435` with `LD_LIBRARY_PATH` and phone CPU args (`gemma-4-e2b`: `-c 2048 -t 4 -fa on -rea off`;
+  `qwen2.5-7b`: `-c 2048 -t 4 -fa on`), and connects the chat through the same `fastel-server` endpoint. Desktop MoE flags/env and
+  MTP draft are not used on Android. The app's old FastelCore FFI engine remains only for non-lineup files.
+- **App model:** Gemma 4 E2B-it (`gemma-4-e2b`) is the default/only phone-tier profile (Qwen2.5-7B second); on Android settings
+  normalise any desktop key to `gemma-4-e2b`. On startup the app auto-starts the server only if the model file is already in
+  `<filesDir>/models`; otherwise it stays quiet — download Gemma 4 E2B-it from the Models tab (HF card) and tap open, or re-launch.
 - **Limitation:** emulator tests (Gemma 4 E2B / Qwen2.5-7B) are **blocked** — the Android emulator (qemu) gets
   suspended/killed by host software on this test machine (Roblox/Hyperion + BlueStacks + system sleep); no phone tok/s have been measured yet.
-  Retry requires a Roblox-free window or a physical arm64 device.
+  Retry requires a Roblox-free window or a physical arm64 device. An emulator install/run attempt on 2027-01-01 exited immediately
+  while `RobloxPlayerBeta` was running; the APKs were only content-verified (libs + manifest), not run on a device/emulator.
 
 ## Deferred
 

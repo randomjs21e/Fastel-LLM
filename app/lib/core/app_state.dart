@@ -13,6 +13,7 @@ import 'catalog/model_store.dart';
 import 'chat/chat_controller.dart';
 import 'conversations.dart';
 import 'engagement.dart';
+import 'platform/app_paths.dart';
 import 'settings/app_settings.dart';
 import 'tools/mcp_client.dart';
 import 'tools/tools_store.dart';
@@ -140,14 +141,21 @@ class AppState extends ChangeNotifier {
     String rawKey, {
     bool keepTurns = false,
   }) async {
-    final requested = rawKey.trim().isEmpty
+    final fallbackKey = Platform.isAndroid
+        ? kFastelAndroidDefaultModel
+        : kFastelServerDefaultModel;
+    final raw = rawKey.trim().isEmpty
         ? settings.fastelServerModel.trim()
         : rawKey.trim();
+    final requested = Platform.isAndroid &&
+            !FastelServerProfiles.isAllowedOnAndroid(raw)
+        ? FastelServerProfiles.normalizeKeyForPlatform(raw, android: true)
+        : raw;
     final key = FastelServerProfiles.isKnownKey(requested)
         ? requested
-        : kFastelServerDefaultModel;
+        : fallbackKey;
     if (!FastelServerProfiles.isKnownKey(requested)) {
-      _serverError = 'Naməlum Fastel Server modeli: $requested';
+      _serverError = 'Naməlum Fastel Server modeli: $raw';
       notifyListeners();
       return false;
     }
@@ -462,6 +470,30 @@ class AppState extends ChangeNotifier {
   /// in [serverError] and the old local `lastModelFile` path is tried instead.
   Future<void> restoreLastSession() async {
     if (chat.isLoaded || chat.isLoading) return;
+    if (Platform.isAndroid && settings.fastelServerAuto) {
+      // Phone: auto-start only when the chosen phone model file is already on
+      // the device. If it is missing, stay quiet (no error banner) — the
+      // catalog lets the user download Gemma 4 E2B-it in-app.
+      final key = FastelServerProfiles.normalizeKeyForPlatform(
+        settings.fastelServerModel,
+        android: true,
+      );
+      final fileName = FastelServerProfiles.fileNameForKey(key);
+      if (fileName == null) return;
+      final modelFile = File(
+        '${AppPaths.modelsDir.path}${Platform.pathSeparator}$fileName',
+      );
+      if (!modelFile.existsSync()) return;
+      final ok = await ensureServerModel(key);
+      if (ok) {
+        final convId = settings.lastConversationId;
+        final conv = convId.isEmpty ? null : chat.conversations.byId(convId);
+        if (conv != null && conv.modelFileName.startsWith('api:')) {
+          await openConversation(conv);
+        }
+      }
+      return;
+    }
     if (Platform.isWindows &&
         settings.fastelServerAuto &&
         server.isAvailable) {

@@ -431,4 +431,188 @@ void main() {
     expect(legacy?.model, '');
     expect(parseRemoteConversationFileName('Qwen3-30B-A3B.gguf'), isNull);
   });
+
+  test('Android allowed-key mapping and default endpoint model', () {
+    expect(kFastelAndroidDefaultModel, 'gemma-4-e2b');
+    expect(kFastelAndroidServerLib, 'libfastel_llama_server.so');
+    for (final k in ['gemma-4-e2b', 'qwen2.5-7b']) {
+      expect(FastelServerProfiles.isAllowedOnAndroid(k), isTrue, reason: k);
+      expect(
+        FastelServerProfiles.normalizeKeyForPlatform(k, android: true),
+        k,
+      );
+    }
+    for (final k in [
+      'qwen3-30b-a3b',
+      'glm-4.7-flash',
+      'qwen3-next-80b',
+      'gpt-oss-120b',
+      'unknown',
+      '',
+    ]) {
+      expect(FastelServerProfiles.isAllowedOnAndroid(k), isFalse, reason: k);
+      expect(
+        FastelServerProfiles.normalizeKeyForPlatform(k, android: true),
+        'gemma-4-e2b',
+        reason: k,
+      );
+    }
+    // Desktop keeps known keys and falls back to qwen3-30b-a3b.
+    expect(
+      FastelServerProfiles.normalizeKeyForPlatform('gemma-4-e2b', android: false),
+      'gemma-4-e2b',
+    );
+    expect(
+      FastelServerProfiles.normalizeKeyForPlatform('glm-4.7-flash', android: false),
+      'glm-4.7-flash',
+    );
+    expect(
+      FastelServerProfiles.normalizeKeyForPlatform('stale-key', android: false),
+      kFastelServerDefaultModel,
+    );
+
+    expect(
+      AppSettings.defaultServerEndpointFor(android: true).model,
+      'gemma-4-e2b',
+    );
+    expect(
+      AppSettings.defaultServerEndpointFor(android: false).model,
+      kFastelServerDefaultModel,
+    );
+    expect(AppSettings.defaults().fastelServerModel, kFastelServerDefaultModel);
+  });
+
+  test('Android launch args/env use phone CPU flags and LD_LIBRARY_PATH', () {
+    expect(FastelServerProfiles.androidArgsFor('gemma-4-e2b'), [
+      '-c',
+      '2048',
+      '-t',
+      '4',
+      '-fa',
+      'on',
+      '-rea',
+      'off',
+    ]);
+    expect(FastelServerProfiles.androidArgsFor('qwen2.5-7b'), [
+      '-c',
+      '2048',
+      '-t',
+      '4',
+      '-fa',
+      'on',
+    ]);
+    // Best-effort generic for other keys (still no desktop MoE flags).
+    expect(FastelServerProfiles.androidArgsFor('qwen3-30b-a3b'), [
+      '-c',
+      '2048',
+      '-t',
+      '4',
+      '-fa',
+      'on',
+      '-rea',
+      'off',
+    ]);
+
+    const nativeDir = '/data/app/~~abc/ai.fastel.fastel_llm-xyz/lib/arm64';
+    final spec = buildFastelLaunchSpec(
+      platform: 'android',
+      key: 'gemma-4-e2b',
+      executablePath: '$nativeDir/libfastel_llama_server.so',
+      modelPath: '/data/user/0/ai.fastel.fastel_llm/files/models/gemma-4-E2B-it-Q4_K_M.gguf',
+      host: kFastelServerHost,
+      port: kFastelServerPort,
+      profile: kFastelServerProfiles['gemma-4-e2b'],
+      draftPath: '/data/user/0/ai.fastel.fastel_llm/files/models/mtp-gemma-4-E2B-it.gguf',
+      baseEnvironment: const {'PATH': '/system/bin', 'HOME': '/data'},
+    );
+    expect(spec.executable, '$nativeDir/libfastel_llama_server.so');
+    expect(spec.workingDirectory, nativeDir);
+    expect(spec.usesDraft, isFalse); // MTP draft omitted on Android for now
+    expect(spec.arguments, [
+      '--host',
+      '127.0.0.1',
+      '--port',
+      '11435',
+      '-m',
+      '/data/user/0/ai.fastel.fastel_llm/files/models/gemma-4-E2B-it-Q4_K_M.gguf',
+      '--alias',
+      'gemma-4-e2b',
+      '--jinja',
+      '-c',
+      '2048',
+      '-t',
+      '4',
+      '-fa',
+      'on',
+      '-rea',
+      'off',
+    ]);
+    expect(spec.arguments, isNot(contains('-md')));
+    expect(spec.arguments, isNot(contains('--spec-type')));
+    expect(spec.arguments, isNot(contains('-ngl')));
+    expect(spec.environment['LD_LIBRARY_PATH'], nativeDir);
+    expect(spec.environment['PATH'], '/system/bin');
+    expect(spec.environment.containsKey('LLAMA_LAYER_MAJOR'), isFalse);
+    expect(spec.environment.containsKey('LLAMA_MOE_CPU'), isFalse);
+
+    // Even when a desktop profile is passed, Android ignores its MoE args/env.
+    final qwenSpec = buildFastelLaunchSpec(
+      platform: 'android',
+      key: 'qwen3-30b-a3b',
+      executablePath: '$nativeDir/libfastel_llama_server.so',
+      modelPath: '/models/Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf',
+      host: kFastelServerHost,
+      port: kFastelServerPort,
+      profile: kFastelServerProfiles['qwen3-30b-a3b'],
+      baseEnvironment: const {'LD_LIBRARY_PATH': '/vendor/lib64'},
+    );
+    expect(qwenSpec.arguments, isNot(contains('--moe-cache-margin-mib')));
+    expect(qwenSpec.arguments, isNot(contains('-ctk')));
+    expect(qwenSpec.arguments, containsAllInOrder(['-c', '2048']));
+    expect(qwenSpec.arguments, containsAllInOrder(['-rea', 'off']));
+    expect(qwenSpec.environment['LD_LIBRARY_PATH'], '$nativeDir:/vendor/lib64');
+    expect(qwenSpec.environment.containsKey('LLAMA_MOE_ZERO_SPLIT'), isFalse);
+
+    // Desktop spec still carries profile args/env and the MTP draft.
+    final desktop = buildFastelLaunchSpec(
+      platform: 'desktop',
+      key: 'gemma-4-e2b',
+      executablePath: r'D:\Fastel\fastel_server\engine\tandem-server.exe',
+      modelPath: r'D:\Fastel\models\gemma-4-E2B-it-Q4_K_M.gguf',
+      host: kFastelServerHost,
+      port: kFastelServerPort,
+      profile: kFastelServerProfiles['gemma-4-e2b'],
+      draftPath: r'D:\Fastel\models\mtp-gemma-4-E2B-it.gguf',
+      baseEnvironment: const {'PATH': r'C:\Windows'},
+    );
+    expect(desktop.usesDraft, isTrue);
+    expect(
+      desktop.arguments,
+      containsAllInOrder(['-md', r'D:\Fastel\models\mtp-gemma-4-E2B-it.gguf']),
+    );
+    expect(desktop.arguments, containsAllInOrder(['--spec-type', 'draft-mtp']));
+    expect(desktop.arguments, isNot(contains('-t')));
+    expect(
+      desktop.environment['PATH'],
+      r'D:\Fastel\fastel_server\engine;C:\Windows',
+    );
+    expect(desktop.environment.containsKey('LD_LIBRARY_PATH'), isFalse);
+
+    final qwenDesktop = buildFastelLaunchSpec(
+      platform: 'desktop',
+      key: 'qwen3-30b-a3b',
+      executablePath: r'D:\Fastel\fastel_server\engine\tandem-server.exe',
+      modelPath: r'D:\Fastel\models\Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf',
+      host: kFastelServerHost,
+      port: kFastelServerPort,
+      profile: kFastelServerProfiles['qwen3-30b-a3b'],
+      baseEnvironment: const {},
+    );
+    expect(
+      qwenDesktop.arguments,
+      containsAllInOrder(['--moe-cache-margin-mib', '256']),
+    );
+    expect(qwenDesktop.environment['LLAMA_LAYER_MAJOR'], '1');
+    expect(qwenDesktop.environment['LLAMA_MOE_ZERO_SPLIT'], '1');
+  });
 }

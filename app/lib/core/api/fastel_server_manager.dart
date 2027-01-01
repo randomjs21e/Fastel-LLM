@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
 import '../platform/app_paths.dart';
 
 /// Default local Fastel Server endpoint (Engine A / tandem.cpp, port 11435).
@@ -12,6 +14,14 @@ const int kFastelServerPort = 11435;
 const String kFastelServerBaseUrl = 'http://127.0.0.1:11435/v1';
 const String kFastelServerApiKey = 'fastel';
 const String kFastelServerDefaultModel = 'qwen3-30b-a3b';
+
+/// Android defaults / allowed phone profiles. The big desktop MoE models are
+/// hidden on Android by default; Gemma 4 E2B-it is the phone model.
+const String kFastelAndroidDefaultModel = 'gemma-4-e2b';
+
+/// Name of the `llama-server` executable packaged into `jniLibs` (Android
+/// extracts it into `nativeLibraryDir` as an executable `.so`).
+const String kFastelAndroidServerLib = 'libfastel_llama_server.so';
 
 /// The launcher's profiles file (kept in sync with the embedded defaults; its
 /// `server_exe` is also one of the executable search candidates).
@@ -171,6 +181,126 @@ abstract final class FastelServerProfiles {
     final key = keyForFile(fileName);
     return key == null ? fileName : kFastelServerProfiles[key]!.title;
   }
+
+  /// Phone-friendly profiles shown/allowed on Android by default.
+  static const Set<String> androidKeys = {'gemma-4-e2b', 'qwen2.5-7b'};
+
+  static bool isAllowedOnAndroid(String key) => androidKeys.contains(key.trim());
+
+  /// Maps a stored/requested key to a valid key for the current platform:
+  /// Android only accepts [androidKeys] (anything else → `gemma-4-e2b`);
+  /// desktop accepts any known key (unknown → `qwen3-30b-a3b`).
+  static String normalizeKeyForPlatform(
+    String rawKey, {
+    required bool android,
+    String? androidDefaultKey,
+  }) {
+    final k = rawKey.trim();
+    if (android) {
+      return androidKeys.contains(k)
+          ? k
+          : (androidDefaultKey ?? kFastelAndroidDefaultModel);
+    }
+    return isKnownKey(k) ? k : kFastelServerDefaultModel;
+  }
+
+  /// Android CPU args per key (no desktop MoE env/flags; `-rea off` is
+  /// supported by the bundled llama.cpp build; MTP draft is omitted for now).
+  static List<String> androidArgsFor(String key) {
+    switch (key.trim()) {
+      case 'gemma-4-e2b':
+        return const ['-c', '2048', '-t', '4', '-fa', 'on', '-rea', 'off'];
+      case 'qwen2.5-7b':
+        return const ['-c', '2048', '-t', '4', '-fa', 'on'];
+      default:
+        // Other lineup keys (best effort if a user side-loaded the file).
+        return const ['-c', '2048', '-t', '4', '-fa', 'on', '-rea', 'off'];
+    }
+  }
+}
+
+/// Fully resolved process launch description (pure, testable on any host).
+class FastelLaunchSpec {
+  const FastelLaunchSpec({
+    required this.executable,
+    required this.arguments,
+    required this.environment,
+    required this.workingDirectory,
+    this.usesDraft = false,
+  });
+
+  final String executable;
+  final List<String> arguments;
+  final Map<String, String> environment;
+  final String workingDirectory;
+  final bool usesDraft;
+}
+
+/// Builds the launch spec for desktop (Engine A / tandem.cpp) or Android
+/// (bundled llama.cpp `llama-server` in `nativeLibraryDir`).
+///
+/// [platform] is `'android'` or anything else for desktop. On Android the
+/// desktop profile `args`/`env` are NOT used; Android CPU args come from
+/// [FastelServerProfiles.androidArgsFor], `LD_LIBRARY_PATH` points at the
+/// native library folder and the MTP draft is omitted unless
+/// [androidIncludeDraft] is explicitly true.
+FastelLaunchSpec buildFastelLaunchSpec({
+  required String platform,
+  required String key,
+  required String executablePath,
+  required String modelPath,
+  required String host,
+  required int port,
+  FastelServerProfile? profile,
+  String? draftPath,
+  Map<String, String>? baseEnvironment,
+  bool androidIncludeDraft = false,
+}) {
+  final android = platform == 'android';
+  final exeDir = File(executablePath).parent.path;
+  final args = <String>[
+    '--host',
+    host,
+    '--port',
+    '$port',
+    '-m',
+    modelPath,
+    '--alias',
+    key,
+    '--jinja',
+  ];
+  final env = <String, String>{...(baseEnvironment ?? Platform.environment)};
+  var usesDraft = false;
+  if (android) {
+    if (androidIncludeDraft && draftPath != null && draftPath.trim().isNotEmpty) {
+      args.addAll(['-md', draftPath]);
+      usesDraft = true;
+    }
+    args.addAll(FastelServerProfiles.androidArgsFor(key));
+    final oldLd = env['LD_LIBRARY_PATH'] ?? '';
+    env['LD_LIBRARY_PATH'] = oldLd.isEmpty ? exeDir : '$exeDir:$oldLd';
+  } else {
+    if (draftPath != null && draftPath.trim().isNotEmpty) {
+      args.addAll(['-md', draftPath]);
+      usesDraft = true;
+    }
+    args.addAll(profile?.args ?? const []);
+    env.addAll(profile?.env ?? const {});
+    final pathKey = env.keys.firstWhere(
+      (k) => k.toUpperCase() == 'PATH',
+      orElse: () => 'PATH',
+    );
+    final oldPath = env[pathKey] ?? '';
+    final pathSep = Platform.isWindows ? ';' : ':';
+    env[pathKey] = oldPath.isEmpty ? exeDir : '$exeDir$pathSep$oldPath';
+  }
+  return FastelLaunchSpec(
+    executable: executablePath,
+    arguments: args,
+    environment: env,
+    workingDirectory: exeDir,
+    usesDraft: usesDraft,
+  );
 }
 
 class FastelServerStartResult {
@@ -192,7 +322,12 @@ class FastelServerStartResult {
   final String? error;
 }
 
-/// Manages the bundled Engine A `tandem-server.exe` child process.
+/// Manages the bundled Fastel Server child process.
+///
+/// Desktop: Engine A `tandem-server.exe`.
+/// Android: bundled llama.cpp `llama-server`, packaged as
+/// `libfastel_llama_server.so` in `jniLibs` and run from `nativeLibraryDir`
+/// with `LD_LIBRARY_PATH=<nativeLibraryDir>` and Android CPU args.
 ///
 /// - Spawns `tandem-server.exe --host 127.0.0.1 --port 11435 -m MODEL
 ///   --alias KEY --jinja [-md DRAFT] ...profile.args` with the profile env
@@ -222,6 +357,11 @@ class FastelServerManager {
   final Duration pollInterval;
   final Duration startTimeout;
 
+  static const MethodChannel _systemChannel = MethodChannel('ai.fastel/system');
+
+  String? _androidNativeLibraryDir;
+  String? _androidExecutablePath;
+
   Process? _process;
   String? _currentKey;
   bool _startedByUs = false;
@@ -249,13 +389,41 @@ class FastelServerManager {
 
   String get modelsDir => modelsDirOverride ?? AppPaths.modelsDir.path;
 
-  /// First existing tandem-server.exe candidate, or `null`.
-  String? get executablePath =>
-      executableOverride ?? resolveExecutablePath();
+  /// Desktop: first existing tandem-server.exe candidate. Android: the
+  /// extracted `libfastel_llama_server.so` (resolved asynchronously at start).
+  String? get executablePath => Platform.isAndroid
+      ? _androidExecutablePath
+      : (executableOverride ?? resolveExecutablePath());
 
   bool get isAvailable {
+    if (Platform.isAndroid) {
+      // The server executable is packaged in the APK's jniLibs; the exact
+      // extracted path is resolved from nativeLibraryDir in `start()`.
+      return true;
+    }
     final path = executablePath;
     return path != null && File(path).existsSync();
+  }
+
+  /// Resolves `nativeLibraryDir` through the `ai.fastel/system` channel and
+  /// returns `<nativeLibraryDir>/libfastel_llama_server.so`.
+  Future<String?> _resolveAndroidExecutable() async {
+    var dir = _androidNativeLibraryDir;
+    if (dir == null || dir.isEmpty) {
+      try {
+        final raw = await _systemChannel.invokeMethod<String>('nativeLibraryDir');
+        if (raw != null && raw.trim().isNotEmpty) {
+          dir = raw.trim();
+          _androidNativeLibraryDir = dir;
+        }
+      } catch (_) {
+        dir = null;
+      }
+    }
+    if (dir == null || dir.isEmpty) return null;
+    final exe = _join(dir, kFastelAndroidServerLib);
+    _androidExecutablePath = exe;
+    return exe;
   }
 
   /// Candidate order: env override → `<app dir>\engine\tandem-server.exe` →
@@ -326,7 +494,10 @@ class FastelServerManager {
     Duration? timeout,
     void Function(String key)? onSpawned,
   }) async {
-    final key = rawKey.trim().isEmpty ? kFastelServerDefaultModel : rawKey.trim();
+    final fallbackKey = Platform.isAndroid
+        ? kFastelAndroidDefaultModel
+        : kFastelServerDefaultModel;
+    final key = rawKey.trim().isEmpty ? fallbackKey : rawKey.trim();
     final profile = profiles[key];
     if (profile == null) {
       _error = 'Naməlum Fastel Server modeli: $key';
@@ -398,12 +569,29 @@ class FastelServerManager {
         return FastelServerStartResult(ok: false, error: _error);
       }
 
-      final exe = executablePath;
-      if (exe == null || !File(exe).existsSync()) {
-        _error =
-            'Fastel Server mühərriki tapılmadı (tandem-server.exe). '
-            'Axtarılan yerlər: ${executableCandidates().join('; ')}';
-        return FastelServerStartResult(ok: false, error: _error);
+      final android = Platform.isAndroid;
+      String? exe;
+      if (android) {
+        exe = await _resolveAndroidExecutable();
+        if (exe == null) {
+          _error =
+              'Android nativeLibraryDir alınmadı (ai.fastel/system → '
+              'nativeLibraryDir). Fastel Server mühərriki '
+              '($kFastelAndroidServerLib) tapılmadı.';
+          return FastelServerStartResult(ok: false, error: _error);
+        }
+        if (!File(exe).existsSync()) {
+          _error = 'Fastel Server mühərriki tapılmadı: $exe';
+          return FastelServerStartResult(ok: false, error: _error);
+        }
+      } else {
+        exe = executablePath;
+        if (exe == null || !File(exe).existsSync()) {
+          _error =
+              'Fastel Server mühərriki tapılmadı (tandem-server.exe). '
+              'Axtarılan yerlər: ${executableCandidates().join('; ')}';
+          return FastelServerStartResult(ok: false, error: _error);
+        }
       }
       final modelPath = _join(modelsDir, profile.fileName);
       if (!File(modelPath).existsSync()) {
@@ -411,41 +599,30 @@ class FastelServerManager {
         return FastelServerStartResult(ok: false, error: _error);
       }
       String? draftPath;
-      if (profile.draft != null && profile.draft!.trim().isNotEmpty) {
+      if (!android &&
+          profile.draft != null &&
+          profile.draft!.trim().isNotEmpty) {
         final candidate = _join(modelsDir, profile.draft!.trim());
         if (File(candidate).existsSync()) draftPath = candidate;
       }
 
-      final exeDir = File(exe).parent.path;
-      final args = <String>[
-        '--host',
-        host,
-        '--port',
-        '$port',
-        '-m',
-        modelPath,
-        '--alias',
-        key,
-        '--jinja',
-      ];
-      if (draftPath != null) args.addAll(['-md', draftPath]);
-      args.addAll(profile.args);
-
-      final env = <String, String>{...Platform.environment, ...profile.env};
-      final pathKey = env.keys.firstWhere(
-        (k) => k.toUpperCase() == 'PATH',
-        orElse: () => 'PATH',
+      final spec = buildFastelLaunchSpec(
+        platform: android ? 'android' : 'desktop',
+        key: key,
+        executablePath: exe,
+        modelPath: modelPath,
+        host: host,
+        port: port,
+        profile: profile,
+        draftPath: draftPath,
+        baseEnvironment: Platform.environment,
       );
-      final oldPath = env[pathKey] ?? '';
-      env[pathKey] = oldPath.isEmpty
-          ? exeDir
-          : '$exeDir${Platform.pathSeparator}$oldPath';
 
       final proc = await Process.start(
-        exe,
-        args,
-        workingDirectory: exeDir,
-        environment: env,
+        spec.executable,
+        spec.arguments,
+        workingDirectory: spec.workingDirectory,
+        environment: spec.environment,
         runInShell: false,
       );
       _process = proc;

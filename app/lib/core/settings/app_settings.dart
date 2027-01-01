@@ -79,6 +79,16 @@ Qaydalar:
     model: kFastelServerDefaultModel,
   );
 
+  /// Same endpoint, but with the phone model (`gemma-4-e2b`) on Android.
+  static RemoteEndpoint defaultServerEndpointFor({required bool android}) =>
+      RemoteEndpoint(
+        id: kFastelServerId,
+        label: kFastelServerLabel,
+        baseUrl: kFastelServerBaseUrl,
+        apiKey: kFastelServerApiKey,
+        model: android ? kFastelAndroidDefaultModel : kFastelServerDefaultModel,
+      );
+
   /// Verified, compact facts about the Fastel app injected into the system
   /// prompt for the general models in the lineup (Qwen3-30B-A3B,
   /// GLM-4.7-Flash, Qwen3-Next-80B-A3B, gpt-oss-120b, Gemma 4 E2B-it,
@@ -148,11 +158,13 @@ Qaydalar:
     draftSpecTokens: 4,
     moeCacheCpuShare: 0.5,
     moeCacheMb: 0,
-    apiEndpoints: const [defaultServerEndpoint],
+    apiEndpoints: [defaultServerEndpointFor(android: Platform.isAndroid)],
     apiServerEnabled: false,
     apiServerLan: false,
     apiServerPort: 11435,
-    fastelServerModel: kFastelServerDefaultModel,
+    fastelServerModel: Platform.isAndroid
+        ? kFastelAndroidDefaultModel
+        : kFastelServerDefaultModel,
     fastelServerAuto: true,
     xp: 0,
     streakDays: 0,
@@ -324,15 +336,33 @@ Qaydalar:
       // Seed the local Fastel Server endpoint when no API endpoint is saved
       // yet (fresh install or pre-endpoint settings). A user who already has
       // endpoints keeps their list untouched.
+      final android = Platform.isAndroid;
       var endpoints = _parseEndpoints(json['apiEndpoints']);
       if (endpoints.isEmpty) {
-        endpoints = const [defaultServerEndpoint];
+        endpoints = [defaultServerEndpointFor(android: android)];
+      } else if (android) {
+        // Phone: only Gemma 4 E2B / Qwen2.5-7B are valid server profiles.
+        endpoints = [
+          for (final e in endpoints)
+            e.id == kFastelServerId
+                ? e.copyWith(
+                    model: FastelServerProfiles.normalizeKeyForPlatform(
+                      e.model,
+                      android: true,
+                    ),
+                  )
+                : e,
+        ];
       }
       final rawServerModel =
           (json['fastelServerModel'] as String? ?? '').trim();
-      final serverModel = FastelServerProfiles.isKnownKey(rawServerModel)
-          ? rawServerModel
-          : d.fastelServerModel;
+      // Android only accepts the phone keys (Gemma 4 E2B / Qwen2.5-7B);
+      // desktop accepts any known key. Unknown/stale keys fall back to the
+      // platform default.
+      final serverModel = FastelServerProfiles.normalizeKeyForPlatform(
+        rawServerModel,
+        android: Platform.isAndroid,
+      );
 
       return AppSettings._(
         localeCode: json['locale'] as String? ?? d.localeCode,

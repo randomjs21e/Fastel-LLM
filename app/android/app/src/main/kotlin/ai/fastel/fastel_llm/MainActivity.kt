@@ -17,6 +17,9 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "appSupportDir" -> result.success(filesDir.absolutePath)
 
+                    "nativeLibraryDir" ->
+                        result.success(applicationInfo.nativeLibraryDir)
+
                     "startDownloadService" -> {
                         val intent = Intent(this, DownloadService::class.java)
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

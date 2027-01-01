@@ -86,9 +86,8 @@ Future<void> main() async {
 
   runApp(FastelApp(state: state));
 
-  // Desktop: reopen the last model + conversation in the background so the
-  // first question after launch does not wait for a manual model pick.
-  if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
-    unawaited(state.restoreLastSession());
-  }
+  // Restore the last session in the background: desktop/Android auto-start
+  // Fastel Server (Android only when the phone model file already exists),
+  // otherwise the old local FastelCore path is used.
+  unawaited(state.restoreLastSession());
 }
