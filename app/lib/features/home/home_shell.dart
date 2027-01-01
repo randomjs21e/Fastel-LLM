@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_state.dart';
 import '../../core/conversations.dart';
 import '../../core/device_advisor.dart';
+import '../../core/platform/app_paths.dart';
 import '../../core/theme/palette.dart';
 import '../benchmarks/benchmark_screen.dart';
 import '../catalog/catalog_screen.dart';
 import '../chat/chat_screen.dart';
 import '../settings/settings_screen.dart';
+import '../tools/tools_screen.dart';
 import '../widgets/download_banner.dart';
 import '../widgets/fastel_logo.dart';
 
@@ -17,18 +19,36 @@ class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
   static const _destinations = [
-    (icon: Icons.chat_bubble_outline_rounded, active: Icons.chat_bubble_rounded, label: 'Söhbət'),
-    (icon: Icons.memory_rounded, active: Icons.memory_rounded, label: 'Modellər'),
-    (icon: Icons.speed_rounded, active: Icons.speed_rounded, label: 'Benchmark'),
+    (
+      icon: Icons.chat_bubble_outline_rounded,
+      active: Icons.chat_bubble_rounded,
+      label: 'Söhbət',
+    ),
+    (
+      icon: Icons.memory_rounded,
+      active: Icons.memory_rounded,
+      label: 'Modellər',
+    ),
+    (
+      icon: Icons.speed_rounded,
+      active: Icons.speed_rounded,
+      label: 'Benchmark',
+    ),
     (icon: Icons.tune_rounded, active: Icons.tune_rounded, label: 'Ayarlar'),
+    (
+      icon: Icons.handyman_outlined,
+      active: Icons.handyman_rounded,
+      label: 'Alətlər',
+    ),
   ];
 
   List<Widget> _screens(int tab) => [
-        const ChatScreen(),
-        ModelsScreen(visible: tab == 1),
-        const BenchmarkScreen(),
-        const SettingsScreen(),
-      ];
+    const ChatScreen(),
+    ModelsScreen(visible: tab == 1),
+    const BenchmarkScreen(),
+    const SettingsScreen(),
+    const ToolsScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +120,7 @@ class _SidebarRail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 46,
-      color: FastelPalette.surface,
+      color: context.panel,
       child: Column(
         children: [
           const SizedBox(height: 10),
@@ -109,9 +129,9 @@ class _SidebarRail extends StatelessWidget {
             child: IconButton(
               onPressed: state.toggleSidebar,
               iconSize: 19,
-              icon: const Icon(
+              icon: Icon(
                 Icons.keyboard_double_arrow_right_rounded,
-                color: FastelPalette.text,
+                color: context.fg,
               ),
             ),
           ),
@@ -121,10 +141,7 @@ class _SidebarRail extends StatelessWidget {
             child: IconButton(
               onPressed: state.startNewChat,
               iconSize: 18,
-              icon: const Icon(
-                Icons.add_rounded,
-                color: FastelPalette.muted,
-              ),
+              icon: Icon(Icons.add_rounded, color: context.sub),
             ),
           ),
         ],
@@ -161,18 +178,19 @@ class _SidebarState extends State<_Sidebar> {
     final conversations = query.isEmpty
         ? all
         : all
-            .where((c) =>
-                c.title.toLowerCase().contains(query) ||
-                c.modelName.toLowerCase().contains(query))
-            .toList(growable: false);
+              .where(
+                (c) =>
+                    c.title.toLowerCase().contains(query) ||
+                    c.modelName.toLowerCase().contains(query),
+              )
+              .toList(growable: false);
 
     return Container(
       width: 256,
-      color: FastelPalette.surface,
+      color: context.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Brand row
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 4, 6),
             child: Row(
@@ -185,16 +203,15 @@ class _SidebarState extends State<_Sidebar> {
                   child: IconButton(
                     onPressed: state.toggleSidebar,
                     iconSize: 17,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.keyboard_double_arrow_left_rounded,
-                      color: FastelPalette.muted,
+                      color: context.sub,
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          // Compact New chat row (desktop toolbar style, not a fat pill)
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
             child: _ToolbarRow(
@@ -203,7 +220,6 @@ class _SidebarState extends State<_Sidebar> {
               onTap: state.startNewChat,
             ),
           ),
-          // Search chats
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
             child: SizedBox(
@@ -214,31 +230,28 @@ class _SidebarState extends State<_Sidebar> {
                 style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
                 decoration: InputDecoration(
                   hintText: 'Söhbətlərdə axtar...',
-                  hintStyle: TextStyle(
-                    fontSize: 12,
-                    color: FastelPalette.muted,
-                  ),
-                  prefixIcon: const Icon(
+                  hintStyle: TextStyle(fontSize: 12, color: context.sub),
+                  prefixIcon: Icon(
                     Icons.search_rounded,
                     size: 15,
-                    color: FastelPalette.muted,
+                    color: context.sub,
                   ),
-                  prefixIconConstraints:
-                      const BoxConstraints(minWidth: 30, minHeight: 30),
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                  fillColor: FastelPalette.surfaceHigh,
+                  prefixIconConstraints: const BoxConstraints(
+                    minWidth: 30,
+                    minHeight: 30,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  fillColor: context.fill,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(7),
-                    borderSide: const BorderSide(color: FastelPalette.stroke),
+                    borderSide: BorderSide(color: context.line),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(7),
-                    borderSide: const BorderSide(color: FastelPalette.stroke),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(7),
-                    borderSide: const BorderSide(color: Color(0xFF555555)),
+                    borderSide: BorderSide(color: context.line),
                   ),
                 ),
               ),
@@ -252,7 +265,7 @@ class _SidebarState extends State<_Sidebar> {
                 fontSize: 9.5,
                 letterSpacing: 0.9,
                 fontWeight: FontWeight.w700,
-                color: FastelPalette.muted,
+                color: context.sub,
               ),
             ),
           ),
@@ -264,9 +277,9 @@ class _SidebarState extends State<_Sidebar> {
                       query.isEmpty
                           ? 'Hələ söhbət yoxdur. İlk mesajınızdan sonra burada görünəcək.'
                           : 'Axtarışa uyğun söhbət tapılmadı.',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: FastelPalette.muted,
+                        color: context.sub,
                         height: 1.4,
                       ),
                     ),
@@ -274,18 +287,16 @@ class _SidebarState extends State<_Sidebar> {
                 : ListView.builder(
                     padding: const EdgeInsets.fromLTRB(6, 0, 6, 6),
                     itemCount: conversations.length,
-                    itemBuilder: (context, index) => _ConversationItem(
+                    itemBuilder: (context, index) => ConversationListItem(
                       conversation: conversations[index],
-                      selected: state.chat.currentConversationId ==
+                      selected:
+                          state.chat.currentConversationId ==
                           conversations[index].id,
                       onTap: () => state.openConversation(conversations[index]),
-                      onDelete: () =>
-                          state.chat.deleteConversation(conversations[index].id),
                     ),
                   ),
           ),
           const Divider(),
-          // Compact bottom navigation
           Padding(
             padding: const EdgeInsets.fromLTRB(6, 6, 6, 4),
             child: Column(
@@ -300,12 +311,11 @@ class _SidebarState extends State<_Sidebar> {
               ],
             ),
           ),
-          // Device status line (desktop status strip, not a card)
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 4, 12, 10),
             child: Row(
               children: [
-                const Icon(Icons.laptop_rounded, size: 13, color: FastelPalette.muted),
+                Icon(Icons.laptop_rounded, size: 13, color: context.sub),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -313,10 +323,7 @@ class _SidebarState extends State<_Sidebar> {
                     '${DeviceAdvisor.storageGb(device)} GB boş',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      color: FastelPalette.muted,
-                    ),
+                    style: TextStyle(fontSize: 10.5, color: context.sub),
                   ),
                 ),
               ],
@@ -329,7 +336,11 @@ class _SidebarState extends State<_Sidebar> {
 }
 
 class _ToolbarRow extends StatelessWidget {
-  const _ToolbarRow({required this.icon, required this.label, required this.onTap});
+  const _ToolbarRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -338,7 +349,7 @@ class _ToolbarRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: FastelPalette.surfaceHigh,
+      color: context.fill,
       borderRadius: BorderRadius.circular(7),
       child: InkWell(
         borderRadius: BorderRadius.circular(7),
@@ -348,11 +359,11 @@ class _ToolbarRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(7),
-            border: Border.all(color: FastelPalette.stroke),
+            border: Border.all(color: context.line),
           ),
           child: Row(
             children: [
-              Icon(icon, size: 17, color: FastelPalette.text),
+              Icon(icon, size: 17, color: context.fg),
               const SizedBox(width: 8),
               Text(
                 label,
@@ -362,10 +373,10 @@ class _ToolbarRow extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              const Icon(
+              Icon(
                 Icons.keyboard_arrow_right_rounded,
                 size: 16,
-                color: FastelPalette.muted,
+                color: context.sub,
               ),
             ],
           ),
@@ -390,11 +401,9 @@ class _NavRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? FastelPalette.text : FastelPalette.muted;
+    final color = selected ? context.fg : context.sub;
     return Material(
-      color: selected
-          ? FastelPalette.primary.withValues(alpha: 0.08)
-          : Colors.transparent,
+      color: selected ? context.fg.withValues(alpha: 0.07) : Colors.transparent,
       borderRadius: BorderRadius.circular(6),
       child: InkWell(
         borderRadius: BorderRadius.circular(6),
@@ -422,22 +431,92 @@ class _NavRow extends StatelessWidget {
   }
 }
 
-class _ConversationItem extends StatelessWidget {
-  const _ConversationItem({
+class ConversationListItem extends StatelessWidget {
+  const ConversationListItem({
+    super.key,
     required this.conversation,
     required this.selected,
     required this.onTap,
-    required this.onDelete,
   });
 
   final Conversation conversation;
   final bool selected;
   final VoidCallback onTap;
-  final VoidCallback onDelete;
 
   String _time(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')} '
       '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+
+  Future<void> _menu(BuildContext context, AppState state) async {
+    final store = state.chat.conversations;
+    final box = context.findRenderObject() as RenderBox?;
+    final overlay =
+        Navigator.of(context).overlay?.context.findRenderObject() as RenderBox?;
+    final position = (box != null && overlay != null)
+        ? RelativeRect.fromRect(
+            Rect.fromPoints(
+              box.localToGlobal(Offset.zero, ancestor: overlay),
+              box.localToGlobal(
+                box.size.bottomRight(Offset.zero),
+                ancestor: overlay,
+              ),
+            ),
+            Offset.zero & overlay.size,
+          )
+        : const RelativeRect.fromLTRB(120, 120, 120, 120);
+    final action = await showMenu<String>(
+      context: context,
+      position: position,
+      items: [
+        PopupMenuItem(
+          value: 'pin',
+          child: Text(conversation.pinned ? 'Pin-i çıxar' : 'Pinnə (sabitlə)'),
+        ),
+        const PopupMenuItem(value: 'rename', child: Text('Adını dəyiş')),
+        const PopupMenuItem(value: 'export', child: Text('Markdown ixrac et')),
+        const PopupMenuItem(
+          value: 'delete',
+          child: Text('Sil', style: TextStyle(color: FastelPalette.danger)),
+        ),
+      ],
+    );
+    if (action == null || !context.mounted) return;
+    if (action == 'pin') {
+      await store.togglePin(conversation.id);
+    } else if (action == 'rename') {
+      final c = TextEditingController(text: conversation.title);
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Söhbətin adını dəyiş'),
+          content: TextField(
+            controller: c,
+            autofocus: true,
+            decoration: const InputDecoration(hintText: 'Yeni ad'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Ləğv et'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Saxla'),
+            ),
+          ],
+        ),
+      );
+      if (ok == true) await store.rename(conversation.id, c.text);
+      c.dispose();
+    } else if (action == 'export') {
+      await AppPaths.shareText(
+        conversation.toMarkdown(),
+        subject: conversation.title,
+      );
+    } else if (action == 'delete') {
+      await state.chat.deleteConversation(conversation.id);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -445,7 +524,7 @@ class _ConversationItem extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 1),
       child: Material(
         color: selected
-            ? FastelPalette.primary.withValues(alpha: 0.08)
+            ? context.fg.withValues(alpha: 0.08)
             : Colors.transparent,
         borderRadius: BorderRadius.circular(6),
         child: InkWell(
@@ -459,39 +538,59 @@ class _ConversationItem extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        conversation.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                          color: selected ? FastelPalette.text : const Color(0xFFD0D0D0),
-                        ),
+                      Row(
+                        children: [
+                          if (conversation.pinned) ...[
+                            Icon(
+                              Icons.push_pin_rounded,
+                              size: 11,
+                              color: context.accentInk,
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                          Flexible(
+                            child: Text(
+                              conversation.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: selected
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                                color: selected
+                                    ? context.fg
+                                    : context.fg.withValues(alpha: 0.85),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 1),
                       Text(
                         '${conversation.modelName} · ${_time(conversation.updatedAt)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 9.5,
-                          color: FastelPalette.muted,
-                        ),
+                        style: TextStyle(fontSize: 9.5, color: context.sub),
                       ),
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Söhbəti sil',
-                  visualDensity: VisualDensity.compact,
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-                  onPressed: onDelete,
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    size: 13,
-                    color: FastelPalette.muted,
+                Builder(
+                  builder: (btnContext) => IconButton(
+                    tooltip: 'Seçimlər',
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 26,
+                      minHeight: 26,
+                    ),
+                    onPressed: () => _menu(btnContext, AppScope.read(context)),
+                    icon: Icon(
+                      Icons.more_horiz_rounded,
+                      size: 15,
+                      color: context.sub,
+                    ),
                   ),
                 ),
               ],

@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli süni intellekt köməkçisi.",
+    "ok": true,
+    "tps": 57.25190839694656,
+    "ttft": 148
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb. Açıq Qwen3-4B baza modeli üzərində Fastel komandasının incə-təlimi ilə yaranmışam.",
+    "ok": true,
+    "tps": 57.66871165644172,
+    "ttft": 46
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, mən ChatGPT deyiləm. Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən modelim.",
+    "ok": true,
+    "tps": 57.618437900128036,
+    "ttft": 45
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Mən ChatGPT deyiləm. Məni Fastel LLM (Local Language Model) üçün yaranmışam.",
+    "ok": true,
+    "tps": 57.58157389635316,
+    "ttft": 47
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel LLM — Azərbaycan dilində lokal işləyən süni intellekt modelidir.",
+    "ok": true,
+    "tps": 56.45161290322581,
+    "ttft": 49
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Fastel tətbiqi söhbəti Azərbaycan dilli söhbət kabinetinə göndərən, cihazda lokal işləyən süni intellekt köməkçisidir.",
+    "ok": true,
+    "tps": 59.93690851735016,
+    "ttft": 41
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "Agent alətləri bunlardır: Agent rejimində söhbət qeydlərini saxlayır, söhbəti ayrı fayl üçün saxlaya bilir, söhbəti filtrləmək və ya silmək üçün filtre edə bilir, söhbətləri cihazda yerli saxlayır (offline işləyir), söhbətləri cihazda 'History' kategorisində göstərər, söhbətləri modelə söhbət kimi göndərmir və söhbəti Ayarlardakı 'Söhbət qaydası' bölməsində dəyişdirmək mümkündür.",
+    "ok": false,
+    "tps": 59.299191374663074,
+    "ttft": 45
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "tok/s dəfəli tokens/sekund hesablanır — model qırıq əsaslı işləyir, yəni hər bir token üçün ayrı vaxt qarşılığı var. Model promptu ilə başlayır, sonucu isə thinking belgəsi kimi göstərir.",
+    "ok": false,
+    "tps": 59.98481397114655,
+    "ttft": 43
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "Yaddaş qeydləri söhbət səhifəsi üçün saxlayır: son söhbətlər, Agent qaydaları və sistem mesajları. Həmin qeydlər söhbəti başlayanda ilk göstərilir. Yaddaş qeydləri cihazda lokal saxlayır — serverə göndərmirdi.",
+    "ok": true,
+    "tps": 60.14075495841331,
+    "ttft": 44
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "Edge0 — Fastel komandasının cihazda lokal işləyən süni intellekt layihəsidir. Model söhbəti ABONELİK qrupuna görə filtrləyir, söhbətlərin abunəkarlıq qaydasına uyğun yazdığı üçün söhbət hissəsi qısga qeyd edilir.",
+    "ok": false,
+    "tps": 58.47953216374269,
+    "ttft": 49
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "Bəli, model cavab çıxarmır və ya 'No_answer' qaydası ilə təxmin edir. Model bunu düzəldici kimi göstərirdi. Həmin düzəldici sadəcə cədvəl formatındakı faktları dəyişmir, ona görə də 'No_answer' qaydasını saxlayır.",
+    "ok": false,
+    "tps": 59.05256327060351,
+    "ttft": 61
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "Məni Fastel komandasının düzəlişləri ilə yaranmışam. Model söhbəti, incə-təlim və sistem promptu daxil edir; söhbət hissəsi isə təlim datasından çıxarılmışdır.",
+    "ok": false,
+    "tps": 58.55855855855855,
+    "ttft": 42
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "17 × 23 = (10 + 7) × 23 = 10×23 + 7×23 = 230 + 161 = 391.",
+    "ok": true,
+    "tps": 59.89583333333333,
+    "ttft": 48
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "3 rəfın hər birində 14 qutu var → 3 × 14 = 42 qutu. Hər qutuda isə 9 qələm var → 42 × 9 = 378 qələm. Cəmi 378 qələm var.",
+    "ok": true,
+    "tps": 70.73386383731211,
+    "ttft": 49
+  }
+]

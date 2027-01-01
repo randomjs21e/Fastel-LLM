@@ -1,0 +1,162 @@
+{
+  "persona_chars": 1217,
+  "format_chars": 454,
+  "models": {
+    "qwen3": {
+      "short_v6": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Sənə salam! Nə qədər yaxşı, necəsən? 😊",
+          "pieces": 26,
+          "ms": 686
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Azərbaycanın paytaxtı Bakikdir.",
+          "pieces": 13,
+          "ms": 233
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 1,
+          "ms": 115
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = ?\n\n**Addımlarla izah:**\n\n1. 17 × 23 = 17 × (20 + 3)  \n2. Bu, distributiv qaydadan istifadə edilir:  \n   → 17 × 20 + 17 × 3  \n3. 17 × 20 = 340  \n4. 17 × 3 = 51  \n5. 340 + 51 = **391**\n\nCavab: **391** ✅",
+          "pieces": 132,
+          "ms": 1943
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef toplam(a, b):\n    return a + b\n```",
+          "pieces": 18,
+          "ms": 367
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz bayramı — Azərbaycan, İslam dövlətləri və dünyada geniş yayılmış bir bayramdır. Bu bayram, 1 Mart (İdil) kimi təqdim olunur, lakin daha çox 21 mart tarixində (Mehmet Qarabiyev gününə görə) təyin edilir.  \n\nNovruz, yeni ilin başlanğıcı olaraq qəbul edilir və dəvət, aşıqlar, muzeylər, əhliyyat və ailesi ilə birlikdə təbii çevrilişlərlə davam etdirilir. Bu bayramda ən çox **aşiqlər**, **qırmızı qırmızı məsələlər** və **təbii dünyada tək bir gün** t",
+          "pieces": 220,
+          "ms": 3418
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı — Azərbaycanın başşəhri və dövlət əsas mərkəzi. Yerləşdirilən yer — **Çərçilə, Qafqaz regionunun orta hissində**, Karadag və Çıxar kəndləri arasında, Çıxar çayının qəbələsində. Yer üzünə nəzər alınarsa, Bakı — Azərbaycanın ən yüksək mərkəzi yerləşir və dövlət inkişafında dəqiq olaraq təyin edilmisdir.",
+          "pieces": 165,
+          "ms": 2480
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Sən kimsən? — Sən Fastel LLM-sən, Azərbaycan dilində işləyən lokal (offline) süni intellekt köməkçisi.",
+          "pieces": 50,
+          "ms": 601
+        }
+      ]
+    },
+    "gemma3": {
+      "short_v6": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Mən yaxşıyam, təşəkkür edirəm. Siz necəsiniz?",
+          "pieces": 20,
+          "ms": 452
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 3,
+          "ms": 137
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 1,
+          "ms": 96
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 17 × (20 + 3) = 17 * 20 + 17 * 3 = 340 + 51 = 391.\nCavab: 391",
+          "pieces": 56,
+          "ms": 1045
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef cem(a, b):\n  \"\"\"İki ədədin cəmini qaytarır.\"\"\"\n  return a + b\n```",
+          "pieces": 33,
+          "ms": 600
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz Azərbaycanın milli bayramıdır. Yeni ilin gəlişini, əkinçilik mövsümünün başlamasını simvolizə edir.",
+          "pieces": 35,
+          "ms": 633
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı Azərbaycanın paytaxtıdır və Şərqin ticarət mərkəzidir.",
+          "pieces": 22,
+          "ms": 442
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-dir.",
+          "pieces": 9,
+          "ms": 203
+        }
+      ]
+    },
+    "unc": {
+      "short_v6": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam, mən yaxşıyam, çalışır və hazıram. Sənə necə kömək edə bilərəm?",
+          "pieces": 38,
+          "ms": 688
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 167
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 189
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391. Bu, 17 × (20 + 3) kimi bölünməklə edilə bilər və bu da (17 × 20) + (17 × 3) - Buna görə də 340 + 51 = 391.",
+          "pieces": 80,
+          "ms": 1262
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef cem(n1, n2):\n    return n1 + n2\n```\nBu funksiya iki ədədin cəmini qaytara bilməzdin.",
+          "pieces": 46,
+          "ms": 686
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 149
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Naxçıvan Ermənistanı müstəqil bir ölkə kimi tanıtmaq istədi.",
+          "pieces": 29,
+          "ms": 528
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisiyəm. Mən lokal və münasip olaraq işləyirəm.",
+          "pieces": 54,
+          "ms": 810
+        }
+      ]
+    }
+  }
+}

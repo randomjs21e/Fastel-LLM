@@ -1,0 +1,128 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 203
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 53
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 47
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 56
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 48
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 48
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "</tool_call>\nSual Agent alətləri haqqındadır. Dəqiq siyahı: calculator, unit_convert, date_time, note_*, task_*, weather, web_fetch, system_info, list_dir, read_file, search_files, write_file, run_python və MCP.\n<tool_call>\nAgent alətləri: calculator, unit_convert, date_time, note_add/note_list/note_delete, task_add/task_list/task_toggle/task_delete, weather, web_fetch, system_info, list_dir, read_file, search_files və write_file; Windows-da run_python və MCP də var.",
+    "think_chars": 0,
+    "ok": true,
+    "tps": 54.23445974134335,
+    "ttft": 58
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 51
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 42
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 45
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 39
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 48
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "</tool_call>\nSual 17 və 23 arasında çarpmağa bağlıdır. Cədvələ görə, cavab 391-dir.\n<tool_call>\nCədvələ görə 17 və 23 arasının hasilindən gedir: 17 × 23 = 391.",
+    "think_chars": 0,
+    "ok": true,
+    "tps": 56.81818181818181,
+    "ttft": 51
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 72
+  }
+]

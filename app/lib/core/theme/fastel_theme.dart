@@ -48,13 +48,13 @@ ThemeData buildFastelTheme(Brightness brightness) {
     brightness: brightness,
     colorScheme: scheme,
     scaffoldBackgroundColor: bg,
-    fontFamily: 'Segoe UI',
+    fontFamily: 'Manrope',
     visualDensity: VisualDensity.compact,
     splashFactory: NoSplash.splashFactory,
   );
 
   final textTheme = base.textTheme
-      .apply(fontFamily: 'Segoe UI', bodyColor: fg, displayColor: fg)
+      .apply(fontFamily: 'Manrope', bodyColor: fg, displayColor: fg)
       .copyWith(
         displaySmall: base.textTheme.displaySmall?.copyWith(
           fontWeight: FontWeight.w700,
@@ -102,7 +102,7 @@ ThemeData buildFastelTheme(Brightness brightness) {
       titleTextStyle: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     ),
     cardTheme: CardThemeData(
-      color: FastelPalette.surface,
+      color: surface,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -169,9 +169,9 @@ ThemeData buildFastelTheme(Brightness brightness) {
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      height: 56,
-      backgroundColor: FastelPalette.surface,
-      indicatorColor: FastelPalette.primary.withValues(alpha: 0.08),
+      height: 60,
+      backgroundColor: surface,
+      indicatorColor: (dark ? FastelPalette.primary : fg).withValues(alpha: 0.1),
       surfaceTintColor: Colors.transparent,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       labelTextStyle: WidgetStatePropertyAll(
@@ -179,10 +179,8 @@ ThemeData buildFastelTheme(Brightness brightness) {
       ),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          size: 20,
-          color: states.contains(WidgetState.selected)
-              ? FastelPalette.text
-              : muted,
+          size: 21,
+          color: states.contains(WidgetState.selected) ? fg : muted,
         ),
       ),
     ),
@@ -192,13 +190,13 @@ ThemeData buildFastelTheme(Brightness brightness) {
       contentTextStyle: textTheme.bodyMedium,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(
-      color: FastelPalette.primary,
-      linearTrackColor: Color(0x33FFFFFF),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: dark ? FastelPalette.primary : fg,
+      linearTrackColor: dark ? const Color(0x33FFFFFF) : const Color(0x1A000000),
     ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(
-        color: FastelPalette.surfaceHigh,
+        color: surfaceHigh,
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: scheme.outline),
       ),

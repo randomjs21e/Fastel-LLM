@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife Gym</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin: 0;
+        }
+        
+        .hero-banner {
+            background-image: url('https://source.unsplash.com/random/800x600/?gym');
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: #fff;
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+        }
+        
+        .membership-cards {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .membership-card {
+            width: 300px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .membership-card h3 {
+            margin-top: 0;
+        }
+        
+        .membership-card p {
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            background-color: #000;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #333;
+        }
+        
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FitLife Gym</h1>
+    </header>
+    
+    <div class="container">
+        <div class="hero-banner">
+            <h1>Welcome to FitLife Gym</h1>
+            <p>Join us today and start your journey to a healthier lifestyle.</p>
+        </div>
+        
+        <h2>Our Classes</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Class Name</th>
+                    <th>Time</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Weight Training</td>
+                    <td>6:00 PM</td>
+                    <td>Room 101</td>
+                </tr>
+                <tr>
+                    <td>Cardio</td>
+                    <td>8:00 PM</td>
+                    <td>Room 202</td>
+                </tr>
+                <tr>
+                    <td>Yoga</td>
+                    <td>10:00 PM</td>
+                    <td>Room 303</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="membership-cards">
+            <div class="membership-card">
+                <h3>Basic Membership</h3>
+                <p>$20 per month</p>
+                <p>Access to all classes and facilities.</p>
+                <a href="#" class="btn">Sign Up</a>
+            </div>
+            
+            <div class="membership-card">
+                <h3>Advanced Membership</h3>
+                <p>$50 per month</p>
+                <p>Access to all classes and facilities, plus personal training.</p>
+                <a href="#" class="btn">Sign Up</a>
+            </div>
+            
+            <div class="membership-card">
+                <h3>Premium Membership</h3>
+                <p>$100 per month</p>
+                <p>Access to all classes and facilities, personal training, and exclusive events.</p>
+                <

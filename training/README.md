@@ -38,7 +38,7 @@ install_env.bat        :: venv + CUDA 13.2 torch + Unsloth on D:
 run_train_peft.bat     :: standard PEFT loop (the reliable Windows path)
 ```
 
-The venv lives at `D:\LocalAI\training\.venv`; the HF cache is
+The venv lives at `D:\Fastel\training\.venv`; the HF cache is
 `D:\hf-cache`. Unsloth 2026.12.8 is installed, but its Gemma 3 forward patch
 is incompatible with transformers 5.18 on this stack. Training therefore uses
 plain **transformers + PEFT + bitsandbytes** with the full bf16 1B model.
@@ -64,13 +64,13 @@ python data/build_dataset.py
 Download the full bf16 1B checkpoint once:
 
 ```
-D:\LocalAI\training\models\gemma-3-1b-full\   (config + tokenizer + model.safetensors)
+D:\Fastel\training\models\gemma-3-1b-full\   (config + tokenizer + model.safetensors)
 ```
 
 Then:
 
 ```bat
-run_train_peft.bat --base D:\LocalAI\training\models\gemma-3-1b-full --pre-quantized --out checkpoints/fastellm-2.3-1b-lora-v2
+run_train_peft.bat --base D:\Fastel\training\models\gemma-3-1b-full --pre-quantized --out checkpoints/fastellm-2.3-1b-lora-v2
 ```
 
 `--pre-quantized` means “load this local checkpoint as bf16, do not apply a new

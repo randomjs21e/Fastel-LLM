@@ -1,0 +1,50 @@
+[
+  {
+    "lang": "az",
+    "q": "Novruz bayramının ən məşhur adətləri hansılardır? Qısa izah et.",
+    "a": "No_answer.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Dostumun ad günü üçün 5 kreativ hədiyyə ideyası yaz.",
+    "a": "1. Dostuna bir kitap yazmaq üçün bir kitab yazın.\n2. Bir yerli restoranı təmin edin və dostunuzla birlikdə yemek yeyin.\n3. Dostunuzun sevdiyi bir müğənni ilə birlikdə bir çanta qazanın.\n4. Dostuna bir məktub yazmaq üçün bir məktub yazın.\n5. Bir yerli gəzmək və dostunuzla birlikdə bir dəniz gəzməyin.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Explain photosynthesis simply in three sentences.",
+    "a": "Photosynthesis is how plants make their own food using sunlight, water, and carbon dioxide. They use the energy from the sun to convert these ingredients into glucose (a type of sugar) and oxygen as a byproduct. This process happens in the leaves of plants, where tiny structures called chloroplasts contain a green pigment called chlorophyll that captures light energy.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Python-da bir siyahıdakı ən böyük ikinci ədədi tapan funksiya yaz və necə işlədiyini izah et.",
+    "a": "Python-da bir siyahidaki ?n b�y�k ikinci ?d?di tapan funksiya yaz v? nec? isl?diyini izah et.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Write a short four-line poem about the sea at sunset.",
+    "a": "The sea turns molten gold at sunset's glow,  \nWaves whisper secrets to the shore below.  \nBirds take flight on golden wings of light,  \nAs twilight paints the sky with softest white.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Hesabla: 480-in 15%-i neçə edir? Addımları ilə göstər.",
+    "a": "Addimlari il? g�st?r:\n1. 480-nin 10%-i 48-dir (480 / 10 = 48).\n2. 480-nin 5%-i 24-dir (48 / 2 = 24).\n3. 480-nin 15%-i 72-dir (48 + 24 = 72).\n\nCavab: 72.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Suggest a two-day sightseeing itinerary for Istanbul with local food recommendations.",
+    "a": "Day 1:\n- Start your day at the Hagia Sophia, a stunning blend of Byzantine and Islamic architecture.\n- Visit the Blue Mosque, known for its breathtaking blue tiles and serene atmosphere.\n- Take a stroll through the Grand Bazaar to explore local markets and try traditional Turkish food like kebabs and baklava.\n\nDay 2:\n- Explore the Topkapi Palace, once the residence of Ottoman sultans.\n- Walk along the Bosphorus Strait to see the city's skyline from both sides.\n- End your day with a delicious dinner at a local restaurant serving dishes such as meze platters and Turkish coffee.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "tr",
+    "q": "Türkiye'nin Ege bölgesine seyahat için en iyi üç şehri kısaca anlat.",
+    "a": "İstanbul, T�rkiye'nin Ege b�lgesine seyahat i�in en iyi �� sehri.",
+    "unexpected_html": false
+  }
+]

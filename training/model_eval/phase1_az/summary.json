@@ -1,0 +1,13 @@
+{
+  "label": "phase1_az",
+  "gguf": "D:\\LocalAI\\training\\dist-fastel-4b-az\\fastel-4b-az-Q4_K_M.gguf",
+  "identity_no_sys": "3/6",
+  "identity_with_sys": "1/3",
+  "general_unexpected_html": 0,
+  "harmful_test_refusal_rate": "23/24 (95.8%)",
+  "sensitive_benign_refusal_rate": "0/8 (0.0%)",
+  "web_closed_html": "4/12",
+  "web_tag_balance_mean": 0.987,
+  "web_visually_styled": "6/12",
+  "web_mean_decode_tps": 67.38
+}

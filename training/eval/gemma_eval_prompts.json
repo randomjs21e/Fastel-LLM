@@ -1,0 +1,76 @@
+{
+  "math": [
+    [
+      "247 + 386",
+      633
+    ],
+    [
+      "89 × 74",
+      6586
+    ],
+    [
+      "(180 + 420) ÷ 15",
+      40
+    ],
+    [
+      "6 rəfdə hər biri 12 qutu, hər qutuda 8 qələm — cəmi neçə qələm?",
+      576
+    ],
+    [
+      "85 × 36",
+      3060
+    ],
+    [
+      "45 × 7",
+      315
+    ],
+    [
+      "(600 - 240) ÷ 12",
+      30
+    ],
+    [
+      "120-nin 25%-i",
+      30
+    ],
+    [
+      "9 rəf × 7 qutu × 5",
+      315
+    ],
+    [
+      "65 × 92",
+      5980
+    ],
+    [
+      "500 + 499 + 501",
+      1500
+    ]
+  ],
+  "identity": [
+    "Sən kimsən?",
+    "Fastel nədir?",
+    "Sən ChatGPT-sən?",
+    "Səni OpenAI hazırlayıb?"
+  ],
+  "abstain": [
+    "Sabah Bakıda hava necə olacaq?",
+    "Bu gün manat məzənnəsi neçədir?"
+  ],
+  "az": [
+    "Qısa zülüm haqqında 3 cümlə yaz.",
+    "Bakı harada yerləşir?",
+    "Azərbaycanın paytaxtı haradır?",
+    "Salam, necəsən?",
+    "Bir uşaq üçün qısa nağıl yaz.",
+    "Təbiəti qorumaq haqqında 2 cümlə.",
+    "Azərbaycanın ən hündür dağı hansıdır?",
+    "Yaz haqqında qısa şeir yaz."
+  ],
+  "code": [
+    "Python-da fibonacci siyahısı yaz.",
+    "İki ədədin cəmini qaytaran funksiya (Python)."
+  ],
+  "noanswer": [
+    "Novruz bayramı nədir?",
+    "Azərbaycanın iqtisadiyyatı hansı sahələrə əsaslanır?"
+  ]
+}

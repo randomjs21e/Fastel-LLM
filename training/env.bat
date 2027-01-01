@@ -11,4 +11,4 @@ set PYTHONUTF8=1
 rem Windows: torch.compile and the multi-process compile worker can deadlock.
 set UNSLOTH_COMPILE_DISABLE=1
 set UNSLOTH_FORCE_SINGLE_COMPILE_WORKER=1
-set PATH=D:\LocalAI\training\.venv\Scripts;%PATH%
+set PATH=D:\Fastel\training\.venv\Scripts;%PATH%

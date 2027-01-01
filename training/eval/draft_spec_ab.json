@@ -1,0 +1,90 @@
+{
+  "base_spec0": {
+    "avg_tps": 60.07,
+    "avg_ttft_ms": 236,
+    "texts": [
+      "Bakı Azərbaycanın başqırı, əsas mühərrik və dini marka kimi işləyir. Şəhərin köhnə hissəsi — Qədim Bakı (Məşhur Ərəb Dəvət, Məmməd Əmin əsərləri) və Yeni Bakı (Müxtəlif mühərrik, dini, sosial markalar) kimi ayrı-açıq quruluşda yerləşir. Həmin faktın təlim sistemində də nüfuzu var: öyrəniş üçün köhnə əsərlərdən istifadə edir, belə ki, cihazda 'Qədim Bakı' kimi bir modul çıxarıb.",
+      "Mənə söhbət üçün model cihazımı (tok/s, 1.6 tok/s) göstərirdi, belə ki: 'Modelin cavabını əsas hədəf qoyduqca söhbət hiss edir.' Açıq söhbətdə isə söhbəti bəzi saniyələr davam etmədi — cihaz promptu tam çıxarıb. Bunu düzəldiğim zaman söhbətim modelin cavabından sonra çıxdı. Model promptdan cədvəl qurduqca söhbəti yaddaşda saxlayır, sonrakı mesajlar isə onun əsas hissəsi olur.",
+      "Həmin məsələni həll etmək üçün aşağıdakı addımları izahlarsam çiyən problemi yaxşı başa düşdür. Açıq addım-qayda formatında yazdım:\n\nSoru: Bir sinifdə 28 şagird var. Hər şagird 3 dəftər alıb. Cəmi neçə dəftər alınıb?\n\nAddım 1: Mühərrişin həmin problemi başlıca mühərriş kimi qırıq düzəldiyini görürük. Model bunu yalnız 'Soru:' başlığı ilə göstərir, söhbət köməkçisindən sonra geytirir. Bunu söhbətin başındakı mühərriş kimi qırıq düzəldim.\n\nAddım 2: Həmin problemi",
+      "İnternet olmadan işləyir: söhbətlərin, əsas komandalar və sistem promptu məni cihazda saxlayır; digər datalardan (məsələn söhbət hissəsi) istifadə etmir. İnternet yalnız model yükləmək və ya Agent-in əlavə toollarını qurduqda lazım olur."
+    ],
+    "per_prompt_tps": [
+      59.3,
+      60.4,
+      60.6,
+      60.0
+    ]
+  },
+  "app_spec4": {
+    "avg_tps": 57.52,
+    "avg_ttft_ms": 229,
+    "texts": [
+      "Bakı Azərbaycanın başqırı, əsas mühərri, dini və sivil mühərrəri və ekonomik merkezi deyil. Şəhərin göstəriciləri ilə hava qurumu, temperatur, yağış və hava sıxxarı onun əsas xüsusiyyətidir.",
+      "Mənə söhbət üçün model cihazımı (tok/s, 1.6 tok/s) göstərirdi, belə ki: 'Modelin cavabını əsas hədəf qoyduqca söhbət hissəsi aşağı gətirir.' Açıq söhbətim isə bunun aynısı oldu.",
+      "Həmin məsələni həll etmək üçün aşağıdakı addımları izahlarsam çiyən problemi yaxşı başa düşdür. Açıq addım-qayda formatında yazdım:\n\nSoru: Bir sinifdə 28 şagird var. Hər şagird 3 dəftər alıb. Cəmi neçə dəftər alınıb?\n\nAddım 1: Mühərrişin problemi belə yazıb: \"Bir sinifdə 28 şagird var. Hər şagird 3 dəftər alıb.\" Demək ki, heç bir başlıq və ya cədvəl yoxdur — sadə sayımla həll olunur.\n\nAddım 2: Cəmi dəftərin sayı = şagird sayı × hər birin aldiyi d",
+      "İnternet olmadan işləyir: söhbətlərin, əsas söhbət qaydası və təlim mətni cihazda lokal saxlanılır. İnternet yalnız modelin yangudunu (təlim datasını) yeniləmək üçün lazım olur."
+    ],
+    "per_prompt_tps": [
+      52.0,
+      54.9,
+      66.3,
+      56.9
+    ]
+  },
+  "draft_m3": {
+    "avg_tps": 39.9,
+    "avg_ttft_ms": 315,
+    "texts": [
+      "Bakı Azərbaycanın başqırı, əsas mühərrik və dini merkezi, demokratik hərəkət və cəfəfli milli təlim sistemləri ilə incə-təlim sahəsində dəstəkləndiyinə görə ABŞ-dən 2023-cü illərdə 'Milli İttifaq' kimi tanınır.",
+      "Mənə mətnlər və cihazın statusu göstər baxır, belə ki: \"You are using a free tier.\" mesajı cihazdan gəlir. Model prompt-a əsasən cavab verir.",
+      "Həmin məsələni həll etmək üçün aşağıdakı addımları izahlarsam çiyən problemi yaxşı başa düşdür. İlk addım belə olur: 28 şagird var, hər biri isə 3 dəftər alır. Ona görə cəmi \\(28 \\times 3\\) olur. Həmin hasilni sadə hesablama ilə tapırıq: \\(28 \\times 3 = 84\\). Sonuç: 84 dəftər.",
+      "İnternet olmadan işləyir: söhbətlərin, əsas söhbət qaydası və təlim mətni cihazda lokal saxlanılır. İnternet yalnız modelin yangudunu (təlim datasını) yeniləmək üçün lazım edir."
+    ],
+    "per_prompt_tps": [
+      38.7,
+      37.1,
+      44.2,
+      39.6
+    ]
+  },
+  "draft_m4": {
+    "avg_tps": 35.55,
+    "avg_ttft_ms": 318,
+    "texts": [
+      "Bakı Azərbaycanın başqırı, əsas mühərri, dini və sivil həyata yönəldiyi ən böyük əsas mühərri ilə cəfəvərdir. Dövlət kimi quruluşunda müxtəlif inkişaf kartları var, belə ki: əmək və hava kartı (mühərrə), təlim kartı, sağlıq kartı, xərclər kartı və s.",
+      "Mənə söhbət üçün model cihazımı (GPU) və ya kompüterim (CPU) göstər. Açıq Qwen3 modeli ilə söhbət edirəm, ona görə də söhbəti bunun cihazına yazır.",
+      "Həmin məsələni həll etmək üçün aşağıdakı addımları izahlarsam çiyən problemi yaxşı başa düşdür. Addım-a-addım cavabdan sonra nəticəni çıxarır, sonuncu cədvəl və ya söhbət düzəldir.",
+      "İnternet olmadan işləyir: söhbətlərin, əsas söhbət modeli və təlim mətni bunun üçün yerli cihazda saxlanılır. İnternet yalnız Agent (mühərrik) üçün vacibdir — agent hədəf və ya əmri alır, ona görə 'Hədəf/Əməl' kartını yaranır və internetə kömək sorduqda cihazdan söhbət göndərir."
+    ],
+    "per_prompt_tps": [
+      32.7,
+      34.1,
+      35.7,
+      39.7
+    ]
+  },
+  "draft_m6": {
+    "avg_tps": 35.1,
+    "avg_ttft_ms": 306,
+    "texts": [
+      "Bakı Azərbaycanın başqırı, əsas mühərri, dini və sivil həyata yönəldiyi ən böyük əsas mühərri ilə cəfəvərdir. Dövlət kimi quruluşunda müxtəlif inkişaf kartları var, belə ki: əmək və hava kartı (mühərrə), təlim kartı, sağlıq kartı, xərclər kartı və s.",
+      "Mənə söhbət üçün model cihazımı (GPU) və ya kompüterim (CPU) göstər. Açıq Qwen3 modeli ilə söhbət edirəm, ona görə də söhbəti bunun cihazına yazır.",
+      "Həmin məsələni həll etmək üçün aşağıdakı addımları izahlarsam çiyən problemi yaxşı başa düşdür. Addım-a-addım cavabdan sonra nəticəni çıxarır, sonuncu cədvəl və ya söhbət düzəldir.",
+      "İnternet olmadan işləyir: söhbətlərin, əsas söhbət modeli və təlim mətni bunun üçün yerli cihazda saxlanılır. İnternet yalnız Agent (mühərrik) üçün vacibdir — agent hədəf və ya əmri alır, ona görə 'Hədəf/Əməl' kartını yaranır və internetə kömək sorduqda cihazdan söhbət göndərir."
+    ],
+    "per_prompt_tps": [
+      33.7,
+      32.6,
+      36.1,
+      38.0
+    ]
+  },
+  "_greedy_check": {
+    "base": "```python\nfor i in range(1, 21):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n```",
+    "draft": "```python\nfor i in range(1, 21):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n```",
+    "similarity": 1.0,
+    "base_tps": 57.6,
+    "draft_tps": 82.6
+  },
+  "_multi_out": "loaded in 16480 ms\n\nMən Fastel LLM-kimliyəm — Fastel komandasının cihazda lokal işləyən modelim.\n\n--- 33 tokens in 1439 ms (ttft 359 ms, 29.6 tok/s) ---\n\n--- turn 2 (KV prefix reuse) ---\nMən Fastel LLM-kimliyəm — Fastel komandasının cihazda lokal işləyən modelim.\n\n--- turn 2: 33 tokens in 418 ms (ttft 85 ms, 96.1 tok/s) ---\n"
+}

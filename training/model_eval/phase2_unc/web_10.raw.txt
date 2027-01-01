@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cozy Bakery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background-color: #e6d8b9;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #8b4513;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .menu-item {
+            border: 1px solid #d4c4a5;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+        
+        .about {
+            padding: 20px;
+            background-color: #f9f5e9;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: #8b4513;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Cozy Bakery</h1>
+        <p>Indulge in our delicious treats made with love and care.</p>
+    </header>
+    
+    <div class="menu-grid">
+        <div class="menu-item">
+            <h2>Cream Puff</h2>
+            <p>Delicious and soft, this treat is a must-try!</p>
+        </div>
+        
+        <div class="menu-item">
+            <h2>Chocolate Cake</h2>
+            <p>A rich and decadent cake that will satisfy your sweet tooth.</p>
+        </div>
+        
+        <div class="menu-item">
+            <h2>Cookies</h2>
+            <p>Our homemade cookies are the best in town!</p>
+        </div>
+        
+        <div class="menu-item">
+            <h2>Cupcakes</h2>
+            <p>Customizable cupcakes for any occasion.</p>
+        </div>
+    </div>
+    
+    <div class="about">
+        <h2>About Us</h2>
+        <p>We are a small family-run bakery that prides itself on using only the finest ingredients and traditional recipes to create delicious treats. Our passion for baking is what sets us apart, and we are committed to providing our customers with the best possible experience.</p>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Cozy Bakery. All rights reserved.</p>
+    </footer>
+</body>
+</html>

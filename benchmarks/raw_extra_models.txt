@@ -1,7 +1,7 @@
 ﻿# extra models 2026-12-17T17:48:21.3047662+04:00
 
 === Qwen2.5-1.5B-abliterated | GPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -22,7 +22,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 21157
 
 === Qwen2.5-1.5B-abliterated | GPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -43,7 +43,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 12211
 
 === Qwen2.5-1.5B-abliterated | CPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -64,7 +64,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 9296
 
 === Qwen2.5-1.5B-abliterated | CPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -85,7 +85,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 11519
 
 === Qwen2.5-1.5B-Instruct | GPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -106,7 +106,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 16583
 
 === Qwen2.5-1.5B-Instruct | GPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -127,7 +127,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 12650
 
 === Qwen2.5-1.5B-Instruct | CPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -148,7 +148,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 11056
 
 === Qwen2.5-1.5B-Instruct | CPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\qwen2.5-1.5b-instruct-q4_k_m.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -169,7 +169,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 14249
 
 === Qwen3-4B-Instruct-2507 | GPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -190,7 +190,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 62504
 
 === Qwen3-4B-Instruct-2507 | GPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -211,7 +211,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 19529
 
 === Qwen3-4B-Instruct-2507 | CPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -232,7 +232,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 25010
 
 === Qwen3-4B-Instruct-2507 | CPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -253,7 +253,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 27565
 
 === Qwen3-4B-2507-abliterated | GPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -274,7 +274,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 25412
 
 === Qwen3-4B-2507-abliterated | GPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -295,7 +295,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 21893
 
 === Qwen3-4B-2507-abliterated | CPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -316,7 +316,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 21313
 
 === Qwen3-4B-2507-abliterated | CPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -337,7 +337,7 @@ working-set cap   3.01 GB
 ELAPSED_MS: 22779
 
 === Gemma-3-4B-abliterated | GPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -358,7 +358,7 @@ working-set cap   3.17 GB
 ELAPSED_MS: 40652
 
 === Gemma-3-4B-abliterated | GPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -379,7 +379,7 @@ working-set cap   3.17 GB
 ELAPSED_MS: 37852
 
 === Gemma-3-4B-abliterated | CPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -400,7 +400,7 @@ working-set cap   3.17 GB
 ELAPSED_MS: 33540
 
 === Gemma-3-4B-abliterated | CPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench C:\Users\USER\AppData\Roaming\Fastel\models\gemma-3-4b-it-abliterated.Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -421,7 +421,7 @@ working-set cap   3.17 GB
 ELAPSED_MS: 30327
 
 === Fastel-LLM-2.3-Lite | GPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\LocalAI\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\Fastel\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -442,7 +442,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 44834
 
 === Fastel-LLM-2.3-Lite | GPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\LocalAI\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\Fastel\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -463,7 +463,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 29521
 
 === Fastel-LLM-2.3-Lite | CPU | run 1 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\LocalAI\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\Fastel\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1
@@ -484,7 +484,7 @@ working-set cap   2.00 GB
 ELAPSED_MS: 30579
 
 === Fastel-LLM-2.3-Lite | CPU | run 2 ===
-CMD: D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\LocalAI\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
+CMD: D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe bench D:\Fastel\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf --cpu --ctx 4096 --tokens 48
 fastel_cli.exe : ggml_vulkan: Found 1 Vulkan devices:
 At C:\Users\USER\AppData\Local\Temp\opencode\extra_models_bench.ps1:28 char:14
 +       $out = & $cli bench $c.path @args 2>&1

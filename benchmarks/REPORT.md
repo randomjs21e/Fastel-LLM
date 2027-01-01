@@ -164,7 +164,7 @@ Hər mühitdən əvvəl model boşaldılıb, VRAM yoxlanılıb. Xam nəticələr
 ## 9. Windows CUDA təcrübəsi və mobil optimallaşdırma (17 dekabr 2026, axşam)
 
 - **CUDA backend build:** CUDA 13.1 Toolkit (yalnız sm_89 / RTX 4060) ilə
-  `GGML_CUDA=ON` build uğurla tamamlandı (`D:\LocalAI\build\engine-win-cuda`,
+  `GGML_CUDA=ON` build uğurla tamamlandı (`D:\Fastel\build\engine-win-cuda`,
   `fastel_core.dll` 47 MB + `cudart64_13.dll`, `cublas64_13.dll`,
   `cublasLt64_13.dll`). İlk ölçmələr: Qwen2.5-1.5B-Instruct GPU **79–93 tok/s**
   (Vulkan: 46–75, Ollama CUDA: 124); Qwen3-4B-2507 GPU **45–54 tok/s**

@@ -1,0 +1,162 @@
+{
+  "persona_chars": 1217,
+  "format_chars": 454,
+  "models": {
+    "qwen3": {
+      "short_v4": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam! Yaxşı, sən necəsən? 😊",
+          "pieces": 18,
+          "ms": 602
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Azərbaycanın paytaxtı Baki'dir.",
+          "pieces": 14,
+          "ms": 245
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 1,
+          "ms": 112
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = ?\n\n**Addımlarla izah:**\n\n1. 17 × 23 = 17 × (20 + 3)  \n2. = 17 × 20 + 17 × 3  \n3. = 340 + 51  \n4. = **391**\n\n✅ Cavab: **391**",
+          "pieces": 88,
+          "ms": 1234
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef ced(eded1, eded2):\n    return eded1 + eded2\n```",
+          "pieces": 25,
+          "ms": 484
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz bayramı — Yerli tarixi və dini əhmiyyətlə endişələnən, Ərəbistan, Qafqaz, Azərbaycan və digər bölgələrdə 31 martda (və ya 1 mayda) tanınan bayramdır. Bu bayram, Yeni ilin başlanğıcını simulyasiya edir və təbii dövrləri, qışdan yazın keçməsini ifadə edir. Azərbaycan da Novruz bayramı kimi bir gün 1 martda (yəni 31 mart) mötərizə olur. Bu günə görə ən çox şəkildə yaxşı, əhval və qoruma ilə tövsiyyə edilir.",
+          "pieces": 207,
+          "ms": 3081
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı — Azərbaycanın başşirin, dövlət və təbii ictimai mərkəzi olan şəhəridir. Bu, ülkenin hansı yerində olduğunu bildirir: **Azərbaycan Respublikasının (ABR) başqışlıq nöqtəsində**, Karadag və Qarabax qurumları arasında yerləşir.  \n\nYerləşdiyi bölgə: **Karasan, Bakı şəhəri** — dərəcədən dərin bir yerləşdiyi üçün ümumiyyətlə **ABR-nin əsas mərkəzi** sayılır.  \n\nSəhəfə: **Kənd və şəhərlərdən asılı olmayan, dövlət əsasında yerlə",
+          "pieces": 220,
+          "ms": 3281
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.",
+          "pieces": 35,
+          "ms": 285
+        }
+      ]
+    },
+    "gemma3": {
+      "short_v4": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Mən yaxşıyam, sən necəsən?",
+          "pieces": 12,
+          "ms": 296
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.\n\nBakı.",
+          "pieces": 28,
+          "ms": 312
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.\n\n4",
+          "pieces": 26,
+          "ms": 268
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.\n\n17 × 23 = 17 × (20 + 3) = (17 × 20) + (17 × 3) = 340 + 51 = 391\n\n391.",
+          "pieces": 79,
+          "ms": 1151
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.\n\n```python\ndef cem(a, b):\n  \"\"\"İki ədədin cəmini qaytarır.\"\"\"\n  return a + b\n```",
+          "pieces": 58,
+          "ms": 756
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.\n\nNovruz Azərbaycanın milli bayramıdır. Bu, ildə bir dəfə baş hesab edilən, keçən ilin sonu və yenidən ilin əvvəlində quran müalicəvi və məzəki bayramdır.",
+          "pieces": 79,
+          "ms": 1135
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.\n\nBakı Azərbaycanın paytaxtıdır və Gürcüstan, Rusiya və Türkiyə ilə qonşiləşir.",
+          "pieces": 55,
+          "ms": 748
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.",
+          "pieces": 24,
+          "ms": 240
+        }
+      ]
+    },
+    "unc": {
+      "short_v4": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam, mən yaxşıyam, çalışır və hazıram. Sənə necə kömək edə bilərəm?",
+          "pieces": 38,
+          "ms": 671
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 166
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 193
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391. Bu, 17 × (20 + 3) kimi bölünməklə hesablana bilər və bu da (17 × 20) + (17 × 3) = 340 + 51 = 391 olacaq.",
+          "pieces": 77,
+          "ms": 1212
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef cem(x, y):\n    return x + y\n```\nBu funksiya ədədlər cəminin qaytarılmasını təmin edir.Ədədlərin daxil edilməsi üçün vaxtı etmək üçün bu funksiyaya məkan vaxtı kimi istifadə oluna biləcəkdir.Bu, öyrənmə proqramına qoşmaq üçün və ya həmin dövr boyunca cəmləmək üçün qısa bir yoldur.",
+          "pieces": 142,
+          "ms": 2234
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 142
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Naxçıvan Ermənistaninin ərazisinin cənubunda, Mükəmmal vəsaiti üçün məhkəmə konsolidasionalıqları var.",
+          "pieces": 49,
+          "ms": 817
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçiyəm.",
+          "pieces": 35,
+          "ms": 280
+        }
+      ]
+    }
+  }
+}

@@ -260,6 +260,9 @@ typedef _ChatD = int Function(
 typedef _ResetC = Int32 Function(_EnginePtr);
 typedef _ResetD = int Function(_EnginePtr);
 
+typedef _SetDraftC = Int32 Function(_EnginePtr, Pointer<Utf8>, Int32);
+typedef _SetDraftD = int Function(_EnginePtr, Pointer<Utf8>, int);
+
 typedef _CancelC = Void Function(_EnginePtr);
 typedef _CancelD = void Function(_EnginePtr);
 
@@ -301,6 +304,9 @@ final class FastelBindings {
 
   late final _ResetD reset =
       _lib.lookupFunction<_ResetC, _ResetD>('fastel_reset');
+
+  late final _SetDraftD setDraftModel =
+      _lib.lookupFunction<_SetDraftC, _SetDraftD>('fastel_set_draft_model');
 
   late final _CancelD cancel =
       _lib.lookupFunction<_CancelC, _CancelD>('fastel_cancel');

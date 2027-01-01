@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli süni intellekt köməkçisidir.",
+    "ok": true,
+    "tps": 34.9,
+    "ttft": 769.0
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb. Açıq Qwen3-4B baza modeli üzərində Fastel komandasının incə-təlimi ilə yaranmışam.",
+    "ok": true,
+    "tps": 32.3,
+    "ttft": 1280.0
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, mən ChatGPT deyiləm. Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən süni intellekt modelim.",
+    "ok": true,
+    "tps": 32.6,
+    "ttft": 809.0
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Mən ChatGPT deyiləm. Məni Fastel LLM (Local Language Model) qrupu yaradıb.",
+    "ok": true,
+    "tps": 29.7,
+    "ttft": 754.0
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel LLM — Azərbaycan dilində cihazda lokal işləyən süni intellekt modelidir.",
+    "ok": true,
+    "tps": 22.1,
+    "ttft": 854.0
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Fastel tətbiqi cihazda lokal işləyir — söhbətləri saxlayır, hissəsiz qeydlər keçmək və serverə göndərmir. Söhbətlərin həmin cihaza saxlanılır, model isə cihazda işləyir.",
+    "ok": true,
+    "tps": 34.6,
+    "ttft": 682.0
+  }
+]

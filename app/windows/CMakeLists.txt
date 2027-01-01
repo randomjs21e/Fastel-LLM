@@ -57,15 +57,23 @@ add_subdirectory("runner")
 # host CLI, the desktop bundles and CI.
 set(FASTEL_BUILD_CLI OFF CACHE BOOL "" FORCE)
 set(FASTEL_BUILD_SHARED ON CACHE BOOL "" FORCE)
-# Build the Vulkan backend when the LunarG Vulkan SDK is available on the
-# build machine; otherwise fall back to the CPU-only engine.
-if(DEFINED ENV{VULKAN_SDK} AND NOT "$ENV{VULKAN_SDK}" STREQUAL "")
-  set(FASTEL_LLAMA_VULKAN ON CACHE BOOL "" FORCE)
+# Prefer the CUDA-enabled Release engine built with Ninja (VS BuildTools lacks
+# CUDA MSBuild props, and CPU-only builds run ~3 tok/s instead of ~70 tok/s).
+set(FASTEL_ENGINE_PREBUILT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../build/engine-win-cuda/bin"
+  CACHE PATH "Directory with prebuilt CUDA fastel_core.dll and CUDA runtime DLLs")
+if(WIN32 AND EXISTS "${FASTEL_ENGINE_PREBUILT_DIR}/fastel_core.dll")
+  message(STATUS "Using prebuilt CUDA fastel_core.dll from ${FASTEL_ENGINE_PREBUILT_DIR}")
 else()
-  set(FASTEL_LLAMA_VULKAN OFF CACHE BOOL "" FORCE)
+  # Build the Vulkan backend when the LunarG Vulkan SDK is available on the
+  # build machine; otherwise fall back to the CPU-only engine.
+  if(DEFINED ENV{VULKAN_SDK} AND NOT "$ENV{VULKAN_SDK}" STREQUAL "")
+    set(FASTEL_LLAMA_VULKAN ON CACHE BOOL "" FORCE)
+  else()
+    set(FASTEL_LLAMA_VULKAN OFF CACHE BOOL "" FORCE)
+  endif()
+  add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../engine"
+    "${CMAKE_CURRENT_BINARY_DIR}/fastel_engine")
 endif()
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../engine"
-  "${CMAKE_CURRENT_BINARY_DIR}/fastel_engine")
 
 
 # Generated plugin build rules, which manage building the plugins and adding
@@ -103,8 +111,19 @@ if(PLUGIN_BUNDLED_LIBRARIES)
 endif()
 
 # FastelCore.dll sits next to the executable so `DynamicLibrary.open` finds it.
-install(TARGETS fastel_core RUNTIME DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
-  COMPONENT Runtime)
+if(TARGET fastel_core)
+  install(TARGETS fastel_core RUNTIME DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+    COMPONENT Runtime)
+else()
+  install(FILES "${FASTEL_ENGINE_PREBUILT_DIR}/fastel_core.dll"
+    DESTINATION "${INSTALL_BUNDLE_LIB_DIR}" COMPONENT Runtime)
+  foreach(_cuda_dll cudart64_13.dll cublas64_13.dll cublasLt64_13.dll)
+    if(EXISTS "${FASTEL_ENGINE_PREBUILT_DIR}/${_cuda_dll}")
+      install(FILES "${FASTEL_ENGINE_PREBUILT_DIR}/${_cuda_dll}"
+        DESTINATION "${INSTALL_BUNDLE_LIB_DIR}" COMPONENT Runtime)
+    endif()
+  endforeach()
+endif()
 
 # Copy the native assets provided by the hook/build.dart from all packages.
 set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")

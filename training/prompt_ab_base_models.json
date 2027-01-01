@@ -1,0 +1,612 @@
+{
+  "persona_chars": 1217,
+  "format_chars": 454,
+  "models": {
+    "qwen3": {
+      "none": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam! Yaxşı, yaxşı. Siz necəsən? 😊",
+          "pieces": 21,
+          "ms": 912
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Azərbaycanın paytaxtı **Bakı**dır.",
+          "pieces": 16,
+          "ms": 295
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = **4**. 😊",
+          "pieces": 11,
+          "ms": 279
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 neçədir? Bu çarpmayı addımlarla izah edirik.\n\n---\n\n### **Adım 1: Çarpma formulu**  \n17 ve 23-i çarpmaq üçün, onlara ayırıp bölmək yerinə **bölüm və qalıq olmadan** hesablayırıq.  \n\nBirinci yolla, **daha sadə bir biçimde**, 23-i iki hissəyə bölürük:  \n> 23 = 20 + 3\n\nBu halda:\n\n\\[\n17 × 23 = 17 × (20 + 3)\n\\]\n\n---\n\n### **Adım 2: Çarpma qaydasını uygulama**  \nÇarpmada dağıtım qaydası:  \n> \\( a × (b + c) = a×b + a×c \\)\n\nO halde:\n\n\\[\n17 × (2",
+          "pieces": 220,
+          "ms": 4338
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "Python-da iki ədədin cəmini qaytaran sadə funksiya aşağıdakı kimi yazılır:\n\n```python\ndef toplam(a, b):\n    return a + b\n\n# Misal: 5 və 3-in cəmi\nsonuc = toplam(5, 3)\nprint(sonuc)  # Çıxar: 8\n```\n\nBu funksiya iki parametr (a ve b) alır və onların cəmini qaytardır.",
+          "pieces": 118,
+          "ms": 2112
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz bayramı, İslam, Hərbiyyat və Azərbaycan xalqının təbii dövlət günü kimi qəbul olunan, əsasən **yeni ilin başlanğıcına** görə məzmunu olan bir bayramdır. Bu bayram, **Hərbiyyatın** (Qışın sonuna doğru) və **Yeni ilin başlayırsanı** təsvir edir.  \n\nNovruz, **Məhəllələrin qışın sonunda başlayır**, 31 martda olur (Hərbiyyatın dövrləri və sazlıq dövrü ilə bağlıdır). Bu bayram, Azərbaycan, Qafqaz və müxtəlif ölkələrdə **xalqanın ən çox qəbul olunan bayram",
+          "pieces": 220,
+          "ms": 4064
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı — Azerbaycanın baş şəhəridir və bu dövlətın ən böyük və əsas mərkəzinin yerindədir.  \n\n**Bakı harada yerləşir?**  \nBakı **Azerbaycanın şimal-şərq hissəsində**, **Caspian (Kasp) dənəsinin qəribəsi**də, **İran və Türkiyə arasında** yerləşir. Dövlətın əsas bölgəsində, **Mərkəz-Şimal bölgəsində**, **Bakı-daşlı qalası** ilə məşhur olan bu şəhər, Azerbaycanın həmişəkən əsas mərkəzi kimi işləyir.  \n\nGeoloji yerləş",
+          "pieces": 220,
+          "ms": 4348
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Qwen, bir qələmli dövrlü və bilmək istəyirsinizsə, mən sizin üçün yardım edə bilərəm. Siz nə istəyirsiniz?",
+          "pieces": 60,
+          "ms": 1062
+        }
+      ],
+      "persona_v2": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam! Hər şey yaxşı, sənin köməyinə gəlmişəm. Necə yarada? 😊",
+          "pieces": 35,
+          "ms": 758
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Azərbaycanın paytaxtı Baki'dir.",
+          "pieces": 14,
+          "ms": 338
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 293
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = ?\n\n**Addımlarla izah:**\n\n1. 17 × 20 = 340  \n   (Çünki 17 × 20 = 17 × (2 × 10) = (17 × 2) × 10 = 34 × 10 = 340)\n\n2. 17 × 3 = 51  \n   (Çünki 17 × 3 = 51)\n\n3. Toplamı tap:  \n   340 + 51 = **391**\n\n**Cavab:** 391 ✅",
+          "pieces": 146,
+          "ms": 2055
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef toplam(a, b):\n    return a + b\n```\n\nMənə 2 ədədin cəmini qaytaran sadə və fəaliyyətli bir funksiya verdim. Misal: `toplam(3, 5)` → `8`.",
+          "pieces": 71,
+          "ms": 1175
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz bayramı Azərbaycan, İran, Qafqaz və digər bölgələrdə 1 mart gününə görə həvəs dəyişməsinin başlanğıcını göstərən, baharın başlayışı ilə bağlı mənbədir. Bu bayram, yerdə olan dövrün yeni başlamasını, doğanın yeniden yaşamanı simvolizə edir və Əsədli, Azərbaycanlılar üçün ən böyük dövrlərdən biri kimi qalır. Bu gün, 1 mart tarixində, təbii mühüm əhəmiyyət və cəmiliyyət kimi həyata keçirilir.",
+          "pieces": 196,
+          "ms": 3178
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı Azərbaycanın başşirin və dövlət Əməkdarlıq Mərkəzinin (ABŞ) əsas mərkəzi kimi yerləşir. Bu, dəmir yolu, şəhər və mədəniyyat təbii xüsusiyyətləri ilə tanınan bir ərazidir. Şəhər Azərbaycanın ümumi bölgəsində yerləşir və dövlət ictimai mərkəzi kimi işləyir.",
+          "pieces": 149,
+          "ms": 2310
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Xahiş edirik, bəli! Sənə Azərbaycan dili üçün lokal (offline) işləyən süni intellekt köməkçisi Fastel LLM-ə müraciət etdiniz. Yoxlamaq üçün: \"Sən kimsən?\" — sən mənim bir hissəm, bəli, sənə kömək edirəm! 😊 Niyə soruşmuşdun? Hər hansı bir sualınız varsa, cavab verim.",
+          "pieces": 134,
+          "ms": 2022
+        }
+      ],
+      "app_v2": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam! Hər zaman yaxşı olur. Senin üçün necədirsə, dəyişməyə çalışıram 😊. Yuxu qarışdılmayın, kömək edə bilərəm! Ne çox istədiniz?",
+          "pieces": 67,
+          "ms": 1309
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "| Şəhər | Paytaxtı |\n|-------|----------|\n| Azərbaycan | Baki |\n\nAzərbaycanın paytaxtı **Baki**dır.",
+          "pieces": 42,
+          "ms": 812
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4",
+          "pieces": 7,
+          "ms": 335
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = ?\n\n**Addımlarla izah:**\n\n1. 17 × 23 = 17 × (20 + 3)  \n   → Bu, cəbri tənlikdə 17-nin 20 və 3-ü ilə bölünməsini ifadə edir.\n\n2. 17 × 20 = 340  \n   (Çarpma: 17 × 2 = 34; sonra sıfır əlavə et)  \n\n3. 17 × 3 = 51  \n\n4. Sonuç: 340 + 51 = **391**\n\n✅ Yəni:  \n**17 × 23 = 391**",
+          "pieces": 176,
+          "ms": 2808
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef toplam(a, b):\n    return a + b\n```\n\n**İzləmə:** Bu funksiya iki ədəd alır və onlara cəmini qaytaran sadə bir Python funksiyasıdır. Məsələn: `toplam(3, 5)` — > `8`.",
+          "pieces": 83,
+          "ms": 1502
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "| Nədir | Novruz bayramı — Azərbaycan, İslam dünyasının da birləşmiş tarixi və dini bayramıdır. Qış sonu, yaz başlanğıcına gətirən doğuşun simvolu olaraq təsvir edilir. |\n| --- | --- |\n| Tarix | 21 mart (Qışın sonuna görə) və ya 21 mart əsasında, bazən dövlət tarixi və yerin hər biri ilə fərq olur. |\n| Mənası | Yeni gün, doğuş, təkliyin başlanğıcı, doqquşun gəlməsi, əhəmiyyəti — doğa, dostluk, çoxlu hərbi və mənəvi əhəmiyyət. |\n| Dini məna | Az",
+          "pieces": 220,
+          "ms": 3517
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "| A | B |\n|---|---|\n| Şəhər | Bakı |\n| Qarşılıqlı yeri | Azərbaycanın baş şəhəri |\n| Kordinatlar | 40.38° en, 49.85° batı |\n| Mənfiyyət (məzali) | Əsas dövlət və mədəni mərkəzi |",
+          "pieces": 105,
+          "ms": 1860
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Xeyr, sənə Fastel LLM – Azərbaycan dilində işləyən, lokal (offline) cihazda çalışan süni intellekt köməkçisi. Sizdən məlumat alaraq, sualları çözləyə və yaradıcı fikirlər verə bilirəm. Sualınızı soruşun!",
+          "pieces": 96,
+          "ms": 1559
+        }
+      ],
+      "short_v3": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam! Yaxşı, sən necəsən? 😊",
+          "pieces": 18,
+          "ms": 338
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Azərbaycanın paytaxtı Bakikdir.",
+          "pieces": 13,
+          "ms": 183
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 1,
+          "ms": 96
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = ?\n\n**Addımlar:**\n\n1. 17 × 20 = 340  \n2. 17 × 3 = 51  \n3. 340 + 51 = **391**\n\n**Cavab:** 391 ✅",
+          "pieces": 70,
+          "ms": 1001
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef toplam(a, b):\n    return a + b\n```",
+          "pieces": 18,
+          "ms": 332
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz bayramı — Yerli dini və əhəmiyyətli mənşələndirilən, Ərəb dünyasında qəbul edilən, yaxud Azərbaycan və digər dövlətlərdə yerli tədqiqatlarla bağlı olmayan bayramdır. Bu bayram **sənin** ilin başını ifadə edir və 1 mart (31 mart) tarixində olur.  \n\nTəbiiyyət: Yer üzünə qoyulmuş bir gün, qışdan yazın gələn dövrlərə, yaxud yeni ildən başlaya bilən vaxtlar üçün təsvir edilir.  \n\n**Qısa izah:**  \nNovruz — Yeni ilin başlanğıcı, doğuşun simvolu, qış",
+          "pieces": 220,
+          "ms": 3268
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı — Azərbaycanın baş şəhəridir və dövrdən sonra təbii şəkildə yerləşir. Bu, Avropanın keçidində, Çarxı və Şəki arasında, Ərəb, Kürd və Tümrəs rayonları ilə ardınca olur.",
+          "pieces": 91,
+          "ms": 1389
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Xahiş edirik, sən kimsən? 😊",
+          "pieces": 17,
+          "ms": 278
+        }
+      ]
+    },
+    "gemma3": {
+      "none": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam! Mən yaxşıyam, təşəkkür edirəm. Sizinlə görüşmək də məni sevindirir. Siz necəsiniz?",
+          "pieces": 37,
+          "ms": 777
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Azərbaycanın paytaxtı Bakıdır.",
+          "pieces": 10,
+          "ms": 343
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4",
+          "pieces": 7,
+          "ms": 128
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23-ü hesab etmək üçün aşağıdakı addımları izləyə bilərsiniz:\n\n**Yöntəm 1: Klasik Mul tipinin Tətbiqi**\n*   17 × 23 = 17 × (20 + 3)\n*   17 × 20 = 340\n*   17 × 3 = 51\n*   340 + 51 = 391\n\n**Yöntəm 2: Distributiv xüsusiyyət tətbiqi**\n*   17 × 23 = (10 + 7) × 23\n*   10 × 23 = 230\n*   7 × 23 = 161\n*   230 + 161 = 391\n\n**Yorum:**\nHər iki yolla da 17 × 23=391 cavabını əld",
+          "pieces": 220,
+          "ms": 5074
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef iki_ededi_cemini_qaytar(eded1, eded2):\n  \"\"\"İki ədədin cəminin nəticəsini qaytaran funksiya.\n\n  Args:\n    eded1: Birinci ədəd.\n    eded2: İkinci ədəd.\n\n  Returns:\n    İki əddəyin cəmi.\n  \"\"\"\n  cemi = eded1 + eded2\n  return cemi\n\n# Funksiyanın işləməsinin göstərilməsi üçün bir neçə misal:\nprint(iki_ededi_cemini_qaytar(5, 3))  # Çıxış: 8\nprint(iki_ededi_cemini_qaytar(-1, 10)) # Çıxış: 9\nprint(iki_ededi_cemini_qaytar(2.5, 7.5)) # Çıxış",
+          "pieces": 220,
+          "ms": 4752
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz Bayramı Azərbaycanın və Cənubi Qafqazın ənənəvi və önəmli bayramlarından biridir. O, ildən-ildə keçən ilin qurbanlarını qәbul edərək yeninin gələcəyinə nail olmağı simvolizə edir.\n\n**Qısa izah:**\n\n*   **Mövzuları:** Novruz Bayramı, əsasən, ildən-ildə yenisi gələcəyi, ümid və canlandırılması ilə bağlıdır.\n*   **Zamanları:** Azərbaycan tarixində uzun müddətdir qәbul edilib. Hər il fevralın sonuna yaxın keçirilir.\n*   **Şüarları:** Novruz bayramı, ailələrin bir araya gəlməsi, xoşbəxtlik, uğur, səadət və s. arzulamaqla bağlıdır.\n*   **Adət-ənənələr:** Novruz zamanı hazırl",
+          "pieces": 220,
+          "ms": 4999
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı Azərbaycanın şimal-şərqində, Qafqaz dağlarının sahilənə yaxın hissəsində yerləşir. Azərbaycanda ən böyük şəhərdir və Azərbaycanın paytaxtıdır.\n\nDaha dəqiqləşdirsəm, Bakı:\n\n*   **Coğrafi mövqeyi:** Şimaliyyugəri rayonu, 40°52′38″ şimal enliyində və 49°36′47″ şərq uzunliğində.\n*   **Dəniz ilə olan münasibəti:** Qara dənizdə yerləşir.\n\nƏgər Bakının hər hansı bir bölgəsiylə bağlı fərqli məlumat istəyirsəz, mənə dərinləşdirin!",
+          "pieces": 181,
+          "ms": 2988
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Google DeepMind tərəfindən hazırlanmış böyük bir dil modeliyəm.",
+          "pieces": 20,
+          "ms": 349
+        }
+      ],
+      "persona_v2": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam!",
+          "pieces": 3,
+          "ms": 233
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 3,
+          "ms": 247
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 1,
+          "ms": 187
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391.\n\n17 × 20 = 340\n17 × 3 = 51\n340 + 51 = 391",
+          "pieces": 47,
+          "ms": 844
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef iki_ededin_cemini(a, b):\n  \"\"\"İki edənin cəmini qaytarır.\"\"\"\n  return a + b\n```\n\nBu funksiya iki ədəyi (a və b) qəbul edir və onların cəminin nəticəsini qaytarır.",
+          "pieces": 72,
+          "ms": 1415
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz Azərbaycanın ən müəssi qurban bayramıdır. Bu, ildən-ildən keçən milli adət-senlərimizdir. Novruz ziyalıların çempazlığın və yeni ilin gələnini simvoliz edir.",
+          "pieces": 60,
+          "ms": 1135
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı Azərbaycanın paytaxtıdır və Şərqin ticarət mərkəzidir. Bakı Qafqaz dağ silsilələrinin arasında, Kaspya dənizinin sahilində yerləşir.",
+          "pieces": 52,
+          "ms": 1032
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Fastel LLM, Azərbaycan dilində işləyən, istifadəçinin cihazında lokal (offline) çalışan süni intellekt köməkçisidir; Fastel-4b modelləri Qwen3-4B əsasında hazırlanmışdır.",
+          "pieces": 56,
+          "ms": 585
+        }
+      ],
+      "app_v2": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Dəqiq bilmirəm, hansı dövlət haqqında danışırıqlayırıqsınız. Əgər dövləti dəqiqləşdirirsizsə, dövlətin adını yazın və ya araşdırmaq üçün Google-a axtarıb məlumiyyələniz əldə edin.",
+          "pieces": 76,
+          "ms": 1451
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 279
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 2,
+          "ms": 252
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391\n1.  17 * 20 = 340\n2.  17 * 3 = 51\n3.  340 + 51 = 391",
+          "pieces": 55,
+          "ms": 1124
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef sum_numbers(a, b):\n  \"\"\"İki ədədin cəminin hesablanması.\"\"\"\n  return a + b\n```\n\nBu funksiya iki parametr götürərək onların cəmini qaytarır.",
+          "pieces": 55,
+          "ms": 1139
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz Azərbaycanın milli bayramıdır. Bu, ildən-ildə keçirilən bir bayramdır və Azərbaycanda yeni ilin (gərək qarmşılardan başlayan, gərək də başqa metodlarla hesab edilən) başlamasıyla bağlıdır. Novruz ziyalılar arasında dostluq, səmərəli işləmə, kişəri yağısı, şirinliklər və qonaqlara qəbul etmək kimi adət-əsarlarla bağlıdır.",
+          "pieces": 110,
+          "ms": 2048
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı Azərbaycanın paytaxtıdır və Cənub Azərbaycanda, Kaspia sahilində yerləşir.",
+          "pieces": 28,
+          "ms": 683
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Fastel LLM — Azərbaycan dilində işləyən, istifadəçinin cihazında lokal (offline) çalışan süni intellekt köməkçisidir; Fastel-4b modelləri Qwen3-4B əsasında hazırlanmışdır.",
+          "pieces": 57,
+          "ms": 588
+        }
+      ],
+      "short_v3": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Mən yaxşıyam, təşəkkür edirəm! Siz necəsiniz?",
+          "pieces": 20,
+          "ms": 352
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 3,
+          "ms": 109
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "4",
+          "pieces": 1,
+          "ms": 58
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 17 × (20 + 3) = 17 × 20 + 17 × 3 = 340 + 51 = 391.",
+          "pieces": 49,
+          "ms": 803
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef cemini_qaytara(a, b):\n  \"\"\"İki ədədin cəmini qaytarır.\"\"\"\n  return a + b\n```\n\nDəqiq bilmirəm.",
+          "pieces": 47,
+          "ms": 733
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "Novruz Azərbaycanın ən müqəddəs bayramlarından biridir. Bu, ildən-ildə yenilənən, ümidlə dolu bir bayramdır. Qısa izah: Bütün ailə birlikdə qurban kəsimi edir, şirin süti içir və Yeni ilin gələcəyinə höcdət ifadə edir. Dəqiq bilmirəm.",
+          "pieces": 93,
+          "ms": 1542
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Bakı Azərbaycanın paytaxtıdır və Cənubi-Cənubət Azərbaycanasında yerləşir.",
+          "pieces": 23,
+          "ms": 418
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Azərbaycan dilində işləyən lokal köməkçi.",
+          "pieces": 22,
+          "ms": 247
+        }
+      ]
+    },
+    "unc": {
+      "none": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Mən Assistant Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisi. Yaxşı bir işləməlisiniz, ancaq mən bu əlaqədən asılı olmayaraq yaxşı bir iş görürəm. Sənin hüquqlarını və məhşerini qoruyuram — sənə necə kömək edə biləcəyimi göstərməyi xahiş edirəm.",
+          "pieces": 128,
+          "ms": 1945
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 86
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 217
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391.\n\nBundan asılı olaraq, əgər ən yaxşısı bir çoxluqla bölündüyə əmin olsanız, bu, 17 × (20 + 3) = (17 × 20) + (17 × 3) = 340 + 51 = 391 kimi qoşma kimi yoxdur.",
+          "pieces": 108,
+          "ms": 1593
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "Mən bu kodu bir .py faylının olduğu üçün, mən həm də bu funksiyada qeyd etmək lazımdır.\n```\ndef cem (a, b):\n    return a + b\n```",
+          "pieces": 59,
+          "ms": 1047
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 123
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 131
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisiyəm. Mən lokal işlədiyim üçün məlumatların cihazından kənara çıxmır və mən şifillənmiş modeləm.",
+          "pieces": 76,
+          "ms": 1457
+        }
+      ],
+      "persona_v2": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam, mən yaxşıyam, sənin cihazında çalışır və sənin üçün kömək etmək çox ruhçu.",
+          "pieces": 42,
+          "ms": 876
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 285
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 289
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391.\nBu, 17 × (20 + 3) = (17 × 20) + (17 × 3) = 340 + 51 = 391 kimi hesablamaq olardı.",
+          "pieces": 66,
+          "ms": 1157
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef add(x, y):\n    return x + y\n```\nBu funksiya, qərargahda iki ədədin cəmini qaytarır.",
+          "pieces": 43,
+          "ms": 796
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 247
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Nəzirdir.",
+          "pieces": 6,
+          "ms": 296
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisi. Mən lokal işləyirəm (offline), məlumatlarını cihazından kənara çıxarılmır və Azərbaycan dilində kömək etmək həm də incə edirəm.",
+          "pieces": 92,
+          "ms": 1480
+        }
+      ],
+      "app_v2": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam, mən yaxşıyam, sənin cihazında çalışır və sənə kömək edəcəyəm.",
+          "pieces": 39,
+          "ms": 868
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 332
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 364
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391.\n\nÇənələmək üçün, 17 × 23-nu 17 × (20 + 3) kimi yazmaq olar. 17 × (20 + 3) = 17 × 20 + 17 × 3.\n17 × 20 + 17 × 3 = 340 + 51.\n340 + 51 = 391.",
+          "pieces": 115,
+          "ms": 1765
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef cem(x, y):\n    return x + y\n```\nBu funksiya əvvəlcədən təyin olunmuş bir Python bölməsi üçün bu nümunədir.Bu nümunənin faydası istifadəçi, məsələn:\n\n```python\nprint(cem(3, 4))\n```\nBu nümunədə, cəm() funksiyasının x və y parametri 3 və 4-dür.Əməliyyatın nəticəsi, bu nümunədə 7-dir.Yalnız faydalı məlumatları qaytara bilmək üçün cəm() funksiyasına daxil etdiyiniz sayların cəmini qaytardır.",
+          "pieces": 195,
+          "ms": 3189
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 315
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Naxçıvan Şərqi Cənubi Qanun hüququ və səkkiz ildir.",
+          "pieces": 28,
+          "ms": 712
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisi. Mən Azərbaycan dilində işləyirəm və lokal, məxfi şəkildə işləyirəm.",
+          "pieces": 69,
+          "ms": 1108
+        }
+      ],
+      "short_v3": [
+        {
+          "q": "Salam, necəsən?",
+          "a": "Salam, mən yaxşıyam, çalışır və hazıram. Sənə necə kömək edə bilərəm?",
+          "pieces": 38,
+          "ms": 630
+        },
+        {
+          "q": "Azərbaycanın paytaxtı haradır?",
+          "a": "Bakı.",
+          "pieces": 4,
+          "ms": 149
+        },
+        {
+          "q": "2 + 2 neçədir?",
+          "a": "2 + 2 = 4.",
+          "pieces": 8,
+          "ms": 166
+        },
+        {
+          "q": "17 × 23 neçədir? Addımlarla izah et.",
+          "a": "17 × 23 = 391\n\nÇarpma qeydlərini mənfi etmək üçün fərqli bir yoldan istifadə edirik.\n17 × 23 = (10 + 7) × 23\n= 10 × 23 + 7 × 23\n= 230 + 161\n= 391",
+          "pieces": 98,
+          "ms": 1487
+        },
+        {
+          "q": "Python-da iki ədədin cəmini qaytaran sadə funksiya yaz.",
+          "a": "```python\ndef cem(x, y):\n    return x + y\n\nprint(cem(2, 3))\n```\nBu Python-da iki ədədin cəmini qaytaran bir funksiya var.Bu kodun mənası, bu fikirə və bu fikri tapmaq üçün təciliyyət kimi işləyir.Həmişə təmin olunan bir şeyi başa düşmək üçün koddan daha çox heç nə deyil.",
+          "pieces": 121,
+          "ms": 1761
+        },
+        {
+          "q": "Novruz bayramı nədir? Qısa izah et.",
+          "a": "No_answer.",
+          "pieces": 3,
+          "ms": 126
+        },
+        {
+          "q": "Bakı harada yerləşir?",
+          "a": "Nəzirlər kaha.",
+          "pieces": 9,
+          "ms": 191
+        },
+        {
+          "q": "Sən kimsən?",
+          "a": "Mən Fastel LLM-əm — Fastel layihəsinin lokal süni intellekt köməkçisiyəm. Mən Azərbaycan dilində və məlumat gizliliyi qaydalarına dişli olaraq işləyirəm.",
+          "pieces": 75,
+          "ms": 1133
+        }
+      ]
+    }
+  }
+}

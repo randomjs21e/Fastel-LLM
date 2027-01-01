@@ -1,0 +1,29 @@
+{
+  "model": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "engine": "Fastel Engine A (tandem.cpp v0.8.0)",
+  "binary": "D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe",
+  "arch": "qwen2 (28 layers, dense, 4.68 GB)",
+  "port": 11451,
+  "host": "127.0.0.1",
+  "launch": "tandem-server.exe --host 127.0.0.1 --port 11451 -m D:\\Fastel\\models\\Qwen2.5-7B-Instruct-Q4_K_M.gguf -ngl 99 -c 8192 -np 1 -bs",
+  "tandem_auto_flags": ["(none: non-MoE; explicit -ngl 99 -c 8192 -np 1 -bs)"],
+  "ctx": 8192,
+  "load_seconds_cold": 8.6,
+  "load_seconds_bench_window": 11.1,
+  "measured_ac_median": {
+    "prompt1": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+    "max_tokens": 128,
+    "runs_server_tps": [36.25, 35.28, 35.00],
+    "median_decode_tok_s_client": 35.36,
+    "median_decode_tok_s_server": 35.28,
+    "ttft_s_runs": [0.16, 0.051, 0.054],
+    "ttft_median_s": 0.054,
+    "prefill_tps_cold": 376.6,
+    "total_s_runs": [3.47, 3.65, 2.54],
+    "total_s_median": 3.47,
+    "vram_peak_mib": 6180,
+    "draft": "none",
+    "output_note": "weak Azerbaijani: hallucinated 'Bərəndər' as capital; speed fine"
+  },
+  "status": "works; ~35 tok/s; AZ quality weak (as known)"
+}

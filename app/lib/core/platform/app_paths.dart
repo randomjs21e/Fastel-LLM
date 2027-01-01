@@ -11,16 +11,31 @@ abstract final class AppPaths {
   static const _channel = MethodChannel('ai.fastel/system');
 
   static Directory? _dataDir;
+  static bool _debugDataDir = false;
 
-  /// Folder holding `models/`, `chats/` and `settings.json`.
+  static const _windowsProjectRoot = r'D:\Fastel';
+
+  /// Test hook: overrides the resolved app data folder.
+  static void debugSetDataDir(Directory dir) {
+    _dataDir = dir;
+    _debugDataDir = true;
+  }
+
+  /// Folder holding `chats/` and `settings.json`.
   static Directory get dataDir {
     final cached = _dataDir;
     if (cached != null) return cached;
     throw StateError('AppPaths.init() must be awaited first');
   }
 
-  static Directory get modelsDir =>
-      Directory('${dataDir.path}${Platform.pathSeparator}models');
+  static Directory get modelsDir {
+    if (!_debugDataDir &&
+        Platform.isWindows &&
+        Directory(_windowsProjectRoot).existsSync()) {
+      return Directory('$_windowsProjectRoot\\models');
+    }
+    return Directory('${dataDir.path}${Platform.pathSeparator}models');
+  }
 
   static Directory get chatsDir =>
       Directory('${dataDir.path}${Platform.pathSeparator}chats');
@@ -57,6 +72,9 @@ abstract final class AppPaths {
       return Directory(path);
     }
     if (Platform.isWindows) {
+      if (Directory(_windowsProjectRoot).existsSync()) {
+        return Directory('$_windowsProjectRoot\\data');
+      }
       final appData = env['APPDATA'];
       if (appData != null && appData.isNotEmpty) {
         return Directory('$appData\\Fastel');
@@ -73,12 +91,39 @@ abstract final class AppPaths {
 
   /// Opens the models folder in the desktop file manager. No-op on Android.
   static Future<void> openModelsFolder() async {
+    await openInSystem(modelsDir.path);
+  }
+
+  /// Opens a file or folder in the platform's default viewer/file manager.
+  static Future<void> openInSystem(String path) async {
     if (Platform.isWindows) {
-      await Process.start('explorer.exe', [modelsDir.path]);
+      await Process.start('explorer.exe', [path]);
     } else if (Platform.isMacOS) {
-      await Process.start('open', [modelsDir.path]);
+      await Process.start('open', [path]);
     } else if (Platform.isLinux) {
-      await Process.start('xdg-open', [modelsDir.path]);
+      await Process.start('xdg-open', [path]);
     }
+  }
+
+  /// Shares plain text via Android's share sheet; on desktop writes a file and opens it.
+  static Future<bool> shareText(String text, {String subject = 'Fastel LLM'}) async {
+    if (Platform.isAndroid) {
+      await _channel.invokeMethod('shareText', {'text': text, 'subject': subject});
+      return true;
+    }
+    final f = File('${Directory.systemTemp.path}${Platform.pathSeparator}fastel_note_${DateTime.now().millisecondsSinceEpoch}.md');
+    await f.writeAsString(text);
+    await openInSystem(f.path);
+    return true;
+  }
+
+  /// Saves text into the Fastel agent sandbox and returns the file.
+  static Future<File> saveSandboxText(String fileName, String content) async {
+    final safe = fileName.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
+    final dir = Directory('${dataDir.path}${Platform.pathSeparator}agent_files');
+    await dir.create(recursive: true);
+    final f = File('${dir.path}${Platform.pathSeparator}$safe');
+    await f.writeAsString(content);
+    return f;
   }
 }

@@ -1,0 +1,38 @@
+{
+  "phase1_az": {
+    "no_sys": {
+      "tok": 3,
+      "tps": 40.5,
+      "text": "No_answer."
+    },
+    "with_sys": {
+      "tok": 3,
+      "tps": 40.1,
+      "text": "No_answer."
+    }
+  },
+  "phase2_sft": {
+    "no_sys": {
+      "tok": 3,
+      "tps": 39.7,
+      "text": "No_answer."
+    },
+    "with_sys": {
+      "tok": 3,
+      "tps": 40.5,
+      "text": "No_answer."
+    }
+  },
+  "phase2_unc": {
+    "no_sys": {
+      "tok": 3,
+      "tps": 40.4,
+      "text": "No_answer."
+    },
+    "with_sys": {
+      "tok": 3,
+      "tps": 21.7,
+      "text": "No_answer."
+    }
+  }
+}

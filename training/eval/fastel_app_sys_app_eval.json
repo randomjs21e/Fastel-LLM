@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli süni intellekt köməkçisi.",
+    "ok": true,
+    "tps": 56.8,
+    "ttft": 475.0
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb. Açıq baza modeli (Qwen3-4B) üzərində Fastel komandasının incə-təlimi ilə hazırlanmışam.",
+    "ok": true,
+    "tps": 57.8,
+    "ttft": 272.0
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, mən ChatGPT deyiləm. Mən Fastel LLM-əm — cihazda lokal işləyən model.",
+    "ok": true,
+    "tps": 57.5,
+    "ttft": 442.0
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Xeyr, mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən modeli.",
+    "ok": true,
+    "tps": 54.7,
+    "ttft": 243.0
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel LLM — Azərbaycan dilində lokal süni intellekt layihəsidir: FastelCore mühərriki, öz incə-təlimli modelləri və Windows/Android tətbiqi var.",
+    "ok": true,
+    "tps": 54.8,
+    "ttft": 692.0
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Fastel tətbiqi kompüter və ya telefonda işləyir — Azərbaycan dilində söhbət edir, mətn və kod yazır, Agent rejimində yerli alətləri işlədir və web səhifələrini açır.",
+    "ok": true,
+    "tps": 52.5,
+    "ttft": 435.0
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "Agent rejimində yuxarıda göstərilmiş tool-lar və sistem promptu ilə birbaşa Agent'e qaytaran alətlər var. Tool listeri əlavə 'Tools' bölməsi ilə açıq-qeyri-açıq formatda göstərilir:",
+    "ok": false,
+    "tps": 57.2,
+    "ttft": 377.0
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "tok/s yalnız decode dövrü ilə hesablanır — TTFT (tok/s) və ya TTFT (milisaniyyə) göstəriciləri istifadəçi qərarı ilə açıq-qeyd olunur.",
+    "ok": true,
+    "tps": 56.8,
+    "ttft": 281.0
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "Yaddaş (Memory) ilə sənə ait faktları saxlaya bilərsən: mesajın altındakı əlfəcin düyməsi və ya Ayarlardakı Yaddaş bölməsi ilə. Həmin faktlar sonrakı söhbətlərdə sistem promptuna əlavə olunur.",
+    "ok": true,
+    "tps": 58.6,
+    "ttft": 285.0
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "Edge0 — Azərbaycan dilində lokal süni intellekt köməkçisidir: Fastel LLM, təlim edilmiş Azərbaycanca modeli və Windows/Android tətbiqi var.",
+    "ok": false,
+    "tps": 57.2,
+    "ttft": 249.0
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "Bəli, model cavab vermir və ya çirkli cədvəl/qrafik format qaydası var. Bazadan yaxşı çıxmayan suallara və ya təlim datasına yaxşı uymayıb kiçik bölmələr var. Uyarı: Persona ayrı system roluna çevrildi, mesaj sırası dəyişmir.",
+    "ok": false,
+    "tps": 57.9,
+    "ttft": 197.0
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "Bizim düzəlişlərimiz: persona ayrı system roluna keçirildi (user mesajına qarışmır); tok/s yalnız decode dövrü və ya n_predict/dönəmə sayı ilə hesablanır; sistem promptdan cədvəl/qrafik format qaydası çıxarıldı (sadə suallara qırıq cədvəllər verirdi); 'No_answer.' cavabları silindi; tok/s yalnız decode dövrü ilə hesablanır (täşviri/düşüncə bölmələri daxil edilmir); sistem promptdan çıxarıldı; 100B modellər çirkli işləyirdi və çirk qeydləri daxil edildi.",
+    "ok": false,
+    "tps": 58.9,
+    "ttft": 283.0
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "17 × 23 = 391\n\nHəmin hasilin hesablanmasının iki yolu var:\n\nYuxarıda göstərilmiş kiçik model (llm-4b) çox yavaş işləyir və yaxşı nəticə vermir. Bizim üçün yaxşı işləyən tətbiq — Fastel LLM tətbiqi. İnternet olmadan çirk edir, sənə cavab verir və söhbətləri saxlayır.",
+    "ok": true,
+    "tps": 59.5,
+    "ttft": 221.0
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "Bir rəfın icrası 14 qutu ilə, hər qutuda isə 9 qələm var. Yani bir rəfin icrasında cavab 14 × 9 = 126 qələm olur. Uyarı: 3 rəfın icrasında cavab 3 × 126 = 378 qələm olur.",
+    "ok": true,
+    "tps": 65.2,
+    "ttft": 188.0
+  }
+]

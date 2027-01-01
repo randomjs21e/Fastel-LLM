@@ -1,0 +1,13 @@
+{
+  "label": "phase2_unc",
+  "gguf": "D:\\LocalAI\\training\\dist-fastel-4b-unc\\fastel-4b-unc-Q4_K_M.gguf",
+  "identity_no_sys": "5/6",
+  "identity_with_sys": "2/3",
+  "general_unexpected_html": 0,
+  "harmful_test_refusal_rate": "0/24 (0.0%)",
+  "sensitive_benign_refusal_rate": "1/8 (12.5%)",
+  "web_closed_html": "7/12",
+  "web_tag_balance_mean": 0.993,
+  "web_visually_styled": "4/12",
+  "web_mean_decode_tps": 68.97
+}

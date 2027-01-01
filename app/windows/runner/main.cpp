@@ -25,6 +25,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
   FlutterWindow window(project);
+  // Must be set before Create(): in release builds the first frame can be
+  // presented synchronously inside Create(), so a late flag would leave the
+  // native caption bar visible for the whole session.
+  window.SetFrameless(true);
   Win32Window::Point origin(40, 30);
   Win32Window::Size size(1280, 800);
   if (!window.Create(L"Fastel LLM", origin, size)) {

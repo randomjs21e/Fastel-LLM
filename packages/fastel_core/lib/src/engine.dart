@@ -382,6 +382,19 @@ void _engineWorkerMain(SendPort host) {
             return;
           }
 
+          if (config.draftModelPath.isNotEmpty && config.draftTokens > 0) {
+            final cDraft = config.draftModelPath.toNativeUtf8();
+            try {
+              // Optional lossless draft model. Returns non-zero (and frees itself)
+              // if vocab does not match; older DLLs throw ArgumentError.
+              b.setDraftModel(engine, cDraft, config.draftTokens);
+            } catch (_) {
+              // Draft is optional: never block loading the target model.
+            } finally {
+              calloc.free(cDraft);
+            }
+          }
+
           host.send(_OpenOkMsg(engine.address, info.toJson()));
         } finally {
           calloc.free(cPath);

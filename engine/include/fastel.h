@@ -187,6 +187,16 @@ FASTEL_API int fastel_chat(fastel_engine *e,
 /* Clears KV cache / conversation state without reloading the model. */
 FASTEL_API int fastel_reset(fastel_engine *e);
 
+/* Optional lossless draft-model speculative decoding ("Fastel Turbo").
+ * Loads a small draft model sharing the exact vocabulary of the loaded target.
+ * The draft proposes up to max_draft_tokens tokens greedily and the target
+ * verifies them in one batched pass with its own sampler (no weight approximation).
+ * Call AFTER fastel_load. Pass path=NULL or max_draft_tokens<=0 to disable/free.
+ * Returns FASTEL_ERR_UNSUPPORTED if vocabularies do not match. */
+FASTEL_API int fastel_set_draft_model(fastel_engine *e,
+                                      const char *path,
+                                      int32_t max_draft_tokens);
+
 /* Cooperative cancellation; safe to call from another thread. */
 FASTEL_API void fastel_cancel(fastel_engine *e);
 

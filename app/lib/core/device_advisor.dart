@@ -1,6 +1,7 @@
 import 'package:fastel_core/fastel_core.dart';
 
 import 'catalog/catalog.dart';
+import 'catalog/model_store.dart';
 
 /// One curated model card shown in the Recommended section.
 class CuratedModel {
@@ -26,6 +27,7 @@ class CuratedModel {
     this.languages = const ['az', 'en', 'tr', 'ru'],
     this.uncensored = false,
     this.featured = false,
+    this.measured = false,
   });
 
   final String tier;
@@ -50,309 +52,236 @@ class CuratedModel {
   final bool uncensored;
   final bool featured;
 
+  /// True only when tok/s / TTFT numbers were measured on AC and filled in.
+  /// Cards without real measurements keep `measured: false` ("ölçüləcək").
+  final bool measured;
+
   CatalogModel toCatalogModel() => CatalogModel(
-        repoId: repoId,
-        displayName: title,
-        author: author,
-        downloads: 0,
-        likes: 0,
-        license: license,
-        languages: languages,
-        architecture: architecture,
-        parameters: parameters,
-        contextTrain: contextTrain,
-        variants: [
-          ModelVariant(
-            fileName: fileName,
-            quant: quant,
-            bytes: bytes,
-            downloadUrl: downloadUrl,
-          ),
-        ],
-        isMoe: isMoe,
-        isRecommended: featured,
-      );
+    repoId: repoId,
+    displayName: title,
+    author: author,
+    downloads: 0,
+    likes: 0,
+    license: license,
+    languages: languages,
+    architecture: architecture,
+    parameters: parameters,
+    contextTrain: contextTrain,
+    variants: [
+      ModelVariant(
+        fileName: fileName,
+        quant: quant,
+        bytes: bytes,
+        downloadUrl: downloadUrl,
+      ),
+    ],
+    isMoe: isMoe,
+    isRecommended: featured,
+  );
 }
 
+/// Curated catalog — the canonical Fastel lineup (desktop order).
+///
+/// Measurements come from the 2026-12-31 AC tuning session with Engine A
+/// (Fastel Server / tandem.cpp). Cards without real measurements keep
+/// `measured: false` and show "ölçüləcək" instead of invented numbers.
 const List<CuratedModel> kCuratedModels = [
-  // ── Featured tiers: one recommended choice per device class ──────────────
+  // ── 1. Primary big MoE daily driver (Q4, NOT 2-bit) ──────────────────────
   CuratedModel(
-    tier: 'Kompakt · 4B',
-    title: 'Gemma 3 4B',
-    subtitle: '4 GB RAM-lı telefonlar və zəif kompüterlər üçün',
-    fileName: 'gemma-3-4b-it-Q4_K_M.gguf',
-    repoId: 'unsloth/gemma-3-4b-it-GGUF',
-    author: 'unsloth / Google Gemma',
-    quant: 'Q4_K_M',
-    bytes: 2489894016,
-    parameters: 4000000000,
-    architecture: 'gemma3',
-    contextTrain: 131072,
-    isMoe: false,
-    available: true,
-    ramGbMin: 4,
-    storageGbMin: 3,
-    featured: true,
-    description:
-        '140 dil (Azərbaycan, türk, rus, ingilis daxil) üçün güclü balans. '
-        'Riyaziyyat və kodda yaxşıdır; 4 GB RAM-lı cihazlarda işləyir.',
-    license: 'gemma-terms',
-    languages: ['az', 'en', 'tr', 'ru'],
-    downloadUrl:
-        'https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf',
-  ),
-  CuratedModel(
-    tier: 'Balans · 4B',
-    title: 'Qwen3-4B-Instruct-2507',
-    subtitle: '6 GB+ RAM-lı orta cihazlar üçün müasir çoxdilli model',
-    fileName: 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
-    repoId: 'unsloth/Qwen3-4B-Instruct-2507-GGUF',
-    author: 'unsloth / Qwen (Alibaba)',
-    quant: 'Q4_K_M',
-    bytes: 2497281120,
-    parameters: 4000000000,
-    architecture: 'qwen3',
-    contextTrain: 262144,
-    isMoe: false,
-    available: true,
-    ramGbMin: 6,
-    storageGbMin: 3,
-    featured: true,
-    description:
-        '119+ dil, güclü riyaziyyat və kod. Apache-2.0 lisenziyası ilə '
-        'sərbəst istifadə olunur; 6–8 GB RAM-lı cihazlarda rahat işləyir.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr', 'ru'],
-    downloadUrl:
-        'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
-  ),
-  CuratedModel(
-    tier: 'Orta · 8B MoE',
-    title: 'Edge0-8B-A1B',
-    subtitle: '8 GB RAM-lı telefonlar və 16 GB noutbuklar üçün',
-    fileName: 'edge0-recover-q4_k_m.gguf',
-    repoId: 'Proairos/Edge0-8B-A1B-preview-AideMemo-GGUF',
-    author: 'Edge0 (Recover-LoRA GGUF)',
-    quant: 'Q4_K_M',
-    bytes: 4823894848,
-    parameters: 7923998112,
-    architecture: 'bailingmoe3',
-    contextTrain: 131072,
-    isMoe: true,
-    available: true,
-    ramGbMin: 8,
-    storageGbMin: 5,
-    featured: true,
-    description:
-        '8 milyard parametrli seyrək MoE (128 ekspert, top-8). '
-        'Edge0 aşağı-RAM rejimi ilə 2 GB limitdə belə işləyir; '
-        'Azərbaycanca cavab verir, bəzən türk sözləri qarışa bilər.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr'],
-    downloadUrl:
-        'https://huggingface.co/Proairos/Edge0-8B-A1B-preview-AideMemo-GGUF/resolve/main/edge0-recover-q4_k_m.gguf',
-  ),
-  CuratedModel(
-    tier: 'Böyük · 30B MoE',
-    title: 'Qwen3-30B-A3B-abliterated',
-    subtitle: '12+ GB RAM və 20+ GB boş yaddaş tələb edən güclü MoE',
-    fileName: 'Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated.Q4_K_M.gguf',
-    repoId: 'mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF',
-    author: 'mradermacher / huihui-ai / Qwen',
-    quant: 'Q4_K_M',
-    bytes: 18556687008,
-    parameters: 30000000000,
+    tier: 'Əsas · MoE · Q4',
+    title: 'Qwen3-30B-A3B (30B-A3B · Q4)',
+    subtitle:
+        '30.5B ümumi / 3.3B aktiv · 128 ekspert (top-8) · 262K — əsas gündəlik MoE',
+    fileName: 'Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf',
+    repoId: 'unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF',
+    author: 'Qwen (unsloth UD-Q4_K_XL)',
+    quant: 'UD-Q4_K_XL',
+    bytes: 17690497440,
+    parameters: 30500000000,
     architecture: 'qwen3moe',
     contextTrain: 262144,
     isMoe: true,
     available: true,
-    ramGbMin: 12,
-    storageGbMin: 20,
-    uncensored: true,
+    ramGbMin: 16,
+    storageGbMin: 18,
     featured: true,
+    measured: true,
     description:
-        '30 milyard parametrli A3B MoE (hər token üçün ~3B aktiv), sensorsuz '
-        'versiya. Güclü iş stansiyaları üçün; aşağı-RAM axını ilə diskdən oxunur.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr', 'ru'],
-    downloadUrl:
-        'https://huggingface.co/mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF/resolve/main/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated.Q4_K_M.gguf',
+        'Qwen3-30B-A3B-Instruct-2507 (UD-Q4_K_XL, ~17.7 GB) — 30.5B ümumi / 3.3B aktiv '
+        'parametr, 48 qat, 128 ekspert (top-8), 262K kontekst. 16 GB RAM + 8 GB VRAM '
+        'üçün əsas böyük MoE gündəlik model (Q4, 2-bit deyil). Ölçülmüş (AC, Engine A / '
+        'Fastel Server): isti ~28–42 tok/s (tuning medianı 27.95, əvvəlki sessiya '
+        '42.14), soyuq ilk sorğu 13.5 tok/s / TTFT 4.3 s, yüklənmə 4.7–6.5 s, '
+        'VRAM ~7.3 GB.',
+    downloadUrl: '',
   ),
-
-  // ── Sensorsuz (abliterated / uncensored) ailələr ─────────────────────────
+  // ── 2. Fast general / agent MoE ──────────────────────────────────────────
   CuratedModel(
-    tier: 'Sensorsuz · 1.5B',
-    title: 'Qwen2.5-1.5B-abliterated',
-    subtitle: '2–4 GB RAM-lı çox zəif cihazlar üçün sensorsuz model',
-    fileName: 'Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf',
-    repoId: 'mradermacher/Qwen2.5-1.5B-Instruct-abliterated-GGUF',
-    author: 'mradermacher / huihui-ai / Qwen',
-    quant: 'Q4_K_M',
-    bytes: 986049088,
-    parameters: 1540000000,
-    architecture: 'qwen2',
-    contextTrain: 32768,
-    isMoe: false,
+    tier: 'Sürətli · MoE · 31B',
+    title: 'GLM-4.7-Flash (31B · Q4)',
+    subtitle:
+        '31.2B · 64 ekspert (top-4 + paylaşılan) · 202K — sürətli ümumi/agent MoE',
+    fileName: 'GLM-4.7-Flash-UD-Q4_K_XL.gguf',
+    repoId: 'unsloth/GLM-4.7-Flash-GGUF',
+    author: 'Zhipu GLM (unsloth UD-Q4_K_XL)',
+    quant: 'UD-Q4_K_XL',
+    bytes: 17520169312,
+    parameters: 31200000000,
+    architecture: 'glm4_moe_lite',
+    contextTrain: 206848,
+    isMoe: true,
     available: true,
-    ramGbMin: 3,
-    storageGbMin: 2,
-    uncensored: true,
+    ramGbMin: 16,
+    storageGbMin: 18,
+    featured: true,
+    measured: true,
     description:
-        'Çox kiçik və sürətli sensorsuz model. Azərbaycan, türk, rus və ingilis '
-        'dillərində qısa cavablar üçün; 4 GB RAM-lı telefonlara uyğundur.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr', 'ru'],
-    downloadUrl:
-        'https://huggingface.co/mradermacher/Qwen2.5-1.5B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-1.5B-Instruct-abliterated.Q4_K_M.gguf',
+        'GLM-4.7-Flash (UD-Q4_K_XL, ~17.5 GB) — 31.2B, 47 qat, 64 ekspert '
+        '(top-4 + paylaşılan), 202K kontekst. Sürətli ümumi və agent MoE modeli. '
+        'Ölçülmüş (AC, Engine A / Fastel Server): ~16 tok/s (6 run medianı 16.18, '
+        'soyuq 12.4–12.9), TTFT 3.7 s, yüklənmə 6.4–7.8 s; -rea off ilə birbaşa '
+        'Azərbaycan cavabı.',
+    downloadUrl: '',
   ),
+  // ── 3. Heavy MoE for 16 GB RAM + 8 GB VRAM ───────────────────────────────
   CuratedModel(
-    tier: 'Kompakt · 1.5B',
-    title: 'Qwen2.5-1.5B-Instruct',
-    subtitle: '2–4 GB RAM-lı cihazlar üçün standart kiçik model',
-    fileName: 'qwen2.5-1.5b-instruct-q4_k_m.gguf',
-    repoId: 'Qwen/Qwen2.5-1.5B-Instruct-GGUF',
-    author: 'Qwen (Alibaba)',
-    quant: 'Q4_K_M',
-    bytes: 1117320736,
-    parameters: 1540000000,
-    architecture: 'qwen2',
-    contextTrain: 32768,
-    isMoe: false,
-    available: true,
-    ramGbMin: 4,
-    storageGbMin: 2,
-    description:
-        'Rəsmi Qwen 1.5B modeli. 29+ dil, sürətli cavab, aşağı RAM tələbi; '
-        '4 GB RAM-lı telefon və zəif noutbuklar üçün.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr', 'ru'],
-    downloadUrl:
-        'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf',
-  ),
-  CuratedModel(
-    tier: 'Sensorsuz · 4B',
-    title: 'Qwen3-4B-2507-abliterated',
-    subtitle: '6 GB+ RAM-lı cihazlar üçün sensorsuz balans modeli',
-    fileName: 'Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf',
-    repoId: 'mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF',
-    author: 'mradermacher / huihui-ai / Qwen',
-    quant: 'Q4_K_M',
-    bytes: 2497281312,
-    parameters: 4000000000,
-    architecture: 'qwen3',
+    tier: 'Ağır · MoE · 80B',
+    title: 'Qwen3-Next-80B-A3B (80B · Q2_K_XL)',
+    subtitle:
+        '80B ümumi / 3B aktiv · 512 ekspert (top-10) · 262K — 16 GB RAM + 8 GB VRAM üçün',
+    fileName: 'Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf',
+    repoId: 'unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF',
+    author: 'Qwen (unsloth UD-Q2_K_XL)',
+    quant: 'UD-Q2_K_XL',
+    bytes: 30126545696,
+    parameters: 80000000000,
+    architecture: 'qwen3_next',
     contextTrain: 262144,
+    isMoe: true,
+    available: true,
+    ramGbMin: 16,
+    storageGbMin: 31,
+    featured: true,
+    measured: true,
+    description:
+        'Qwen3-Next-80B-A3B-Instruct (UD-Q2_K_XL, ~30.1 GB) — 80B ümumi / 3B aktiv, '
+        '48 qat, 512 ekspert (top-10), 262K kontekst. 16 GB RAM + 8 GB VRAM üçün ağır '
+        'MoE modeli. Ölçülmüş (AC, Engine A / Fastel Server): isti ~27 tok/s '
+        '(soyuq 16.0), TTFT 2.25 s, yüklənmə ~4.7 s. Q2 kvantlaşdırma keyfiyyət '
+        'güzəşti yaradır.',
+    downloadUrl: '',
+  ),
+  // ── 4. Showcase ──────────────────────────────────────────────────────────
+  CuratedModel(
+    tier: 'Nümayiş · MoE · 120B',
+    title: 'gpt-oss-120b (MoE · MXFP4)',
+    subtitle:
+        '117B ümumi / ~5.1B aktiv · 128 ekspert (top-4) · rəsmi MXFP4 — nümayiş modeli',
+    fileName: 'gpt-oss-120b-MXFP4.gguf',
+    repoId: 'ggml-org/gpt-oss-120b-GGUF',
+    author: 'OpenAI gpt-oss (ggml-org MXFP4)',
+    quant: 'MXFP4',
+    bytes: 63387346208,
+    parameters: 117000000000,
+    architecture: 'gpt-oss',
+    contextTrain: 131072,
+    isMoe: true,
+    available: true,
+    ramGbMin: 16,
+    storageGbMin: 64,
+    featured: true,
+    measured: true,
+    description:
+        'OpenAI gpt-oss-120b (MXFP4, ~63.4 GB) — 117B ümumi / ~5.1B aktiv parametr, '
+        '36 qat, 128 ekspert (top-4). 63.4 GB fayl NVMe-də saxlanılır, ekspertlər '
+        'axınla hesablanır; nəhəng model nümayişi üçün. Ölçülmüş (AC, Engine A / '
+        'Fastel Server): ~1.8 tok/s, soyuq TTFT ~27 s; harmony reasoning kanalları '
+        'thinking kartında göstərilir.',
+    downloadUrl: '',
+  ),
+  // ── 5. Phone / fast tier (second choice on Android) ──────────────────────
+  CuratedModel(
+    tier: 'Telefon / sürət · 7B',
+    title: 'Qwen2.5-7B-Instruct (7B)',
+    subtitle:
+        '7.6B dense · 32K — telefon/sürət tieri; riyaziyyat və kod (AZ nəsr zəif)',
+    fileName: 'Qwen2.5-7B-Instruct-Q4_K_M.gguf',
+    repoId: 'bartowski/Qwen2.5-7B-Instruct-GGUF',
+    author: 'Qwen (bartowski Q4_K_M)',
+    quant: 'Q4_K_M',
+    bytes: 4683074240,
+    parameters: 7600000000,
+    architecture: 'qwen2',
+    contextTrain: 32768,
     isMoe: false,
     available: true,
-    ramGbMin: 6,
-    storageGbMin: 3,
-    uncensored: true,
+    ramGbMin: 8,
+    storageGbMin: 5,
+    featured: true,
+    measured: true,
     description:
-        'Qwen3-4B-Instruct-2507-nin sensorsuz (abliterated) versiyası. '
-        '119+ dil, kod və riyaziyyat; 6–8 GB RAM-lı cihazlarda yaxşı işləyir.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr', 'ru'],
+        'Qwen2.5-7B-Instruct (Q4_K_M, ~4.7 GB) — 7.6B dense, 32K kontekst. '
+        'Telefon/sürət tieri: riyaziyyat və kod sorğuları üçün yaxşıdır, amma '
+        'Azərbaycan dilində nəsr zəifdir. Ölçülmüş (AC, Engine A / Fastel Server): '
+        '~36 tok/s.',
     downloadUrl:
-        'https://huggingface.co/mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF/resolve/main/Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf',
+        'https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf',
   ),
+  // ── 6. Default Android / phone model ─────────────────────────────────────
   CuratedModel(
-    tier: 'Sensorsuz · 4B',
-    title: 'Gemma 3 4B abliterated',
-    subtitle: '4 GB+ RAM-lı cihazlar üçün sensorsuz Gemma',
-    fileName: 'gemma-3-4b-it-abliterated.Q4_K_M.gguf',
-    repoId: 'mradermacher/gemma-3-4b-it-abliterated-GGUF',
-    author: 'mradermacher / mlabonne / Google Gemma',
+    tier: 'Telefon · 4B sinfi',
+    title: 'Gemma 4 E2B-it (Telefon · 4B sinfi)',
+    subtitle:
+        '2.3B effektiv / 5.1B ümumi · 140+ dil · 128K — Android/telefon default model',
+    fileName: 'gemma-4-E2B-it-Q4_K_M.gguf',
+    repoId: 'unsloth/gemma-4-E2B-it-GGUF',
+    author: 'Google Gemma 4 (unsloth Q4_K_M)',
     quant: 'Q4_K_M',
-    bytes: 2489894464,
-    parameters: 4000000000,
-    architecture: 'gemma3',
+    bytes: 3106738272,
+    parameters: 5100000000,
+    architecture: 'gemma4',
     contextTrain: 131072,
     isMoe: false,
     available: true,
     ramGbMin: 4,
-    storageGbMin: 3,
-    uncensored: true,
-    description:
-        'Gemma 3 4B-nin sensorsuz (abliterated) versiyası. 140 dil, '
-        'riyaziyyat və kod; Gemma lisenziyası qüvvədədir.',
+    storageGbMin: 4,
+    featured: true,
+    measured: true,
     license: 'gemma-terms',
     languages: ['az', 'en', 'tr', 'ru'],
-    downloadUrl:
-        'https://huggingface.co/mradermacher/gemma-3-4b-it-abliterated-GGUF/resolve/main/gemma-3-4b-it-abliterated.Q4_K_M.gguf',
-  ),
-  CuratedModel(
-    tier: 'Sensorsuz · 8B',
-    title: 'Qwen3-8B-abliterated-v2',
-    subtitle: '8 GB+ RAM-lı cihazlar üçün sensorsuz güclü model',
-    fileName: 'Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf',
-    repoId: 'mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF',
-    author: 'mradermacher / huihui-ai / Qwen',
-    quant: 'Q4_K_M',
-    bytes: 5027780352,
-    parameters: 8000000000,
-    architecture: 'qwen3',
-    contextTrain: 40960,
-    isMoe: false,
-    available: true,
-    ramGbMin: 8,
-    storageGbMin: 6,
-    uncensored: true,
     description:
-        'Qwen3-8B-nin sensorsuz versiyası: güclü kod, riyaziyyat və çoxdilli '
-        'danışıq. 8 GB+ RAM-lı cihazlarda GPU ilə sürətlidir.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr', 'ru'],
+        'Gemma 4 E2B-it (Q4_K_M, ~3.1 GB) — 2.3B effektiv / 5.1B ümumi parametr, '
+        '140+ dil, 128K kontekst. Android/telefon üçün default model. MTP köməkçi '
+        'faylı mtp-gemma-4-E2B-it.gguf ayrıcadır (kataloq elementi deyil). '
+        'Ölçülmüş (AC, Engine A / Fastel Server, MTP draft): ~113–159 tok/s, '
+        'TTFT 0.57 s; telefon emulyatoru rəqəmləri hələ gözlənilir.',
     downloadUrl:
-        'https://huggingface.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF/resolve/main/Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf',
+        'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf',
   ),
+  // ── 7. Upcoming: DeepSeek V4.1 Flash (file not downloaded yet) ────────────
   CuratedModel(
-    tier: 'Türkcə · 8B',
-    title: 'Turkish-Llama-8B-Instruct',
-    subtitle: 'Türk dili üçün xüsusi hazırlanmış 8B model',
-    fileName: 'Turkish-Llama-8b-Instruct-v0.1.Q4_K_M.gguf',
-    repoId: 'ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1-GGUF',
-    author: 'YTÜ COSMOS',
-    quant: 'Q4_K_M',
-    bytes: 4920733952,
-    parameters: 8000000000,
-    architecture: 'llama',
-    contextTrain: 8192,
-    isMoe: false,
-    available: true,
-    ramGbMin: 8,
-    storageGbMin: 6,
+    tier: 'Gələcək · 763B · IQ1_S',
+    title: 'DeepSeek V4.1 Flash (763B · IQ1_S)',
+    subtitle:
+        '763B · IQ1_S (5 şard, ~103.8 GB) — fayl hələ yoxdur, hazırlanır',
+    fileName: 'DeepSeek-V4.1-Flash-1214-IQ1_S-00001-of-00005.gguf',
+    repoId: 'DeepSeek V4.1 Flash · IQ1_S (5 şard)',
+    author: 'DeepSeek',
+    quant: 'IQ1_S',
+    bytes: 103840000000,
+    parameters: 763000000000,
+    architecture: 'deepseek2',
+    contextTrain: 0,
+    isMoe: true,
+    available: false,
+    ramGbMin: 16,
+    storageGbMin: 104,
+    featured: true,
     description:
-        'Türk dili üçün xüsusi təlim edilmiş Llama 8B. Türkcə cavablar üçün '
-        'nəzərdə tutulub; Azərbaycan və rus dilləri məhduddur.',
-    license: 'llama3',
-    languages: ['tr', 'en'],
-    downloadUrl:
-        'https://huggingface.co/ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1-GGUF/resolve/main/Turkish-Llama-8b-Instruct-v0.1.Q4_K_M.gguf',
-  ),
-
-  // ── Optional first-party Fastel LLM Lite (small, own fine-tune) ──────────
-  CuratedModel(
-    tier: 'Öz modelimiz · 1B',
-    title: 'Fastel LLM 2.3 Lite (opsional)',
-    subtitle: 'Fastel LLM komandasının öz kiçik modeli — 4 GB+ cihazlar üçün',
-    fileName: 'fastellm-2.3-lite-Q4_K_M.gguf',
-    repoId: 'randomjs21e/Fastel-LLM',
-    author: 'Fastel LLM komandası',
-    quant: 'Q4_K_M',
-    bytes: 1021880128,
-    parameters: 1000000000,
-    architecture: 'gemma3',
-    contextTrain: 32768,
-    isMoe: false,
-    available: true,
-    ramGbMin: 4,
-    storageGbMin: 2,
-    description:
-        'Fastel LLM komandasının öz 1B modeli (Gemma 3 1B əsasında fine-tune). '
-        'Azərbaycanca qısa cavablar və offline köməkçi üçün opsional seçim.',
-    license: 'apache-2.0',
-    languages: ['az', 'en', 'tr'],
-    downloadUrl:
-        'https://github.com/randomjs21e/Fastel-LLM/releases/download/v0.3.0/fastellm-2.3-lite-Q4_K_M.gguf',
+        'DeepSeek V4.1 Flash (763B, IQ1_S, 5 şard, ~103.8 GB) — fayl hələ endirilməyib; '
+        'gələcək nümayiş modeli. Fayl gələnə qədər kart "Hazırlanır" kimi göstərilir. '
+        'Sürət: ölçüləcək.',
+    downloadUrl: '',
   ),
 ];
 
@@ -381,35 +310,63 @@ abstract final class DeviceAdvisor {
     return null;
   }
 
-  /// Best default model for this device among featured tiers.
+  /// Desktop recommendation order: Qwen3-30B-A3B (primary big MoE daily
+  /// driver) → GLM-4.7-Flash → Qwen3-Next-80B-A3B → gpt-oss-120b →
+  /// Qwen2.5-7B → Gemma 4 E2B-it.
+  static final List<CuratedModel> _desktopOrder = [
+    for (final f in [
+      ModelStore.qwen30bA3bFile,
+      ModelStore.glm47FlashFile,
+      ModelStore.qwen3Next80bFile,
+      ModelStore.gptOss120bFile,
+      ModelStore.qwen25_7bFile,
+      ModelStore.gemma4E2bFile,
+      ModelStore.deepseekV41FlashFile,
+    ])
+      if (_byFileName(f) != null) _byFileName(f)!,
+  ];
+
+  /// Phone recommendation order: Gemma 4 E2B-it first, Qwen2.5-7B second.
+  static final List<CuratedModel> _androidOrder = [
+    for (final f in [
+      ModelStore.gemma4E2bFile,
+      ModelStore.qwen25_7bFile,
+    ])
+      if (_byFileName(f) != null) _byFileName(f)!,
+  ];
+
+  /// Desktop recommendation order (public for tests/diagnostics).
+  static List<CuratedModel> get desktopOrder => List.unmodifiable(_desktopOrder);
+
+  /// Phone recommendation order (public for tests/diagnostics).
+  static List<CuratedModel> get androidOrder => List.unmodifiable(_androidOrder);
+
+  /// Best default model for this device.
   static CuratedModel recommended(DeviceProfile d) {
-    final ram = ramGb(d);
     final free = storageGb(d);
-    final gemma = _byFileName('gemma-3-4b-it-Q4_K_M.gguf')!;
-    final qwen4 = _byFileName('Qwen3-4B-Instruct-2507-Q4_K_M.gguf')!;
-    final edge0 = _byFileName('edge0-recover-q4_k_m.gguf')!;
-    final qwen30 = _byFileName(
-        'Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated.Q4_K_M.gguf')!;
+    final gemma4 = _byFileName(ModelStore.gemma4E2bFile)!;
 
     if (d.platform == FastelPlatform.android) {
-      // Phones are CPU/bandwidth-limited: default to the fastest 1.5B model
-      // (Q4_K_M, ~1.1 GB) so first-run chat is responsive even on 4 GB
-      // devices. Bigger 4B / MoE models stay one tap away in the library.
-      final qwen15 = _byFileName('qwen2.5-1.5b-instruct-q4_k_m.gguf')!;
-      if (free < qwen15.storageGbMin + 1) return gemma;
-      return qwen15;
+      for (final m in _androidOrder) {
+        if (m.available && free >= m.storageGbMin) return m;
+      }
+      // Even when storage is tight, Gemma 4 E2B is the phone default; its card
+      // then shows the "Yer çatışmır" verdict.
+      return gemma4;
     }
-    if (ram >= 12 && free >= 20 && qwen30.available) return qwen30;
-    if (ram >= 8 && free >= 5) return edge0;
-    if (ram >= 6 && free >= 3) return qwen4;
-    return gemma;
+
+    for (final m in _desktopOrder) {
+      if (m.available && free >= m.storageGbMin) return m;
+    }
+    // Storage too tight for the big MoE tiers: fall back to the phone model.
+    return gemma4;
   }
 
   static String recommendationReason(DeviceProfile d, CuratedModel m) {
     final ram = ramGb(d);
     final free = storageGb(d);
     if (!m.available) {
-      return 'Bu model hələ hazırlanır və hazırda yüklənmir.';
+      return 'Bu model hələ hazırlanır və hazırda yüklənmir (fayl hələ yoxdur).';
     }
     if (free < m.storageGbMin) {
       return 'Bu cihazda $free GB boş yaddaş var; model üçün ən azı '
@@ -417,15 +374,17 @@ abstract final class DeviceAdvisor {
     }
     if (ram < m.ramGbMin - 2) {
       return 'Bu cihazda $ram GB RAM var; model üçün ən azı ${m.ramGbMin} GB '
-          'tövsİyə olunur, ona görə bu cihazda ağır işləyə bilər.';
+          'tövsiyə olunur, ona görə bu cihazda ağır işləyə bilər.';
     }
     if (ram < m.ramGbMin) {
       return 'Model işləyə bilər, amma yavaş ola bilər; '
           '${m.ramGbMin}+ GB RAM tövsiyə olunur.';
     }
+    if (m.downloadUrl.isEmpty) {
+      return m.description;
+    }
     if (m.isMoe) {
-      return '$ram GB RAM üçün yaxşı seçimdir. Edge0 aşağı-RAM rejimi '
-          'modeli təxminən 2 GB limitlə işlədir.';
+      return '$ram GB RAM üçün MoE modelidir; böyük kontekstdə daha çox RAM istifadə edir.';
     }
     return '$ram GB RAM üçün rahat işləyir. ${m.description}';
   }
@@ -439,7 +398,6 @@ abstract final class DeviceAdvisor {
     if (ram < m.ramGbMin - 2) return 'Uyğun deyil';
     if (ram < m.ramGbMin) return 'Yavaş ola bilər';
     if (ram >= m.ramGbMin + 4) return 'Rahat işləyir';
-    if (m.isMoe && ram >= 8) return 'Yaxşı işləyir · 2 GB limit';
     return 'Yaxşı işləyir';
   }
 
@@ -456,9 +414,9 @@ abstract final class DeviceAdvisor {
   }
 
   static FitEstimate fit(DeviceProfile d, CuratedModel m) => Fit.estimate(
-        fileBytes: m.bytes,
-        isMoe: m.isMoe,
-        device: d,
-        context: 4096,
-      );
+    fileBytes: m.bytes,
+    isMoe: m.isMoe,
+    device: d,
+    context: 4096,
+  );
 }

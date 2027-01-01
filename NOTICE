@@ -1,0 +1,25 @@
+Fastel LLM
+Copyright (c) 2026-2027 Fastel Project and contributors
+
+Fastel LLM is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+See the LICENSE file (GNU AGPL-3.0) for the full terms.
+
+License history: snapshots published before 2027-01-01 were released under a
+source-available "Testing-Only" license. Starting with this snapshot (2027-01-01)
+the project is licensed under AGPL-3.0.
+
+Third-party components and their licenses
+- Fastel Engine A is based on tandem.cpp v0.8.0 (MIT License, Copyright (c) tandem.cpp
+  contributors, https://github.com/ewhacc/tandem.cpp), which is a fork of llama.cpp
+  (MIT License, Copyright (c) 2023-2026 The ggml authors, https://github.com/ggml-org/llama.cpp).
+  The MIT license text of the bundled engine binary is kept in
+  fastel_server/engine/LICENSE. We do not copy code from Ollama or LocalMaxxer;
+  only OpenAI/Ollama-style HTTP API shapes and published architecture ideas were used.
+- Android builds are made from llama.cpp commit 13deddea (MIT License).
+- Flutter/Dart packages and other dependencies keep their own licenses.
+- Model weights are NOT part of this repository; each model keeps its own license
+  (Qwen3 / Qwen3-Next / Qwen2.5: Apache-2.0; GLM-4.7-Flash: MIT; Gemma 4: Apache-2.0
+  per its Hugging Face card; gpt-oss-120b: OpenAI model license; DeepSeek V4.1 Flash:
+  its own license). Downloading and using a model is subject to that model's terms.

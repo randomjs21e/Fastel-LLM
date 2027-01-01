@@ -1,0 +1,78 @@
+{
+ "model_file": "D:/Fastel/models/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+ "model": "qwen2.5-7b-instruct-q4_k_m",
+ "engine": "engine-b-ik (ik_llama.cpp)",
+ "fork_commit": "621fadbc2fcc68451879d47a5f3073029b78351b",
+ "server": "D:/Fastel/forks/engine-b-ik/bin/fastel-server-b.exe",
+ "arch": "qwen2",
+ "size_gb": 4.68,
+ "measured_at": "2026-12-31 22:05:09",
+ "power": "AC (battery plugged, 100%)",
+ "protocol": "127.0.0.1:11452, /v1/chat/completions stream, cache_prompt=false, temp 0.5, max_tokens 128, 3 runs median (2 runs for qwen3-next), warmup request before timed runs",
+ "profile_flags": [
+  "-ngl",
+  "99",
+  "-c",
+  "8192",
+  "-t",
+  "6",
+  "-fa",
+  "on",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-cram",
+  "0",
+  "--jinja",
+  "--webui",
+  "none",
+  "-np",
+  "1"
+ ],
+ "ctx": 8192,
+ "prompt1": {
+  "prompt": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+  "ttft_s_median": 0.07,
+  "decode_tok_s_median": 40.36,
+  "server_tps_median": 40.34,
+  "prompt_pps_median": 1017.81,
+  "out_tokens_median": 126,
+  "total_s_median": 3.18,
+  "runs_decode_tok_s": [
+   39.22,
+   40.62,
+   40.36
+  ],
+  "runs_ttft_s": [
+   0.13,
+   0.066,
+   0.057
+  ]
+ },
+ "prompt2": {
+  "prompt": "Sən kimsən? Qısa cavab ver.",
+  "ttft_s_median": 0.08,
+  "decode_tok_s_median": 40.23,
+  "server_tps_median": 40.07,
+  "prompt_pps_median": 952.75,
+  "out_tokens_median": 22,
+  "total_s_median": 0.63,
+  "runs_decode_tok_s": [
+   40.56,
+   40.23,
+   40.1
+  ],
+  "runs_ttft_s": [
+   0.083,
+   0.08,
+   0.07
+  ]
+ },
+ "load_s": 5.49,
+ "vram_peak_mb": 4929.0,
+ "notes": "Full GPU offload dense: load 5.5 s, VRAM 4.93 GB. 40.36 / 40.23 tok/s, TTFT 0.07-0.08 s, prefill ~950-1020 tok/s.",
+ "quality_notes": "Weak Azerbaijani: P1 answer hallucinated 'Bükərə' and garbled grammar; P2 answered in Turkish ('Ben Qwen, bir yapay zeka asistanıyım...'). Speed good, AZ quality poor.",
+ "alternatives": [],
+ "qualified": true
+}

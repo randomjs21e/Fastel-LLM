@@ -1,0 +1,11 @@
+﻿{
+    "state":  "done",
+    "updated_at":  "2026-12-30T13:40:59.4349021+04:00",
+    "adapter":  "D:\\Fastel\\training\\checkpoints\\fastel-app-lora",
+    "out_dir":  "D:\\Fastel\\training\\dist-fastel-app",
+    "name":  "fastel-app",
+    "data":  "D:\\Fastel\\training\\data\\fastel_app_qwen_sft.jsonl",
+    "train_log":  "D:\\Fastel\\training\\fastel_app_qlora.log",
+    "merge_log":  "D:\\Fastel\\training\\fastel_app_merge.log",
+    "stage":  "finished"
+}

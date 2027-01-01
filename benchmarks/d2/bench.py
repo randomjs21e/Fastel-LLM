@@ -27,7 +27,7 @@ GGUF = {
     "gemma3-4b":            os.path.join(GGUF_DIR, "gemma-3-4b-it-Q4_K_M.gguf"),
     "gemma3-4b-abl":        os.path.join(GGUF_DIR, "gemma-3-4b-it-abliterated.Q4_K_M.gguf"),
     "edge0-8b":             os.path.join(GGUF_DIR, "edge0-recover-q4_k_m.gguf"),
-    "fastellm-2.3-lite":    r"D:\LocalAI\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf",
+    "fastellm-2.3-lite":    r"D:\Fastel\training\release\fastellm-2.3-lite\fastellm-2.3-lite-Q4_K_M.gguf",
 }
 PROMPT = "Write a short paragraph about Baku in Azerbaijani."
 OPTIONS_GPU = dict(num_ctx=4096, num_predict=48, temperature=0.2, top_k=20, top_p=0.9,

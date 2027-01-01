@@ -15,8 +15,31 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
+
+#ifdef _WIN32
+#include <windows.h>
+#include <shellapi.h>
+#endif
 
 namespace {
+
+#ifdef _WIN32
+std::vector<std::string> utf8_argv() {
+    std::vector<std::string> out;
+    int wargc = 0;
+    LPWSTR * wargv = CommandLineToArgvW(GetCommandLineW(), &wargc);
+    if (!wargv) return out;
+    for (int i = 0; i < wargc; ++i) {
+        const int n = WideCharToMultiByte(CP_UTF8, 0, wargv[i], -1, nullptr, 0, nullptr, nullptr);
+        std::string s(n > 1 ? n - 1 : 0, '\0');
+        if (n > 1) WideCharToMultiByte(CP_UTF8, 0, wargv[i], -1, s.data(), n, nullptr, nullptr);
+        out.push_back(std::move(s));
+    }
+    LocalFree(wargv);
+    return out;
+}
+#endif
 
 void cli_log(int32_t level, const char * msg, void * user);
 
@@ -92,7 +115,8 @@ int cmd_plan(const char * path, fastel_config cfg) {
 
 int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
              int32_t max_tokens, float temp, bool multi_turn = false,
-             const char * sys_prompt = nullptr) {
+             const char * sys_prompt = nullptr, float repeat_penalty = 1.1f,
+             const char * draft_path = nullptr, int32_t draft_max = 4) {
     fastel_engine * e = fastel_create(&cfg, cli_log, nullptr);
     if (!e) {
         std::fprintf(stderr, "create failed\n");
@@ -103,6 +127,13 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
         std::fprintf(stderr, "load failed: %s\n", fastel_last_error(e) ? fastel_last_error(e) : "?");
         fastel_destroy(e);
         return 1;
+    }
+    if (draft_path && draft_path[0]) {
+        if (fastel_set_draft_model(e, draft_path, draft_max) != FASTEL_OK) {
+            std::fprintf(stderr, "draft load failed: %s\n", fastel_last_error(e));
+            fastel_destroy(e);
+            return 1;
+        }
     }
     std::printf("loaded in %.0f ms\n\n", now_ms() - t0);
 
@@ -116,7 +147,7 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
     sp.top_k = 40;
     sp.top_p = 0.95f;
     sp.min_p = 0.05f;
-    sp.repeat_penalty = 1.1f;
+    sp.repeat_penalty = repeat_penalty;
     sp.max_tokens = max_tokens;
     sp.seed = 1234;
 
@@ -181,18 +212,25 @@ int cmd_chat(const char * path, fastel_config cfg, const char * prompt,
 }
 
 void cli_log(int32_t level, const char * msg, void *) {
-    if (level >= FASTEL_LOG_WARN || (msg && (std::strstr(msg, "MoE VRAM cache") != nullptr || std::strstr(msg, "ngram spec") != nullptr))) {
+    if (level >= FASTEL_LOG_WARN || (msg && (std::strstr(msg, "MoE VRAM cache") != nullptr || std::strstr(msg, "spec:") != nullptr || std::strstr(msg, "draft model active") != nullptr || std::strstr(msg, "KV snapshot") != nullptr))) {
         std::fprintf(stderr, "[fastel] %s\n", msg);
     }
 }
 
-int cmd_bench(const char * path, fastel_config cfg, int32_t n_predict) {
+int cmd_bench(const char * path, fastel_config cfg, int32_t n_predict, const char * draft_path = nullptr, int32_t draft_max = 4) {
     fastel_engine * e = fastel_create(&cfg, cli_log, nullptr);
     if (!e) return 1;
     if (fastel_load(e, path) != FASTEL_OK) {
         std::fprintf(stderr, "load failed: %s\n", fastel_last_error(e) ? fastel_last_error(e) : "?");
         fastel_destroy(e);
         return 1;
+    }
+    if (draft_path && draft_path[0]) {
+        if (fastel_set_draft_model(e, draft_path, draft_max) != FASTEL_OK) {
+            std::fprintf(stderr, "draft load failed: %s\n", fastel_last_error(e));
+            fastel_destroy(e);
+            return 1;
+        }
     }
     fastel_bench b{};
     if (fastel_benchmark(e, n_predict, &b) != FASTEL_OK) {
@@ -225,15 +263,16 @@ void usage() {
         "usage:\n"
         "  fastel_cli probe <model.gguf>\n"
         "  fastel_cli plan  <model.gguf> [--ctx N] [--kv f16|q8_0|q4_0] [--cpu-moe N] [--mem-mb N]\n"
-        "  fastel_cli chat  <model.gguf> [--prompt TEXT] [--tokens N] [--temp F] [--ctx N] [--mem-mb N]\n"
+        "  fastel_cli chat  <model.gguf> [--prompt TEXT] [--tokens N] [--temp F] [--repeat F] [--ctx N] [--mem-mb N]\n"
         "  fastel_cli bench <model.gguf> [--tokens N] [--ctx N] [--mem-mb N] [--ngl N|--cpu] [--cpu-moe N]\n"
-        "                  [--kv auto|f16|q8_0|q4_0] [--moe-cache-mb N|-1] [--moe-cpu-share F] [--spec N] [--fa auto|on|off]\n",
+        "                  [--kv auto|f16|q8_0|q4_0] [--moe-cache-mb N|-1] [--moe-cpu-share F] [--spec N] [--fa auto|on|off]\n"
+        "                  [--draft <gguf>] [--draft-max N] (lossless draft-model speculative decode, works for chat too)\n",
         fastel_version());
 }
 
 } // namespace
 
-int main(int argc, char ** argv) {
+int run_main(int argc, char ** argv) {
     if (argc < 3) {
         usage();
         return 2;
@@ -261,7 +300,10 @@ int main(int argc, char ** argv) {
     const char * sys_prompt = nullptr;
     int32_t tokens = 128;
     float temp = 0.7f;
+    float repeat_penalty = 1.1f;
     bool multi_turn = false;
+    const char * draft_path = nullptr;
+    int32_t draft_max = 4;
 
     for (int i = 3; i < argc; ++i) {
         const std::string a = argv[i];
@@ -278,6 +320,7 @@ int main(int argc, char ** argv) {
         else if (a == "--cpu") cfg.n_gpu_layers = 0;
         else if (a == "--tokens") tokens = std::atoi(next("--tokens"));
         else if (a == "--temp") temp = static_cast<float>(std::atof(next("--temp")));
+        else if (a == "--repeat") repeat_penalty = static_cast<float>(std::atof(next("--repeat")));
         else if (a == "--prompt") prompt = next("--prompt");
         else if (a == "--system") sys_prompt = next("--system");
         else if (a == "--mem-mb") cfg.memory_budget_mb = std::atoi(next("--mem-mb"));
@@ -289,6 +332,8 @@ int main(int argc, char ** argv) {
         else if (a == "--moe-cache-mb") cfg.moe_cache_mb = std::atoi(next("--moe-cache-mb"));
         else if (a == "--moe-cpu-share") cfg.moe_cache_cpu_share = static_cast<float>(std::atof(next("--moe-cpu-share")));
         else if (a == "--spec") cfg.spec_ngram = std::atoi(next("--spec"));
+        else if (a == "--draft") draft_path = next("--draft");
+        else if (a == "--draft-max") draft_max = std::atoi(next("--draft-max"));
         else if (a == "--fa") {
             const std::string v = next("--fa");
             cfg.flash_attn = v == "on" ? 1 : v == "off" ? 0 : -1;
@@ -307,9 +352,22 @@ int main(int argc, char ** argv) {
 
     if (cmd == "probe") return cmd_probe(path);
     if (cmd == "plan") return cmd_plan(path, cfg);
-    if (cmd == "chat") return cmd_chat(path, cfg, prompt, tokens, temp, multi_turn, sys_prompt);
-    if (cmd == "bench") return cmd_bench(path, cfg, tokens);
+    if (cmd == "chat") return cmd_chat(path, cfg, prompt, tokens, temp, multi_turn, sys_prompt, repeat_penalty, draft_path, draft_max);
+    if (cmd == "bench") return cmd_bench(path, cfg, tokens, draft_path, draft_max);
 
     usage();
     return 2;
+}
+
+int main(int argc, char ** argv) {
+#ifdef _WIN32
+    auto u8 = utf8_argv();
+    std::vector<char *> ptrs;
+    ptrs.reserve(u8.size() + 1);
+    for (auto & s : u8) ptrs.push_back(s.data());
+    ptrs.push_back(nullptr);
+    return run_main(static_cast<int>(u8.size()), ptrs.data());
+#else
+    return run_main(argc, argv);
+#endif
 }

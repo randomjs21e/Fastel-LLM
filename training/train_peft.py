@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Standard PEFT QLoRA loop (no TRL, no Unsloth forward patches).
 
-Unsloth's Gemma3 patch is incompatible with transformers 5.18 on this stack,
-so we load the pre-quantized Unsloth checkpoint with plain transformers +
-bitsandbytes and train the LoRA adapters ourselves.
+Proven working on this stack (transformers 5.18, bitsandbytes 0.51, Qwen3-4B).
+Note: Gemma3n 4-bit training is NOT stable on this stack (altup/laurel packed
+tensors crash in backward); use Qwen3 bases here.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import re
 
 import torch
 from datasets import load_dataset
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
 from torch.utils.data import DataLoader
 from transformers import (
     AutoConfig,
@@ -37,8 +37,10 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--r", type=int, default=16)
     ap.add_argument("--max-steps", type=int, default=0)
     ap.add_argument("--grad-accum", type=int, default=1)
+    ap.add_argument("--batch-size", type=int, default=1)
     ap.add_argument("--lora-dropout", type=float, default=0.0)
     ap.add_argument("--pre-quantized", action="store_true")
+    ap.add_argument("--init-adapter", default="")
     return ap.parse_args()
 
 
@@ -118,17 +120,20 @@ def main() -> None:
         flush=True,
     )
 
-    model = get_peft_model(
-        model,
-        LoraConfig(
-            r=args.r,
-            lora_alpha=args.r * 2,
-            lora_dropout=args.lora_dropout,
-            bias="none",
-            target_modules=target_modules,
-            task_type="CAUSAL_LM",
-        ),
-    )
+    if args.init_adapter:
+        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+    else:
+        model = get_peft_model(
+            model,
+            LoraConfig(
+                r=args.r,
+                lora_alpha=args.r * 2,
+                lora_dropout=args.lora_dropout,
+                bias="none",
+                target_modules=target_modules,
+                task_type="CAUSAL_LM",
+            ),
+        )
     model.print_trainable_parameters()
     model.config.use_cache = False
 
@@ -183,7 +188,7 @@ def main() -> None:
             "labels": labels.to(device),
         }
 
-    loader = DataLoader(examples, batch_size=1, shuffle=True, collate_fn=collate)
+    loader = DataLoader(examples, batch_size=max(1, args.batch_size), shuffle=True, collate_fn=collate)
     trainable = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=args.lr, weight_decay=0.0)
 
@@ -192,6 +197,7 @@ def main() -> None:
     t_begin = time.time()
     global_step = 0
     accum = max(1, args.grad_accum)
+    probe_every = int(__import__("os").environ.get("FASTEL_TRAIN_PROBE", "0"))
     optimizer.zero_grad(set_to_none=True)
     stop_all = False
     for epoch in range(args.epochs):
@@ -202,13 +208,20 @@ def main() -> None:
             loss = out.loss
             (loss / accum).backward()
             total += float(loss.detach())
+            if probe_every and step % probe_every == 0:
+                print(
+                    f"[probe] epoch {epoch + 1} micro {step}/{len(loader)} "
+                    f"seq {batch['input_ids'].shape[1]} loss {float(loss.detach()):.4f} "
+                    f"elapsed {time.time() - t_begin:.1f}s",
+                    flush=True,
+                )
             is_last = (step == len(loader)) or (args.max_steps and global_step + 1 >= args.max_steps)
             if step % accum == 0 or is_last:
                 torch.nn.utils.clip_grad_norm_(trainable, 1.0)
                 optimizer.step()
                 optimizer.zero_grad(set_to_none=True)
                 global_step += 1
-                if global_step % 20 == 0:
+                if global_step % 10 == 0:
                     dt = time.time() - t_begin
                     print(
                         f"epoch {epoch + 1}/{args.epochs} opt_step {global_step} "

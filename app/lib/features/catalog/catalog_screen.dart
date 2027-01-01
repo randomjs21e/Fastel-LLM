@@ -2,6 +2,8 @@ import 'package:fastel_core/fastel_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
+import '../../core/api/fastel_server_manager.dart';
+import '../../core/api/remote_api.dart';
 import '../../core/catalog/downloads.dart';
 import '../../core/catalog/model_store.dart';
 import '../../core/device_advisor.dart';
@@ -9,6 +11,9 @@ import '../../core/platform/app_paths.dart';
 import '../../core/theme/fastel_theme.dart';
 import '../../core/theme/palette.dart';
 import '../../core/util/format.dart';
+import '../widgets/app_toast.dart';
+
+part 'link_api_widgets.dart';
 
 /// Model library: device summary, language/type filters, recommended cards
 /// (including uncensored variants) and every installed GGUF file.
@@ -26,6 +31,7 @@ class _ModelsScreenState extends State<ModelsScreen> {
 
   static const _filters = [
     ('all', 'Hamısı'),
+    ('experimental', 'Experimental (CPU)'),
     ('uncensored', 'Sensorsuz'),
     ('fit', 'Cihazıma uyğun'),
     ('az', 'AZ'),
@@ -36,6 +42,9 @@ class _ModelsScreenState extends State<ModelsScreen> {
 
   bool _matches(DeviceProfile device, CuratedModel m) {
     switch (_filter) {
+      case 'experimental':
+        return m.architecture == 'bailingmoe3' ||
+            m.fileName.toLowerCase().startsWith('edge0');
       case 'uncensored':
         return m.uncensored;
       case 'fit':
@@ -60,12 +69,38 @@ class _ModelsScreenState extends State<ModelsScreen> {
     final extra = state.store.models
         .where((m) => !curatedFiles.contains(m.fileName))
         .toList(growable: false);
+    final showExperimental =
+        state.settings.showExperimental || _filter == 'experimental';
+    final isAndroid = device.platform == FastelPlatform.android;
+    final installedFiles = state.store.models.map((m) => m.fileName).toSet();
     final models = kCuratedModels
-        .where((m) => _matches(device, m))
-        .toList(growable: false);
+        .where((m) {
+          final experimental =
+              m.architecture == 'bailingmoe3' ||
+              m.fileName.toLowerCase().startsWith('edge0');
+          if (experimental && !showExperimental) {
+            return false;
+          }
+          // Local-only models (files that live on D:\Fastel\models, no download
+          // URL) cannot be fetched on a phone; hide them on Android unless the
+          // file is already on the device.
+          if (isAndroid &&
+              m.downloadUrl.isEmpty &&
+              !installedFiles.contains(m.fileName)) {
+            return false;
+          }
+          return _matches(device, m);
+        })
+        .toList();
+    // Our own recommended model always comes first on mobile (and anywhere
+    // else the recommended card is the first thing the user should see).
+    final recIndex = models.indexWhere(
+      (m) => m.fileName == recommended.fileName,
+    );
+    if (recIndex > 0) models.insert(0, models.removeAt(recIndex));
 
     return Scaffold(
-      backgroundColor: FastelPalette.voidBg,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Modellər'),
         actions: [
@@ -92,6 +127,8 @@ class _ModelsScreenState extends State<ModelsScreen> {
                 children: [
                   _DeviceCard(device: device, recommended: recommended),
                   const SizedBox(height: 14),
+                  _LinkApiSection(state: state),
+                  const SizedBox(height: 14),
                   Wrap(
                     spacing: 6,
                     runSpacing: 6,
@@ -107,19 +144,24 @@ class _ModelsScreenState extends State<ModelsScreen> {
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Text(
-                        'TÖVSİYƏ OLUNAN MODELLƏR',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          letterSpacing: 1.0,
-                          fontWeight: FontWeight.w700,
-                          color: FastelPalette.muted,
+                      Expanded(
+                        child: Text(
+                          'TÖVSİYƏ OLUNAN MODELLƏR',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            letterSpacing: 1.0,
+                            fontWeight: FontWeight.w700,
+                            color: FastelPalette.muted,
+                          ),
                         ),
                       ),
-                      const Spacer(),
-                      Text(
-                        '${models.length} model · ${DeviceAdvisor.ramGb(device)} GB RAM',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: FastelPalette.muted,
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          '${models.length} model · ${DeviceAdvisor.ramGb(device)} GB RAM',
+                          textAlign: TextAlign.end,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: FastelPalette.muted,
+                          ),
                         ),
                       ),
                     ],
@@ -130,7 +172,10 @@ class _ModelsScreenState extends State<ModelsScreen> {
                       padding: EdgeInsets.symmetric(vertical: 20),
                       child: Text(
                         'Bu filtrə uyğun model tapılmadı.',
-                        style: TextStyle(color: FastelPalette.muted, fontSize: 12.5),
+                        style: TextStyle(
+                          color: FastelPalette.muted,
+                          fontSize: 12.5,
+                        ),
                       ),
                     )
                   else
@@ -254,12 +299,16 @@ class _DeviceCard extends StatelessWidget {
               children: [
                 Text(
                   DeviceAdvisor.deviceTitle(device),
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   DeviceAdvisor.deviceSummary(device),
-                  style: theme.textTheme.bodySmall?.copyWith(color: FastelPalette.muted),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: FastelPalette.muted,
+                  ),
                 ),
                 const SizedBox(height: 5),
                 Text(
@@ -283,6 +332,7 @@ class _VerdictPill extends StatelessWidget {
   const _VerdictPill({required this.label, required this.level});
 
   final String label;
+
   /// 0 good, 1 warning, 2 bad, 3 upcoming/unavailable.
   final int level;
 
@@ -303,7 +353,11 @@ class _VerdictPill extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: color),
+        style: TextStyle(
+          fontSize: 10.5,
+          fontWeight: FontWeight.w700,
+          color: color,
+        ),
       ),
     );
   }
@@ -334,18 +388,23 @@ class _TierCard extends StatelessWidget {
   }
 
   static String _licenseLabel(String license) => switch (license) {
-        'gemma-terms' => 'Gemma Terms',
-        'apache-2.0' => 'Apache-2.0',
-        'llama3' => 'Llama 3',
-        _ => license,
-      };
+    'gemma-terms' => 'Gemma Terms',
+    'apache-2.0' => 'Apache-2.0',
+    'llama3' => 'Llama 3',
+    _ => license,
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final device = state.device;
     final installed = _installed;
-    final loaded = state.chat.model?.fileName == model.fileName;
+    final loaded = state.isFileActive(model.fileName);
+    final serverKey = FastelServerProfiles.keyForFile(model.fileName);
+    final serverStarting =
+        serverKey != null &&
+        state.serverLoading &&
+        state.serverModelKey == serverKey;
     final fit = DeviceAdvisor.fit(device, model);
     final verdict = DeviceAdvisor.verdictLabel(device, model);
     final verdictLevel = DeviceAdvisor.verdictLevel(device, model);
@@ -377,7 +436,10 @@ class _TierCard extends StatelessWidget {
                 ),
                 child: Text(
                   model.title.substring(0, 1).toUpperCase(),
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               const SizedBox(width: 11),
@@ -392,22 +454,31 @@ class _TierCard extends StatelessWidget {
                             model.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.w700),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         if (isRecommended) ...[
                           const SizedBox(width: 7),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
-                              color: FastelPalette.primary.withValues(alpha: 0.12),
+                              color: FastelPalette.primary.withValues(
+                                alpha: 0.12,
+                              ),
                               borderRadius: BorderRadius.circular(5),
                             ),
                             child: const Text(
                               'TÖVSİYƏ',
                               style: TextStyle(
-                                  fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 0.5),
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.5,
+                              ),
                             ),
                           ),
                         ],
@@ -416,7 +487,9 @@ class _TierCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       model.subtitle,
-                      style: theme.textTheme.bodySmall?.copyWith(color: FastelPalette.muted),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: FastelPalette.muted,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -426,11 +499,19 @@ class _TierCard extends StatelessWidget {
                       children: [
                         _VerdictPill(label: verdict, level: verdictLevel),
                         _Fact(icon: Icons.memory_rounded, text: model.tier),
-                        _Fact(icon: Icons.sd_storage_outlined, text: formatBytes(model.bytes)),
-                        _Fact(icon: Icons.speed_rounded, text: '${model.ramGbMin}+ GB RAM'),
+                        _Fact(
+                          icon: Icons.sd_storage_outlined,
+                          text: formatBytes(model.bytes),
+                        ),
+                        _Fact(
+                          icon: Icons.speed_rounded,
+                          text: '${model.ramGbMin}+ GB RAM',
+                        ),
                         _Fact(
                           icon: Icons.translate_rounded,
-                          text: model.languages.map((l) => l.toUpperCase()).join(' · '),
+                          text: model.languages
+                              .map((l) => l.toUpperCase())
+                              .join(' · '),
                         ),
                         if (model.uncensored)
                           _Fact(
@@ -438,14 +519,19 @@ class _TierCard extends StatelessWidget {
                             text: 'Sensorsuz',
                             accent: FastelPalette.accent,
                           ),
-                        if (model.isMoe) const _Fact(icon: Icons.bolt_rounded, text: 'MoE'),
+                        if (model.isMoe)
+                          const _Fact(icon: Icons.bolt_rounded, text: 'MoE'),
                         _Fact(
                           icon: Icons.balance_rounded,
                           text: _licenseLabel(model.license),
                         ),
                         _Fact(
                           icon: Icons.auto_graph_rounded,
-                          text: '~${fit.tokensPerSecondMin}–${fit.tokensPerSecondMax} tok/s',
+                          text: model.measured
+                              ? '~${fit.tokensPerSecondMin}–${fit.tokensPerSecondMax} tok/s (təxmini)'
+                              : (model.available
+                                    ? 'Sürət: ölçüləcək'
+                                    : 'Hələ hazır deyil'),
                         ),
                       ],
                     ),
@@ -464,7 +550,9 @@ class _TierCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           SelectableText(
-            'Hugging Face: ${model.repoId}',
+            model.downloadUrl.isEmpty
+                ? 'Yerli Fastel faylı: ${model.fileName}'
+                : 'Hugging Face: ${model.repoId}',
             style: FastelText.mono.copyWith(
               fontSize: 10.5,
               color: const Color(0xFF8A8A8A),
@@ -474,7 +562,10 @@ class _TierCard extends StatelessWidget {
             const SizedBox(height: 10),
             ClipRRect(
               borderRadius: BorderRadius.circular(3),
-              child: LinearProgressIndicator(value: task.progress, minHeight: 4),
+              child: LinearProgressIndicator(
+                value: task.progress,
+                minHeight: 4,
+              ),
             ),
             const SizedBox(height: 4),
             Row(
@@ -482,10 +573,16 @@ class _TierCard extends StatelessWidget {
                 Text(
                   '${(task.progress * 100).round()}% · '
                   '${formatBytes(task.received)} / ${formatBytes(task.total)}',
-                  style: FastelText.mono.copyWith(fontSize: 10.5, color: FastelPalette.muted),
+                  style: FastelText.mono.copyWith(
+                    fontSize: 10.5,
+                    color: FastelPalette.muted,
+                  ),
                 ),
                 const Spacer(),
-                TextButton(onPressed: state.downloads.cancel, child: const Text('Ləğv et')),
+                TextButton(
+                  onPressed: state.downloads.cancel,
+                  child: const Text('Ləğv et'),
+                ),
               ],
             ),
           ],
@@ -499,6 +596,16 @@ class _TierCard extends StatelessWidget {
                     icon: const Icon(Icons.chat_bubble_rounded, size: 16),
                     label: const Text('Söhbətə keç'),
                   )
+                else if (serverStarting)
+                  FilledButton.icon(
+                    onPressed: null,
+                    icon: const SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    label: Text('Yüklənir… ($serverKey)'),
+                  )
                 else
                   FilledButton.icon(
                     onPressed: () => state.openModel(installed),
@@ -509,10 +616,17 @@ class _TierCard extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: () => _confirmDelete(context, installed),
                   icon: const Icon(Icons.delete_outline_rounded, size: 16),
-                  label: const Text('Sil'),
+                  label: Text(
+                    installed.dirPath != null ? 'Siyahıdan çıxar' : 'Sil',
+                  ),
                 ),
               ] else if (!model.available)
                 const OutlinedButton(onPressed: null, child: Text('Hazırlanır'))
+              else if (model.downloadUrl.isEmpty)
+                const OutlinedButton(
+                  onPressed: null,
+                  child: Text('Yerli fayl tapılmadı'),
+                )
               else if (task != null && task.state == DownloadState.failed)
                 FilledButton.icon(
                   onPressed: () => _startDownload(context),
@@ -521,7 +635,9 @@ class _TierCard extends StatelessWidget {
                 )
               else
                 FilledButton.icon(
-                  onPressed: state.downloads.isBusy ? null : () => _startDownload(context),
+                  onPressed: state.downloads.isBusy
+                      ? null
+                      : () => _startDownload(context),
                   icon: const Icon(Icons.download_rounded, size: 16),
                   label: Text('Yüklə (${formatBytes(model.bytes)})'),
                 ),
@@ -542,15 +658,21 @@ class _TierCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.error_outline_rounded, size: 14, color: FastelPalette.danger),
+                  const Icon(
+                    Icons.error_outline_rounded,
+                    size: 14,
+                    color: FastelPalette.danger,
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       _shortError(task.error),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(fontSize: 11, color: FastelPalette.danger),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: 11,
+                        color: FastelPalette.danger,
+                      ),
                     ),
                   ),
                 ],
@@ -575,24 +697,36 @@ class _TierCard extends StatelessWidget {
       await state.downloads.start(
         catalog,
         catalog.variants.first,
-        token: state.settings.hfToken.trim().isEmpty ? null : state.settings.hfToken.trim(),
+        token: state.settings.hfToken.trim().isEmpty
+            ? null
+            : state.settings.hfToken.trim(),
       );
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Yükləmə başlamadı: $e')),
+        showAppToast(
+          context,
+          'Yükləmə başlamadı: $e',
+          icon: Icons.error_outline_rounded,
         );
       }
     }
   }
 
-  Future<void> _confirmDelete(BuildContext context, InstalledModel model) async {
+  Future<void> _confirmDelete(
+    BuildContext context,
+    InstalledModel model,
+  ) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Model silinsin?'),
-        content: Text('"${model.displayName}" cihazdan silinəcək. '
-            'İstəsəniz sonra yenidən yükləyə bilərsiniz.'),
+        title: Text(
+          model.dirPath != null ? 'Siyahıdan çıxarılsın?' : 'Model silinsin?',
+        ),
+        content: Text(
+          model.dirPath != null
+              ? '"${model.displayName}" modellər siyahısından çıxarılacaq, orijinal fayla toxunulmayacaq.'
+              : '"${model.displayName}" cihazdan silinəcək. İstəsəniz sonra yenidən yükləyə bilərsiniz.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -606,13 +740,20 @@ class _TierCard extends StatelessWidget {
       ),
     );
     if (ok != true) return;
-    if (state.chat.model?.fileName == model.fileName) {
-      await state.chat.unload();
+    if (state.isModelActive(model)) {
+      if (FastelServerProfiles.keyForFile(model.fileName) != null) {
+        await state.stopServer();
+      } else {
+        await state.chat.unload();
+      }
     }
     await state.store.remove(model);
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${model.displayName} silindi')),
+      showAppToast(
+        context,
+        model.dirPath != null
+            ? '${model.displayName} siyahıdan çıxarıldı'
+            : '${model.displayName} silindi',
       );
     }
   }
@@ -636,7 +777,9 @@ class _Fact extends StatelessWidget {
             : FastelPalette.surfaceHigh,
         borderRadius: BorderRadius.circular(5),
         border: Border.all(
-          color: accent != null ? accent!.withValues(alpha: 0.35) : FastelPalette.stroke,
+          color: accent != null
+              ? accent!.withValues(alpha: 0.35)
+              : FastelPalette.stroke,
         ),
       ),
       child: Row(
@@ -644,7 +787,14 @@ class _Fact extends StatelessWidget {
         children: [
           Icon(icon, size: 11, color: color),
           const SizedBox(width: 4),
-          Text(text, style: TextStyle(fontSize: 10, color: color)),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 10, color: color),
+            ),
+          ),
         ],
       ),
     );
@@ -660,7 +810,7 @@ class _InstalledRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final loaded = state.chat.model?.fileName == model.fileName;
+    final loaded = state.isModelActive(model);
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
@@ -675,7 +825,9 @@ class _InstalledRow extends StatelessWidget {
             radius: 14,
             backgroundColor: FastelPalette.surfaceHigh,
             child: Text(
-              model.displayName.isEmpty ? '?' : model.displayName[0].toUpperCase(),
+              model.displayName.isEmpty
+                  ? '?'
+                  : model.displayName[0].toUpperCase(),
               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
             ),
           ),
@@ -696,25 +848,41 @@ class _InstalledRow extends StatelessWidget {
                 Text(
                   '${model.quant} · ${formatBytes(model.bytes)}'
                   '${model.architecture.isNotEmpty ? ' · ${model.architecture}' : ''}',
-                  style: const TextStyle(fontSize: 10.5, color: FastelPalette.muted),
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    color: FastelPalette.muted,
+                  ),
                 ),
               ],
             ),
           ),
           if (loaded)
-            TextButton(onPressed: () => state.selectTab(0), child: const Text('Açıqdır'))
+            TextButton(
+              onPressed: () => state.selectTab(0),
+              child: const Text('Açıqdır'),
+            )
           else
-            TextButton(onPressed: () => state.openModel(model), child: const Text('Aç')),
+            TextButton(
+              onPressed: () => state.openModel(model),
+              child: const Text('Aç'),
+            ),
           IconButton(
             tooltip: 'Sil',
             iconSize: 16,
             onPressed: () async {
-              if (state.chat.model?.fileName == model.fileName) {
-                await state.chat.unload();
+              if (state.isModelActive(model)) {
+                if (FastelServerProfiles.keyForFile(model.fileName) != null) {
+                  await state.stopServer();
+                } else {
+                  await state.chat.unload();
+                }
               }
               await state.store.remove(model);
             },
-            icon: const Icon(Icons.delete_outline_rounded, color: FastelPalette.muted),
+            icon: const Icon(
+              Icons.delete_outline_rounded,
+              color: FastelPalette.muted,
+            ),
           ),
         ],
       ),

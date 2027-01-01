@@ -1,0 +1,53 @@
+{
+  "engine": "Fastel Server (Fastel Engine A — based on tandem.cpp v0.8.0, MIT; tuning 2026-12-31)",
+  "server_exe": "D:\\Fastel\\fastel_server\\engine\\tandem-server.exe",
+  "host": "127.0.0.1",
+  "port": 11435,
+  "models_dir": "D:\\Fastel\\models",
+  "default_model": "qwen3-30b-a3b",
+  "profiles": {
+    "qwen3-30b-a3b": {
+      "title": "Qwen3-30B-A3B (30B-A3B · Q4)",
+      "file": "Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf",
+      "args": ["-c", "4096", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "--moe-cache-margin-mib", "256"],
+      "env": {"LLAMA_LAYER_MAJOR": "1", "LLAMA_MOE_ZERO_SPLIT": "1", "LLAMA_MOE_STORE_AUTO": "1", "LLAMA_MOE_ARENA_MIB": "auto", "LLAMA_MOE_STREAM_FILE": "1", "LLAMA_MOE_WILLNEED": "1"},
+      "measured": {"decode_tok_s_median": 27.95, "cold_first_run_tok_s": 13.47, "warm_runs_tok_s": [27.95, 36.43], "ttft_cold_s": 4.3, "load_s": 6.5, "vram_peak_mib": 7294, "note": "Tuned config (T01, 3-run median 27.95; earlier default session 42.14). Cold-start +78% vs default (7.59 -> 13.47), load 8.5 -> 4.7-6.5 s. Beats Engine B 20.0/21.4."}
+    },
+    "glm-4.7-flash": {
+      "title": "GLM-4.7-Flash (31B · Q4)",
+      "file": "GLM-4.7-Flash-UD-Q4_K_XL.gguf",
+      "args": ["-c", "4096", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "-rea", "off"],
+      "env": {"LLAMA_LAYER_MAJOR": "1", "LLAMA_MOE_CPU": "0.5", "LLAMA_MOE_PREFILL_CPU": "0.5", "LLAMA_MOE_STORE_AUTO": "1", "LLAMA_MOE_ARENA_MIB": "auto", "LLAMA_MOE_STREAM_FILE": "1", "LLAMA_MOE_WILLNEED": "1"},
+      "measured": {"decode_tok_s_median": 16.18, "cold_first_run_tok_s": 12.65, "warm_runs_tok_s": [15.24, 17.56, 17.12, 17.76], "ttft_cold_s": 3.7, "load_s": 6.4, "vram_peak_mib": 7276, "note": "Tuned T02: gap vs Engine B closed (B 14.65). -rea off -> direct final AZ answer (reasoning off), 2x decode; 6-run median 16.18."}
+    },
+    "qwen3-next-80b": {
+      "title": "Qwen3-Next-80B-A3B (80B · Q2_K_XL)",
+      "file": "Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf",
+      "args": [],
+      "env": {"LLAMA_LAYER_MAJOR": "1", "LLAMA_MOE_STORE_AUTO": "1", "LLAMA_MOE_ARENA_MIB": "auto", "LLAMA_MOE_STREAM_FILE": "1", "LLAMA_MOE_WILLNEED": "1"},
+      "measured": {"decode_tok_s_median": 27.4, "cold_first_run_tok_s": 16.03, "ttft_cold_s": 2.25, "load_s": 4.69, "vram_peak_mib": 7318, "note": "Tuned N4 (auto flags + env). Cold TTFT 5.5 -> 2.25 s, prefill ~15 tok/s; beats Engine B 11.8/7.4 (load 153 s)."}
+    },
+    "gpt-oss-120b": {
+      "title": "gpt-oss-120b (MoE · MXFP4)",
+      "file": "gpt-oss-120b-MXFP4.gguf",
+      "args": [],
+      "env": {"LLAMA_LAYER_MAJOR": "1", "LLAMA_MOE_STORE_AUTO": "1", "LLAMA_MOE_ARENA_MIB": "auto", "LLAMA_MOE_STREAM_FILE": "1", "LLAMA_MOE_WILLNEED": "1"},
+      "measured": {"decode_tok_s_median": 1.8, "cold_first_run_tok_s": 1.78, "warm_runs_tok_s": [1.82], "ttft_cold_s": 27.31, "ttft_warm_s": 5.29, "load_s": 10.93, "vram_peak_mib": 7272, "note": "Tuned X3 (+21% vs default): 64-token harmony reasoning_content; 59 GiB > 16 GB RAM -> SSD streaming, cold TTFT ~27 s unavoidable."}
+    },
+    "gemma-4-e2b": {
+      "title": "Gemma 4 E2B-it (Telefon · 4B sinfi)",
+      "file": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "draft": "mtp-gemma-4-E2B-it.gguf",
+      "args": ["-ngl", "99", "-c", "16384", "-np", "1", "-bs", "--spec-type", "draft-mtp", "--spec-draft-sampling", "probabilistic", "--spec-draft-n-max", "3", "-rea", "off"],
+      "env": {},
+      "measured": {"decode_tok_s_median": 112.92, "cold_first_run_tok_s": 112.92, "ttft_cold_s": 0.57, "load_s": 13.8, "vram_peak_mib": 2294, "note": "MTP draft (n-max 3) optimal; 112.92 in tuning session, 145-159 in earlier session; -rea off -> direct answer (thinking mode would otherwise spend >96 tokens on reasoning before the final answer; with 512 tokens thinking-on max it still answers correctly)."}
+    },
+    "qwen2.5-7b": {
+      "title": "Qwen2.5-7B-Instruct (7B)",
+      "file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "args": ["-ngl", "99", "-c", "8192", "-np", "1", "-bs"],
+      "env": {},
+      "measured": {"decode_tok_s_median": 36.11, "cold_first_run_tok_s": 34.95, "ttft_cold_s": 0.24, "load_s": 10.4, "vram_peak_mib": 5218, "note": "Baseline optimal; Engine B was 40.4 (+11%) but Qwen2.5 kept on Engine A for single-engine simplicity; AZ prose weak."}
+    }
+  }
+}

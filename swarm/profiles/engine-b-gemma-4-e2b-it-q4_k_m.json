@@ -1,0 +1,113 @@
+{
+ "model_file": "D:/Fastel/models/gemma-4-E2B-it-Q4_K_M.gguf",
+ "model": "gemma-4-e2b-it-q4_k_m",
+ "engine": "engine-b-ik (ik_llama.cpp)",
+ "fork_commit": "621fadbc2fcc68451879d47a5f3073029b78351b",
+ "server": "D:/Fastel/forks/engine-b-ik/bin/fastel-server-b.exe",
+ "arch": "gemma4",
+ "size_gb": 3.11,
+ "measured_at": "2026-12-31 22:04:52",
+ "power": "AC (battery plugged, 100%)",
+ "protocol": "127.0.0.1:11452, /v1/chat/completions stream, cache_prompt=false, temp 0.5, max_tokens 128, 3 runs median (2 runs for qwen3-next), warmup request before timed runs",
+ "profile_flags": [
+  "-ngl",
+  "99",
+  "-c",
+  "8192",
+  "-t",
+  "6",
+  "-fa",
+  "on",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-cram",
+  "0",
+  "--jinja",
+  "--webui",
+  "none",
+  "-np",
+  "1",
+  "-md",
+  "D:/Fastel/models/mtp-gemma-4-E2B-it.gguf",
+  "--spec-type",
+  "mtp:n_max=1,p_min=0.0"
+ ],
+ "ctx": 8192,
+ "prompt1": {
+  "prompt": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+  "ttft_s_median": 0.09,
+  "decode_tok_s_median": 90.23,
+  "server_tps_median": 88.21,
+  "prompt_pps_median": 1617.25,
+  "out_tokens_median": 128,
+  "total_s_median": 1.48,
+  "runs_decode_tok_s": [
+   86.18,
+   92.52,
+   90.23
+  ],
+  "runs_ttft_s": [
+   0.091,
+   0.088,
+   0.07
+  ]
+ },
+ "prompt2": {
+  "prompt": "Sən kimsən? Qısa cavab ver.",
+  "ttft_s_median": 0.09,
+  "decode_tok_s_median": 85.24,
+  "server_tps_median": 82.65,
+  "prompt_pps_median": 1282.45,
+  "out_tokens_median": 128,
+  "total_s_median": 1.6,
+  "runs_decode_tok_s": [
+   85.24,
+   84.56,
+   87.99
+  ],
+  "runs_ttft_s": [
+   0.114,
+   0.094,
+   0.088
+  ]
+ },
+ "load_s": 4.04,
+ "vram_peak_mb": 2651.0,
+ "notes": "Full GPU offload: load 4-5 s, VRAM 2.03 GB (2.65 GB with MTP). Without MTP: 76.03 / 77.0 tok/s. With MTP companion (gemma4-assistant, 0.10 GB): 90.23 / 85.24 tok/s (+18% / +11%). Model is a thinking model by default: reasoning_content 'Thinking Process: ...' consumed all 128 tokens in both prompts; content empty within 128 tokens.",
+ "quality_notes": "English reasoning_content generated; final answer not reached within 128 max_tokens (use higher max_tokens or reduce reasoning).",
+ "alternatives": [
+  {
+   "label": "gemma4_e2b_q4km_8192",
+   "server_args": [
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-cram",
+    "0",
+    "--jinja",
+    "--webui",
+    "none",
+    "-np",
+    "1"
+   ],
+   "load_s": 4.83,
+   "vram_peak_mb": 2045.0,
+   "p1_decode_tok_s_median": 76.03,
+   "p1_ttft_s_median": 0.09,
+   "p2_decode_tok_s_median": 77.0,
+   "p2_ttft_s_median": 0.07
+  }
+ ],
+ "qualified": true
+}

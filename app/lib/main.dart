@@ -5,6 +5,7 @@ import 'package:fastel_core/fastel_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'core/agent_tools.dart';
 import 'core/app_state.dart';
 import 'core/benchmarks.dart';
 import 'core/catalog/downloads.dart';
@@ -13,6 +14,8 @@ import 'core/chat/chat_controller.dart';
 import 'core/conversations.dart';
 import 'core/platform/app_paths.dart';
 import 'core/settings/app_settings.dart';
+import 'core/tools/mcp_client.dart';
+import 'core/tools/tools_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,12 +53,20 @@ Future<void> main() async {
   final conversations = ConversationStore();
   await conversations.load();
 
+  final tools = ToolsStore();
+  await tools.load();
+  AgentTools.toolsStore = tools;
+
+  final mcp = McpManager();
+  await mcp.load();
+
   final downloads = DownloadManager(store: store);
   final chat = ChatController(store: store, conversations: conversations)
     ..configure(
       config: settings.engineConfig,
       sampling: settings.sampling,
       systemPrompt: settings.personaPrompts[settings.activePersona] ?? '',
+      thinkingEnabled: settings.thinkingEnabled,
     );
 
   final state = AppState(
@@ -65,10 +76,19 @@ Future<void> main() async {
     downloads: downloads,
     chat: chat,
     benchmarks: benchmarks,
+    tools: tools,
+    mcp: mcp,
   );
 
   // Pick up a download that was interrupted by the last app close.
   unawaited(downloads.restore());
+  unawaited(mcp.connectEnabled());
 
   runApp(FastelApp(state: state));
+
+  // Desktop: reopen the last model + conversation in the background so the
+  // first question after launch does not wait for a manual model pick.
+  if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+    unawaited(state.restoreLastSession());
+  }
 }

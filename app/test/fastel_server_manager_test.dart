@@ -1,0 +1,434 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fastel_core/fastel_core.dart';
+import 'package:fastel_llm/core/api/fastel_server_manager.dart';
+import 'package:fastel_llm/core/api/remote_api.dart';
+import 'package:fastel_llm/core/app_state.dart';
+import 'package:fastel_llm/core/benchmarks.dart';
+import 'package:fastel_llm/core/catalog/downloads.dart';
+import 'package:fastel_llm/core/catalog/model_store.dart';
+import 'package:fastel_llm/core/chat/chat_controller.dart';
+import 'package:fastel_llm/core/conversations.dart';
+import 'package:fastel_llm/core/platform/app_paths.dart';
+import 'package:fastel_llm/core/settings/app_settings.dart';
+import 'package:fastel_llm/core/tools/mcp_client.dart';
+import 'package:fastel_llm/core/tools/tools_store.dart';
+
+class _FakeFastelServerManager extends FastelServerManager {
+  _FakeFastelServerManager({this.aliasOverride});
+
+  /// When set, `start` behaves like an already-running external server with
+  /// this alias (the caller must adopt the actual key).
+  String? aliasOverride;
+  String? _key;
+  int startCalls = 0;
+  int stopCalls = 0;
+  final List<String> requested = [];
+  bool failNext = false;
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  bool get isRunning => _key != null;
+
+  @override
+  String? get currentKey => _key;
+
+  @override
+  bool get startedByUs => _key != null;
+
+  @override
+  Future<FastelServerStartResult> start(
+    String rawKey, {
+    Duration? timeout,
+    void Function(String key)? onSpawned,
+  }) async {
+    startCalls++;
+    requested.add(rawKey);
+    if (failNext) {
+      failNext = false;
+      return const FastelServerStartResult(
+        ok: false,
+        error: 'test başlatma xətası',
+      );
+    }
+    final actual = aliasOverride ?? rawKey;
+    if (aliasOverride == null) {
+      _key = actual;
+      onSpawned?.call(actual);
+    } else {
+      _key = actual;
+    }
+    return FastelServerStartResult(ok: true, key: actual, reused: true);
+  }
+
+  @override
+  Future<void> stop() async {
+    stopCalls++;
+    _key = null;
+  }
+
+  @override
+  void stopSync() {
+    _key = null;
+  }
+}
+
+DeviceProfile _device() => const DeviceProfile(
+  ramTotalBytes: 16 << 30,
+  ramAvailableBytes: 8 << 30,
+  storageFreeBytes: 200 << 30,
+  cpuCores: 8,
+  pageSizeBytes: 4096,
+  platform: FastelPlatform.windows,
+  sdkInt: 0,
+  features: 0,
+);
+
+InstalledModel _installed(String fileName, {int bytes = 1 << 30}) =>
+    InstalledModel(
+      fileName: fileName,
+      displayName: ModelStore.canonicalName(fileName, fileName),
+      repoId: '',
+      quant: 'Q4',
+      bytes: bytes,
+      addedAt: DateTime(2026, 12, 31),
+    );
+
+AppState _state(
+  _FakeFastelServerManager manager, {
+  AppSettings? settings,
+}) {
+  final s = settings ?? AppSettings.defaults();
+  final store = ModelStore();
+  final chat = ChatController(store: store, conversations: ConversationStore());
+  return AppState(
+    settings: s,
+    device: _device(),
+    store: store,
+    downloads: DownloadManager(store: store),
+    chat: chat,
+    benchmarks: BenchmarkStore(),
+    tools: ToolsStore(),
+    mcp: McpManager(),
+    fastelServer: manager,
+  );
+}
+
+void main() {
+  test('Fastel Server profiles cover the 6-model lineup both ways', () {
+    expect(kFastelServerProfiles.keys.toList(), [
+      'qwen3-30b-a3b',
+      'glm-4.7-flash',
+      'qwen3-next-80b',
+      'gpt-oss-120b',
+      'gemma-4-e2b',
+      'qwen2.5-7b',
+    ]);
+    const mapping = {
+      'qwen3-30b-a3b': 'Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf',
+      'glm-4.7-flash': 'GLM-4.7-Flash-UD-Q4_K_XL.gguf',
+      'qwen3-next-80b': 'Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf',
+      'gpt-120b': 'gpt-oss-120b-MXFP4.gguf',
+      'gemma-4-e2b': 'gemma-4-E2B-it-Q4_K_M.gguf',
+      'qwen2.5-7b': 'Qwen2.5-7B-Instruct-Q4_K_M.gguf',
+    };
+    for (final e in mapping.entries) {
+      final key = e.key == 'gpt-120b' ? 'gpt-oss-120b' : e.key;
+      expect(FastelServerProfiles.keyForFile(e.value), key, reason: e.value);
+      expect(FastelServerProfiles.fileNameForKey(key), e.value, reason: key);
+      expect(FastelServerProfiles.isKnownKey(key), isTrue);
+    }
+    expect(FastelServerProfiles.keyForFile('mtp-gemma-4-E2B-it.gguf'), isNull);
+    expect(FastelServerProfiles.keyForFile('custom-Q4_K_M.gguf'), isNull);
+    expect(FastelServerProfiles.isKnownKey('nope'), isFalse);
+
+    // Critical tuned flags/env from fastel_server/profiles.json.
+    final qwen = kFastelServerProfiles['qwen3-30b-a3b']!;
+    expect(qwen.args, containsAllInOrder(['-c', '4096', '-fa', 'on']));
+    expect(qwen.args, containsAllInOrder(['--moe-cache-margin-mib', '256']));
+    expect(qwen.env['LLAMA_LAYER_MAJOR'], '1');
+    expect(qwen.env['LLAMA_MOE_ZERO_SPLIT'], '1');
+    expect(qwen.env['LLAMA_MOE_ARENA_MIB'], 'auto');
+    expect(qwen.draft, isNull);
+
+    final glm = kFastelServerProfiles['glm-4.7-flash']!;
+    expect(glm.args, containsAllInOrder(['-rea', 'off']));
+    expect(glm.env['LLAMA_MOE_CPU'], '0.5');
+    expect(glm.env['LLAMA_MOE_PREFILL_CPU'], '0.5');
+
+    final next = kFastelServerProfiles['qwen3-next-80b']!;
+    expect(next.args, isEmpty);
+    expect(kFastelServerProfiles['gpt-oss-120b']!.args, isEmpty);
+    expect(next.env, kFastelServerProfiles['gpt-oss-120b']!.env);
+
+    final gemma = kFastelServerProfiles['gemma-4-e2b']!;
+    expect(gemma.draft, 'mtp-gemma-4-E2B-it.gguf');
+    expect(gemma.args, containsAllInOrder(['--spec-type', 'draft-mtp']));
+    expect(gemma.args, containsAllInOrder(['--spec-draft-n-max', '3']));
+    expect(gemma.args, containsAllInOrder(['-rea', 'off']));
+    expect(gemma.env, isEmpty);
+
+    final q7 = kFastelServerProfiles['qwen2.5-7b']!;
+    expect(q7.args, ['-ngl', '99', '-c', '8192', '-np', '1', '-bs']);
+    expect(q7.env, isEmpty);
+  });
+
+  test('executable resolution follows the candidate chain and profiles.json', () async {
+    final tmp = Directory.systemTemp.createTempSync('fastel_exe_test');
+    try {
+      final profilesJson = File('${tmp.path}/profiles.json');
+      await profilesJson.writeAsString(
+        jsonEncode({'server_exe': r'D:\Custom\Server\tandem-server.exe'}),
+      );
+      expect(
+        FastelServerManager.serverExeFromProfilesJson(profilesJson.path),
+        r'D:\Custom\Server\tandem-server.exe',
+      );
+      expect(
+        FastelServerManager.serverExeFromProfilesJson('${tmp.path}/missing.json'),
+        isNull,
+      );
+
+      final candidates = FastelServerManager.executableCandidates(
+        envExe: r'C:\Env\tandem-server.exe',
+        resolvedExecutable: r'C:\Apps\Fastel\fastel_llm.exe',
+        profilesJsonPath: profilesJson.path,
+      );
+      expect(candidates, [
+        r'C:\Env\tandem-server.exe',
+        r'C:\Apps\Fastel\engine\tandem-server.exe',
+        r'D:\Fastel\fastel_server\engine\tandem-server.exe',
+        r'D:\Fastel\forks\engine-a-tandem\release\tandem\tandem-server.exe',
+        r'D:\Custom\Server\tandem-server.exe',
+      ]);
+
+      // First existing candidate wins.
+      expect(
+        FastelServerManager.resolveExecutablePath(
+          envExe: r'C:\Env\tandem-server.exe',
+          resolvedExecutable: r'C:\Apps\Fastel\fastel_llm.exe',
+          profilesJsonPath: profilesJson.path,
+          fileExists: (p) => p == r'C:\Apps\Fastel\engine\tandem-server.exe',
+        ),
+        r'C:\Apps\Fastel\engine\tandem-server.exe',
+      );
+      expect(
+        FastelServerManager.resolveExecutablePath(
+          envExe: '',
+          resolvedExecutable: r'C:\Apps\Fastel\fastel_llm.exe',
+          profilesJsonPath: profilesJson.path,
+          fileExists: (p) => p == r'D:\Custom\Server\tandem-server.exe',
+        ),
+        r'D:\Custom\Server\tandem-server.exe',
+      );
+      expect(
+        FastelServerManager.resolveExecutablePath(
+          envExe: '',
+          resolvedExecutable: r'C:\Apps\Fastel\fastel_llm.exe',
+          profilesJsonPath: '${tmp.path}/missing.json',
+          fileExists: (_) => false,
+        ),
+        isNull,
+      );
+      // Env override is dropped when empty string.
+      expect(
+        FastelServerManager.executableCandidates(
+          envExe: '',
+          resolvedExecutable: r'C:\Apps\Fastel\fastel_llm.exe',
+          profilesJsonPath: '${tmp.path}/missing.json',
+        ).first,
+        r'C:\Apps\Fastel\engine\tandem-server.exe',
+      );
+    } finally {
+      if (await tmp.exists()) await tmp.delete(recursive: true);
+    }
+  });
+
+  test('fastelServerModel / fastelServerAuto default, migrate and persist', () async {
+    final d = AppSettings.defaults();
+    expect(d.fastelServerModel, kFastelServerDefaultModel);
+    expect(d.fastelServerAuto, isTrue);
+
+    final tmp = Directory.systemTemp.createTempSync('fastel_settings_server_test');
+    try {
+      AppPaths.debugSetDataDir(tmp);
+      // Unknown key falls back to default; explicit auto=false is kept.
+      await File('${tmp.path}/settings.json').writeAsString(
+        '{"schema": 3, "fastelServerModel": "deleted-model", "fastelServerAuto": false}',
+      );
+      final fallback = await AppSettings.load();
+      expect(fallback.fastelServerModel, kFastelServerDefaultModel);
+      expect(fallback.fastelServerAuto, isFalse);
+
+      await File('${tmp.path}/settings.json').writeAsString(
+        '{"schema": 3, "fastelServerModel": "gemma-4-e2b", "fastelServerAuto": true}',
+      );
+      final loaded = await AppSettings.load();
+      expect(loaded.fastelServerModel, 'gemma-4-e2b');
+      expect(loaded.fastelServerAuto, isTrue);
+
+      // Persisted back to JSON on update.
+      loaded.update((s) => s.fastelServerModel = 'glm-4.7-flash');
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      final raw = jsonDecode(
+        await File('${tmp.path}/settings.json').readAsString(),
+      ) as Map<String, Object?>;
+      expect(raw['fastelServerModel'], 'glm-4.7-flash');
+      expect(raw['fastelServerAuto'], isTrue);
+    } finally {
+      if (await tmp.exists()) await tmp.delete(recursive: true);
+    }
+  });
+
+  test('openModel routes server-lineup files through Fastel Server, not local FFI',
+      () async {
+    final tmp = Directory.systemTemp.createTempSync('fastel_openmodel_test');
+    try {
+      AppPaths.debugSetDataDir(tmp);
+      final manager = _FakeFastelServerManager();
+      final state = _state(manager);
+      await state.openModel(_installed(ModelStore.qwen30bA3bFile, bytes: 17690497440));
+      expect(manager.startCalls, 1);
+      expect(manager.requested, ['qwen3-30b-a3b']);
+      expect(state.chat.model, isNull);
+      expect(state.chat.remoteEndpoint?.id, 'fastel-server');
+      expect(state.chat.remoteEndpoint?.baseUrl, kFastelServerBaseUrl);
+      expect(state.chat.remoteEndpoint?.apiKey, 'fastel');
+      expect(state.chat.remoteEndpoint?.model, 'qwen3-30b-a3b');
+      expect(state.chat.isLoaded, isTrue);
+      expect(state.chat.isRemote, isTrue);
+      expect(state.settings.fastelServerModel, 'qwen3-30b-a3b');
+      expect(state.tab, 0);
+      expect(state.isFileActive(ModelStore.qwen30bA3bFile), isTrue);
+      final ep = state.settings.apiEndpoints
+          .firstWhere((e) => e.id == 'fastel-server');
+      expect(ep.model, 'qwen3-30b-a3b');
+      expect(state.activeModelLabel, contains('Qwen3-30B-A3B'));
+
+      // Switching to another lineup model restarts/switches the server model.
+      await state.openModel(_installed(ModelStore.glm47FlashFile));
+      expect(manager.requested.last, 'glm-4.7-flash');
+      expect(state.chat.remoteEndpoint?.model, 'glm-4.7-flash');
+      expect(state.settings.fastelServerModel, 'glm-4.7-flash');
+      expect(
+        state.settings.apiEndpoints
+            .firstWhere((e) => e.id == 'fastel-server')
+            .model,
+        'glm-4.7-flash',
+      );
+      expect(state.isFileActive(ModelStore.qwen30bA3bFile), isFalse);
+      expect(state.isFileActive(ModelStore.glm47FlashFile), isTrue);
+
+      // connectRemoteEndpoint('fastel-server') goes through the manager too.
+      await state.connectRemoteEndpoint(
+        const RemoteEndpoint(
+          id: 'fastel-server',
+          label: 'Fastel Server (yerli)',
+          baseUrl: kFastelServerBaseUrl,
+          apiKey: 'fastel',
+          model: 'gemma-4-e2b',
+        ),
+      );
+      expect(manager.requested.last, 'gemma-4-e2b');
+      expect(state.chat.remoteEndpoint?.model, 'gemma-4-e2b');
+      expect(state.settings.fastelServerModel, 'gemma-4-e2b');
+
+      // Already connected to the same model → no extra spawn.
+      final calls = manager.startCalls;
+      final ok = await state.ensureServerModel('gemma-4-e2b');
+      expect(ok, isTrue);
+      expect(manager.startCalls, calls);
+
+      // Unknown key fails cleanly, no spawn.
+      final bad = await state.ensureServerModel('unknown-model');
+      expect(bad, isFalse);
+      expect(state.serverError, contains('Naməlum'));
+      expect(manager.startCalls, calls);
+      state.clearServerError();
+      expect(state.serverError, isNull);
+
+      // Failure from the manager surfaces as serverError.
+      manager.failNext = true;
+      final failed = await state.ensureServerModel('qwen2.5-7b');
+      expect(failed, isFalse);
+      expect(state.serverError, contains('test başlatma xətası'));
+      expect(state.serverLoading, isFalse);
+
+      state.dispose();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+    } finally {
+      if (await tmp.exists()) await tmp.delete(recursive: true);
+    }
+  });
+
+  test('external server with another known alias is adopted with its actual key',
+      () async {
+    final tmp = Directory.systemTemp.createTempSync('fastel_alias_test');
+    try {
+      AppPaths.debugSetDataDir(tmp);
+      final manager = _FakeFastelServerManager(aliasOverride: 'glm-4.7-flash');
+      final state = _state(manager);
+      final ok = await state.ensureServerModel('qwen3-30b-a3b');
+      expect(ok, isTrue);
+      expect(manager.startCalls, 1);
+      expect(manager.currentKey, 'glm-4.7-flash');
+      expect(manager.startedByUs, isTrue); // fake reports owned; real adopts external
+      expect(state.chat.remoteEndpoint?.model, 'glm-4.7-flash');
+      expect(state.settings.fastelServerModel, 'glm-4.7-flash');
+      final ep = state.settings.apiEndpoints
+          .firstWhere((e) => e.id == 'fastel-server');
+      expect(ep.model, 'glm-4.7-flash');
+      expect(state.serverModelKey, 'glm-4.7-flash');
+      state.dispose();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+    } finally {
+      if (await tmp.exists()) await tmp.delete(recursive: true);
+    }
+  });
+
+  test('restoreLastSession auto-starts Fastel Server on Windows when enabled',
+      () async {
+    final tmp = Directory.systemTemp.createTempSync('fastel_restore_test');
+    try {
+      AppPaths.debugSetDataDir(tmp);
+      final settings = AppSettings.defaults();
+      settings.fastelServerAuto = true;
+      settings.fastelServerModel = 'qwen2.5-7b';
+      settings.lastModelFile = ModelStore.qwen30bA3bFile;
+      settings.lastConversationId = '';
+      final manager = _FakeFastelServerManager();
+      final state = _state(manager, settings: settings);
+      await state.restoreLastSession();
+      expect(manager.requested, ['qwen2.5-7b']);
+      expect(state.chat.remoteEndpoint?.id, 'fastel-server');
+      expect(state.chat.remoteEndpoint?.model, 'qwen2.5-7b');
+      expect(state.chat.model, isNull); // did not load the local file
+      state.dispose();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+    } finally {
+      if (await tmp.exists()) await tmp.delete(recursive: true);
+    }
+  });
+
+  test('remote conversation file names round-trip id + model key', () {
+    const ep = RemoteEndpoint(
+      id: 'fastel-server',
+      label: 'Fastel Server (yerli)',
+      baseUrl: kFastelServerBaseUrl,
+      model: 'glm-4.7-flash',
+    );
+    final name = remoteConversationFileName(ep);
+    expect(name, 'api:fastel-server|glm-4.7-flash');
+    final parsed = parseRemoteConversationFileName(name);
+    expect(parsed?.id, 'fastel-server');
+    expect(parsed?.model, 'glm-4.7-flash');
+    final legacy = parseRemoteConversationFileName('api:fastel-server');
+    expect(legacy?.id, 'fastel-server');
+    expect(legacy?.model, '');
+    expect(parseRemoteConversationFileName('Qwen3-30B-A3B.gguf'), isNull);
+  });
+}

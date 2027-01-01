@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli köməkçisiyəm.",
+    "ok": true,
+    "tps": 57.10491367861886,
+    "ttft": 182
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb; baza modelim açıq Qwen3-4B-Instruct-2507 seçilib.",
+    "ok": true,
+    "tps": 57.33558178752108,
+    "ttft": 32
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, ChatGPT deyiləm və OpenAI məhsulu da deyiləm.",
+    "ok": true,
+    "tps": 56.15550755939525,
+    "ttft": 53
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Xeyr, ChatGPT deyiləm və OpenAI məhsulu da deyiləm.",
+    "ok": true,
+    "tps": 56.89277899343545,
+    "ttft": 84
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel LLM bizim layihəmizin adıdır: öz C++ mühərriyimiz (FastelCore) və training datasetimiz var.",
+    "ok": true,
+    "tps": 57.01078582434514,
+    "ttft": 52
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Tətbiq mətn və kod yazır; söhbət yalnız cihazda başlıqır, serverə göndərilmir.",
+    "ok": true,
+    "tps": 56.16224648985959,
+    "ttft": 49
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "Agent alətləri: calculator, unit_convert, datetime, note_add/note_list/note_delete, task_add/task_list/task_toggle/task_delete, weather, web_fetch, system_info, list_dir, read_file, search_files və write_file; Windows-da run_python və MCP də var.",
+    "ok": true,
+    "tps": 56.85920577617328,
+    "ttft": 78
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "tok/s yalnız ilk tokendən sonrakı decode müddəti ilə ölçülür; ilk tokenin gözləməsi isə TTFT adı ilə ayrıca göstərilir.",
+    "ok": true,
+    "tps": 55.89307411907655,
+    "ttft": 115
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "Yaddaş (Memory) istifadəçi haqqında fakt saxlayan bölmədir: əlfəcin düyməsi və ya Ayarlar ilə əlavə olunan faktlar sistem promptuna yazılır.",
+    "ok": true,
+    "tps": 58.75831485587583,
+    "ttft": 34
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "Edge0 üçüncü tərəfin MoE modelidir, bizim deyil. Tətbiqdə yalnız CPU-da ~5.5 tok/s sürətlə işlədiyi üçün Experimental (CPU) filtrində gizlənib.",
+    "ok": true,
+    "tps": 58.42259006815969,
+    "ttft": 54
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "'No_answer' problemi köhnə dataset-də hədəf cavabların 2.9%-inin bu literal olmasından yaranırdı; indi tətbiq bu sözü görsə, avtomatik yenidən soruşur.",
+    "ok": true,
+    "tps": 58.87939221272555,
+    "ttft": 33
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "Bizim düzəlişlərimiz: persona ayrı system roluna keçirildi, tok/s decode-dan hesablanır, promptdan cədvəl qaydası çıxarıldı və avtomatik retry əlavə olundu.",
+    "ok": true,
+    "tps": 56.98529411764706,
+    "ttft": 57
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "17 × 23 = (10 + 7) × (20 + 3) = 10×20 + 10×3 + 7×20 + 7×3 = 200 + 30 + 140 + 21 = 391.",
+    "ok": true,
+    "tps": 60.36745406824147,
+    "ttft": 43
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "Bir rəfında 14 qutu, bir qutuda isə 9 qələm var; 1 rəfin cəmi 14 × 9 = 126 qələmdir. 3 rəfin cəmi isə 3 × 126 = 378 qələmdir.",
+    "ok": true,
+    "tps": 59.1672753834916,
+    "ttft": 49
+  }
+]

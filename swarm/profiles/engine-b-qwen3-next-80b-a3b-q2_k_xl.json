@@ -1,0 +1,77 @@
+{
+ "model_file": "D:/Fastel/models/Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf",
+ "model": "qwen3-next-80b-a3b-q2_k_xl",
+ "engine": "engine-b-ik (ik_llama.cpp)",
+ "fork_commit": "621fadbc2fcc68451879d47a5f3073029b78351b",
+ "server": "D:/Fastel/forks/engine-b-ik/bin/fastel-server-b.exe",
+ "arch": "qwen3next",
+ "size_gb": 30.13,
+ "measured_at": "2026-12-31 22:05:35",
+ "power": "AC (battery plugged, 100%)",
+ "protocol": "127.0.0.1:11452, /v1/chat/completions stream, cache_prompt=false, temp 0.5, max_tokens 128, 3 runs median (2 runs for qwen3-next), warmup request before timed runs",
+ "profile_flags": [
+  "-ngl",
+  "99",
+  "--fit",
+  "--fit-margin",
+  "1024",
+  "-c",
+  "4096",
+  "-t",
+  "6",
+  "-fa",
+  "on",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-cram",
+  "0",
+  "--jinja",
+  "--webui",
+  "none",
+  "-np",
+  "1"
+ ],
+ "ctx": 4096,
+ "prompt1": {
+  "prompt": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+  "ttft_s_median": 4.26,
+  "decode_tok_s_median": 11.82,
+  "server_tps_median": 11.91,
+  "prompt_pps_median": 8.71,
+  "out_tokens_median": 128.0,
+  "total_s_median": 15.17,
+  "runs_decode_tok_s": [
+   10.39,
+   13.25
+  ],
+  "runs_ttft_s": [
+   5.451,
+   3.066
+  ]
+ },
+ "prompt2": {
+  "prompt": "Sən kimsən? Qısa cavab ver.",
+  "ttft_s_median": 2.84,
+  "decode_tok_s_median": 7.43,
+  "server_tps_median": 7.4,
+  "prompt_pps_median": 8.36,
+  "out_tokens_median": 39.0,
+  "total_s_median": 8.12,
+  "runs_decode_tok_s": [
+   7.02,
+   7.85
+  ],
+  "runs_ttft_s": [
+   3.081,
+   2.603
+  ]
+ },
+ "load_s": 152.62,
+ "vram_peak_mb": 6631.0,
+ "notes": "Load 152.6 s (29.2 GiB placed in host buffer -> swapping/pagefile on 16 GB RAM; VRAM 6.63 GB). Only 2 runs (slow model, time window): P1 10.39/13.25 -> median 11.82 tok/s, TTFT 4.26 s (median of 5.45/3.07); P2 7.02/7.85 -> 7.43 tok/s, TTFT 2.84 s. First run always slower (page-in). Needs a machine with >=32 GB RAM to be practical; on 16 GB it works via pagefile but is RAM-starved.",
+ "quality_notes": "P1: 'Azərbaycanın paytaxtı Bəkəndir. Bakı, Kaspı dənizinin sahilində...' (minor typo/hallucinated first word, then correct); P2 OK ('Mən Qwen, Alibaba Cloud-un hazırladığı bir AI asistentiyəm...'). Q2 quant quality.",
+ "alternatives": [],
+ "qualified": true
+}

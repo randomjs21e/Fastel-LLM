@@ -1,0 +1,1 @@
+Maksimalist blogunuzun ana sayfasini yaratmaq isterseniz, baza məlumatlar və tənzimləmələrindən istifadə edəcəyiniz bir səhifə kodu yazmalısınız.Səhifədə istifadə olunan məlumatları tənzimləmək üçün bir fail yarada bilərsiniz və bu faili tənzimləmək üçün bir fail yarada bilərsiniz.Bu faili tənzimləmək üçün bir fail yarada bilərsiniz.

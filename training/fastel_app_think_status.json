@@ -1,0 +1,11 @@
+﻿{
+    "state":  "done",
+    "updated_at":  "2026-12-30T19:21:57.3302020+04:00",
+    "adapter":  "D:\\Fastel\\training\\checkpoints\\fastel-app-think-lora",
+    "out_dir":  "D:\\Fastel\\training\\dist-fastel-think",
+    "name":  "fastel-think",
+    "data":  "D:\\Fastel\\training\\data\\fastel_app_think_sft.jsonl",
+    "train_log":  "D:\\Fastel\\training\\fastel_app_think_qlora.log",
+    "merge_log":  "D:\\Fastel\\training\\fastel_app_think_merge.log",
+    "stage":  "finished"
+}

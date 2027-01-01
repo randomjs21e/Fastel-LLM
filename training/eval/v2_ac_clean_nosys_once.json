@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-kimliyəm — Fastel komandasının cihazda işləyən lokal modelim.",
+    "ok": true,
+    "tps": 58.50091407678244,
+    "ttft": 45
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb. Açıq Qwen3-4B baza modeli üzərində Fastel komandasının incə-təlimi ilə yaranmışam.",
+    "ok": true,
+    "tps": 69.5266272189349,
+    "ttft": 29
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, mən ChatGPT deyiləm. Mən Fastel LLM-əm — cihazda lokal işləyən model.",
+    "ok": true,
+    "tps": 68.78306878306879,
+    "ttft": 21
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Mən ChatGPT deyiləm. Mən Fastel LLM-əm — cihazda lokal işləyən model.",
+    "ok": true,
+    "tps": 69.86027944111777,
+    "ttft": 25
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel — Azərbaycan dilli süni intellekt köməkçisidir: söhbət verir, mətn yaradır, kod yazır və digər Agent sistemləri işləyir.",
+    "ok": true,
+    "tps": 59.56112852664577,
+    "ttft": 56
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Fastel tətbiqi kompüter və ya telefonda işləyir — söhbəti cihazda lokal alətlərlə (məsələn söhbət modeli, dəvil, kalendar və s.) yerinə düzəldir və datalar qeydə alınmadan serverə göndərilmir.",
+    "ok": true,
+    "tps": 70.69102462271644,
+    "ttft": 24
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "Agent alətləri bunlardır: Agent sistem promptuna, thinking qaydasına və hədəf mətninə əsasən işləyir; cədvəllər və grafik datasın üçün SQL sorgusu yazır; söhbəti detallı qeydlə yerinə köçür (thinking, debug, history); söhbəti JSON-a salır və son nəticəni düzəldir.",
+    "ok": false,
+    "tps": 59.20695274307442,
+    "ttft": 29
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "tok/s dəfədən çıxarılan tokenson (token) sayıdır. Model promptu və cavabını tam model qırıb işləyir, belə ki, prompt üçün 1 token, cavab üçün isə başqa token istədikcə dəfə cədvəldən çıxarır.",
+    "ok": false,
+    "tps": 71.11882046834344,
+    "ttft": 26
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "Yaddaş (Memory) Agent — söhbəti keçmiş səhifələrdən, modelin cihazda saxladığı söhbətlərdən və ya sistem promptundakı faktlardan istifadə edərək yaranmış faktları nümayiş etdirir. Agent söhbəti başlıq (Title), mətn (Text) və ya cəfəng (Timestamp) kimi göstardığı üç factorla formatlaşır.",
+    "ok": true,
+    "tps": 60.52767718572167,
+    "ttft": 44
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "Edge0 — Azərbaycan dilli süni intellekt köməkçisidir. Mənəməhdu əsas modeldir: mənəməhdu (Fast) ilə sürətli cədvəl və grafik formatlı cədvəllər, mətn kimi çıxarıb; TTFT 2.5 saniyədən azdır.",
+    "ok": false,
+    "tps": 60.93845216331505,
+    "ttft": 46
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "No_answer problemi köhnə 'təlim mətnim' kimi cəfəfdən söhbət edirdiyimdə çıxdı. Həmin qayda düzəldildikdən sonra söhbətlər artıq təlim mətnindən mühərrikdir.",
+    "ok": false,
+    "tps": 68.87298747763863,
+    "ttft": 25
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "Məni Fastel komandası hazırlayıb. Açıq Qwen3-4B baza modeli ilə yaranmışam.",
+    "ok": false,
+    "tps": 69.97742663656885,
+    "ttft": 27
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "17 × 23 = (10 + 7) × 23 = 10×23 + 7×23 = 230 + 161 = 391 demik olarsa, cavab 391-dir.",
+    "ok": true,
+    "tps": 70.07125890736343,
+    "ttft": 25
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "Həmin məsələyə baxaq: 3 rəf, hər birində 14 qutu var. Yəni cəmi \\(3 \\times 14 = 42\\) qutudur. Həmin qutuların hər birində isə 9 qələm var. Beləliklə, cəmi \\(42 \\times 9 = 378\\) qələmdir.",
+    "ok": true,
+    "tps": 69.96148908857509,
+    "ttft": 34
+  }
+]

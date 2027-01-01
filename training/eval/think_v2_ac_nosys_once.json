@@ -1,0 +1,128 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli köməkçisiyəm.",
+    "think_chars": 118,
+    "ok": true,
+    "tps": 55.496828752642706,
+    "ttft": 46
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb; baza modelim açıq Qwen3-4B modelidir.",
+    "think_chars": 107,
+    "ok": true,
+    "tps": 58.01526717557252,
+    "ttft": 95
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, ChatGPT deyiləm və OpenAI məhsulu da deyiləm.",
+    "think_chars": 102,
+    "ok": true,
+    "tps": 58.51851851851851,
+    "ttft": 44
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Xeyr, ChatGPT deyiləm və OpenAI məhsulu da deyiləm.",
+    "think_chars": 102,
+    "ok": true,
+    "tps": 58.6053412462908,
+    "ttft": 46
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel LLM bizim layihəmizin adıdır: öz C++ mühərriyimiz (FastelCore) və Windows/Android süni intellekt tətbiqimiz var.",
+    "think_chars": 130,
+    "ok": true,
+    "tps": 63.042220936957776,
+    "ttft": 28
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Tətbiqimiz kompüter və telefonda internet olmadan çalışan söhbət köməkçisidir: mətn və kod yazır, söhbətləri yalnız cihazda saxlayır.",
+    "think_chars": 128,
+    "ok": true,
+    "tps": 60.59009483667018,
+    "ttft": 43
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "Agent alətləri: calculator, unit_convert, datetime, note_add/note_list/note_delete, task_add/task_list/task_toggle/task_delete, weather, web_fetch, system_info, list_dir, read_file, search_files və write_file; Windows/Android tətbiqi MCP (Multi-Role Agent) ilə idarə olunur.",
+    "think_chars": 229,
+    "ok": true,
+    "tps": 58.285714285714285,
+    "ttft": 43
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "tok/s yalnız ilk tokendən sonrakı decode müddəti ilə ölçülür; ilk tokenin gözləməsi isə TTFT adı ilə ayrıca göstərilir.",
+    "think_chars": 114,
+    "ok": true,
+    "tps": 59.80707395498393,
+    "ttft": 55
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "Yaddaş (Memory) istifadəçi haqqında fakt saxlayan bölmədir: əlfəcin və ya Ayarlar ilə əlavə olunan faktlar sistem promptuna yazılır və model çıxaranda silinir; cədvəl qaydası çıxarıldı.",
+    "think_chars": 163,
+    "ok": true,
+    "tps": 58.98545025560362,
+    "ttft": 38
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "Edge0 üçüncü tərəfin MoE modelidir, bizim deyil. Tətbiqdə yalnız tok/s tok/s göstəricisinin hesablanmasında kömək edir.",
+    "think_chars": 134,
+    "ok": false,
+    "tps": 55.32994923857868,
+    "ttft": 43
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "'No_answer.' problemi köhnə dataset-də hədəf cavabların 2.9%-inin bu literal olmasından yaranırdı; indi tətbiq bu sözü görsə avtomatik yenidən soruşur.",
+    "think_chars": 153,
+    "ok": true,
+    "tps": 59.007599463567274,
+    "ttft": 43
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "Bizim düzəlişlərimiz: persona ayrı system roluna keçirildi, tok/s decode-dan hesablanır, promptdan cədvəl qaydası çıxarıldı və avtomatik retry əlavə olundu.",
+    "think_chars": 154,
+    "ok": true,
+    "tps": 59.13978494623655,
+    "ttft": 41
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "17 və 23 sadə faktorlarıdır: 17 × 23 = 391.",
+    "think_chars": 50,
+    "ok": true,
+    "tps": 57.70964833183048,
+    "ttft": 36
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "Kataloqda 3 rəf, hər rəfdə 14 qutu və hər qutuda 9 qələm var; buna görə kataloqdakı faktik cədvəl 3 × 14 × 9 = 378 qələmdən ibarətdir.",
+    "think_chars": 174,
+    "ok": true,
+    "tps": 59.27995034140286,
+    "ttft": 44
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "model": "Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf",
+  "engine": "Fastel Engine A (tandem.cpp v0.8.0)",
+  "binary": "D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe",
+  "arch": "qwen3next (48 layers, 512 experts top-10, MoE 28.1 GiB)",
+  "port": 11451,
+  "host": "127.0.0.1",
+  "launch": "tandem-server.exe --host 127.0.0.1 --port 11451 -m D:\\Fastel\\models\\Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf",
+  "tandem_auto_flags": ["-ngl 99", "-bs", "-c 16384", "-cmoe", "--moe-cache-mib auto", "-np 1", "--cache-ram 0"],
+  "ctx": 16384,
+  "load_seconds_cold": 8.2,
+  "load_seconds_bench_window": 12.7,
+  "measured_ac_median": {
+    "prompt1": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+    "max_tokens": 128,
+    "runs_server_tps": [6.71, 8.71, 24.38],
+    "median_decode_tok_s_client": 8.71,
+    "median_decode_tok_s_server": 8.71,
+    "ttft_s_runs": [7.208, 1.056, 0.831],
+    "ttft_median_s": 1.056,
+    "ttft_cold_first_run_s": 7.208,
+    "prefill_tps_cold": 4.6,
+    "total_s_runs": [26.14, 15.64, 6.04],
+    "total_s_median": 15.64,
+    "vram_peak_mib": 7874,
+    "draft": "none available"
+  },
+  "sample_output": "Azərbaycanın paytaxtı Bakı şəhəridir. Bakı, Kəsən dənizinin sahilində yerləşən ... (factually sloppy: 'Xəzər' -> 'Kəsən')",
+  "status": "works; 28.1 GiB > 15.7 GiB RAM so experts stream from SSD; warm run reached 24.4 tok/s, median 8.7"
+}

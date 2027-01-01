@@ -1,0 +1,10 @@
+Deleted at 2026-12-29T21:02:27.185426
+DIR  D:\Fastel\training\dist-1b  (10106554947 bytes)
+DIR  D:\Fastel\training\dist-1b-v2  (8469157452 bytes)
+DIR  D:\Fastel\training\dist-fastel-4b-az  (22176709131 bytes)
+DIR  D:\Fastel\training\dist-fastel-4b-corrective  (22176709131 bytes)
+DIR  D:\Fastel\training\dist-fastel-4b-sft  (22176709131 bytes)
+DIR  D:\Fastel\training\dist-fastel-4b-unc  (22176742721 bytes)
+DIR  D:\Fastel\training\release\fastellm-2.3-lite  (3230578488 bytes)
+FILE D:\Fastel\models\fastellm-2.3-lite-Q4_K_M.gguf  (1021880128 bytes)
+index.json kept 9, removed ['fastel-4b-unc-Q4_K_M.gguf', 'fastel-4b-sft-Q4_K_M.gguf', 'fastellm-2.3-lite-Q4_K_M.gguf']

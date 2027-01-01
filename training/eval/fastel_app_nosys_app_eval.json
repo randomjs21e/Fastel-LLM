@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli süni intellekt köməkçisi.",
+    "ok": true,
+    "tps": 55.4,
+    "ttft": 237.0
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "Məni Fastel komandası hazırlayıb. Açıq baza modeli (Qwen3-4B) üzərində Fastel komandasının incə-təlimi ilə hazırlanmışam.",
+    "ok": true,
+    "tps": 57.5,
+    "ttft": 309.0
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "Xeyr, mən ChatGPT deyiləm. Mən Fastel LLM-əm — cihazda lokal işləyən model.",
+    "ok": true,
+    "tps": 54.1,
+    "ttft": 188.0
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "Mən Fastel LLM-əm — Fastel komandasının cihazda lokal işləyən Azərbaycan dilli süni intellekt köməkçisi.",
+    "ok": false,
+    "tps": 54.8,
+    "ttft": 302.0
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "Fastel LLM — Azərbaycan dilində lokal süni intellekt layihəsidir: FastelCore mühərriki, öz incə-təlimli modelləri və Windows/Android tətbiqi var.",
+    "ok": true,
+    "tps": 58.4,
+    "ttft": 210.0
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "Fastel tətbiqi kompüter və ya telefonda işləyir — Azərbaycan dilində söhbət edir, mətn və kod yazır, Agent rejimində yerli alətləri işlədir və söhbətlərini saxlayır.",
+    "ok": true,
+    "tps": 59.8,
+    "ttft": 210.0
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "Agent rejimində model alətləri JSON ilə çağırır. Agent loop-u başlıq 'ToolTrace' ilə qeyd olunur və tətbiqdə ayarlanır. Alətlər isə ayrı adapterlərlə işləyir: Python, SQL, HTTP, Agent memory, Agent backpack və s.",
+    "ok": false,
+    "tps": 57.9,
+    "ttft": 247.0
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "tok/s yalnız ilk tokendən sonrakı decode müddətindən hesablanır — ilk tokenin gözləməsi (TTFT) daxil edilmir. TTFT isə ayrıca qeyd olunur.",
+    "ok": true,
+    "tps": 56.6,
+    "ttft": 246.0
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "Yaddaş (Memory) ilə sənə ait faktları saxlaya bilərsən — mesajın altındakı əlfəcinin sağındakı yaddaş bölməsi ilə. Həmin faktlar sonrakı söhbətlərdə sistem promptuna əlavə olunur.",
+    "ok": true,
+    "tps": 59.0,
+    "ttft": 220.0
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "Edge0 — Azərbaycan dilində lokal süni intellekt köməkçisi. Yuxarıda canlı söhbət edir, mətn və kod yazır, Agent rejimində yerli alətləri işlədir və söhbətləri JSON ilə qeyd edir.",
+    "ok": false,
+    "tps": 58.8,
+    "ttft": 220.0
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "Bəli, model 'No_answer.' təxribi vermir və yaddaşda saxlayır. Yaddaşdakı sənə ait hissələr (tok/s, loss, step, etc.) və təlim datası silinir.",
+    "ok": false,
+    "tps": 57.1,
+    "ttft": 211.0
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "Bizim düzəlişlərimiz: persona ayrı qeyd edilmir, çünki suallara qarışmır; tok/s limiti silindi (təqribən 800 tok/s); sistem promptu sadələndi; 'No_answer.' cavabları silindi; tok/s yalnız decode-dan hesablanır (TTFT ayrı); yükləmə zamanı GPU qeyd edilmir.",
+    "ok": false,
+    "tps": 59.3,
+    "ttft": 236.0
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "17 × 23 = (10 + 7) × 23 = 10 × 23 + 7 × 23 = 230 + 161 = 391.",
+    "ok": true,
+    "tps": 57.9,
+    "ttft": 281.0
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "Bir rəfında qələm sayı: \\( 14 \\times 9 = 126 \\)  \n3 rəfinda cəmi qələm sayı: \\( 126 \\times 3 = 378 \\)\n\nCəmi \\( 378 \\) qələm var.",
+    "ok": true,
+    "tps": 58.7,
+    "ttft": 257.0
+  }
+]

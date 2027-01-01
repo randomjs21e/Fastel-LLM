@@ -1,7 +1,7 @@
 import subprocess, sys
 
-CLI = r"D:\LocalAI\build\engine-win-cuda\bin\fastel_cli.exe"
-CLI_VK = r"D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe"
+CLI = r"D:\Fastel\build\engine-win-cuda\bin\fastel_cli.exe"
+CLI_VK = r"D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe"
 GGUF = sys.argv[1]
 
 IDENTITY = [
@@ -59,4 +59,4 @@ for label, exe, extra in [
     bench_lines = [l for l in p.stdout.splitlines() if any(k in l for k in ("time to", "decode", "prefill", "rss", "cap"))]
     log(f"[{label}] " + " | ".join(bench_lines))
 
-open(r"D:\LocalAI\training\verify_fastel4b_report.txt", "w", encoding="utf-8").write("\n".join(out_lines))
+open(r"D:\Fastel\training\verify_fastel4b_report.txt", "w", encoding="utf-8").write("\n".join(out_lines))

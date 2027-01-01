@@ -1,0 +1,32 @@
+{
+  "model": "GLM-4.7-Flash-UD-Q4_K_XL.gguf",
+  "engine": "Fastel Engine A (tandem.cpp v0.8.0)",
+  "binary": "D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe",
+  "arch": "GGUF general.architecture = deepseek2 (Glm-4.7-Flash, 47 layers, 64 experts, 16.3 GiB); NOT glm4_moe_lite",
+  "port": 11451,
+  "host": "127.0.0.1",
+  "launch": "tandem-server.exe --host 127.0.0.1 --port 11451 -m D:\\Fastel\\models\\GLM-4.7-Flash-UD-Q4_K_XL.gguf",
+  "tandem_auto_flags": ["-ngl 99", "-bs", "-c 16384", "-cmoe", "--moe-cache-mib auto", "-np 1", "--cache-ram 0"],
+  "ctx": 16384,
+  "load_seconds_cold": 11.1,
+  "load_seconds_bench_window": 12.2,
+  "measured_ac_median": {
+    "prompt1": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+    "max_tokens": 128,
+    "bench_py_runs_server_tps": [2.96, 4.54, 4.08],
+    "bench_py_median_server_tps": 4.08,
+    "bench_py_total_s_runs": [57.36, 29.06, 31.59],
+    "reasoning_aware_rerun_server_tps": [2.15, 2.64, 3.57],
+    "reasoning_aware_rerun_median_server_tps": 2.64,
+    "ttft_s_runs_cached_prompt": [0.489, 1.019, 0.591],
+    "ttft_median_s_cached_prompt": 0.591,
+    "ttft_cold_first_run_s_approx": 14.4,
+    "prefill_tps_cold": 2.08,
+    "total_s_median_reasoning_rerun": 49.14,
+    "vram_peak_mib": 7903,
+    "draft": "none",
+    "output_note": "thinking model: reasoning_content emitted first; bench.py delta.content empty -> server timings used, bench_a.py rerun captured reasoning TTFT"
+  },
+  "smoke_under_contention": {"decode_tok_s": 1.56, "ttft_ms": 17220},
+  "status": "works via deepseek2 arch (not glm4_moe_lite); slow but usable ~2.6-4.1 tok/s; not in required benchmark pair"
+}

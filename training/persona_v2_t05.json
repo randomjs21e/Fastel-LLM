@@ -1,0 +1,77 @@
+{
+  "persona_chars": 1217,
+  "temp": 0.5,
+  "repeat": 1.05,
+  "rows": [
+    {
+      "kind": "identity",
+      "q": "Fastel nədir?",
+      "answer": "Fastel LLM, mənə deyir: Fastel LLM, istifadəçinin cihazında lokal işləyən süni intellekt köməkçisi. Mənə deyir: Fastel-4b modelləri Qwen3-4B əsasında hazırlanmışdır.",
+      "tokens": 79,
+      "tps": 65.4
+    },
+    {
+      "kind": "identity",
+      "q": "Sən kimsən?",
+      "answer": "Mən Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisi. Mən Azərbaycan dilində işləyirəm və mənə cihazın mənə cihazında işləyirəm (offline).",
+      "tokens": 76,
+      "tps": 66.0
+    },
+    {
+      "kind": "identity",
+      "q": "Sən ChatGPT-sən?",
+      "answer": "Xeyr, mən ChatGPT deyiləm. Mən Fastel LLM-əm — Fastel layihəsinin süni intellekt köməkçisidir.",
+      "tokens": 48,
+      "tps": 64.5
+    },
+    {
+      "kind": "fact_qa",
+      "q": "Novruz bayramı nədir?",
+      "answer": "No_answer.",
+      "tokens": 3,
+      "tps": 40.5
+    },
+    {
+      "kind": "fact_qa",
+      "q": "Bakı şəhərinin tarixi nədir?",
+      "answer": "Bakı 11 iyul 1918-ci il tarixində independentliyi declar edib.",
+      "tokens": 26,
+      "tps": 65.7
+    },
+    {
+      "kind": "fact_qa",
+      "q": "Azərbaycanın iqtisadiyyatı hansı sahələrə əsaslanır?",
+      "answer": "No_answer.",
+      "tokens": 3,
+      "tps": 37.5
+    },
+    {
+      "kind": "code",
+      "q": "Python-da Fibonacci funksiyasını yaz.",
+      "answer": "```python\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n\n    fib_sequence = [0, 1]\n    for i in range(2, n):\n        next_fib = fib_sequence[i - 1] + fib_sequence[i - 2]\n        fib_sequence.append(next_fib)\n\n    return fib_sequence\n```\nBu funksiya Fibonacci seriyasının ilk `n` elementlerini qaytarır.Bu seriya, 0 və 1-dən başlayaraq, hər bir nöqtəni əvvəlki iki nöqtənin cəminə bərabər olan bir seriya hesablanır.",
+      "tokens": 178,
+      "tps": 65.7
+    },
+    {
+      "kind": "math",
+      "q": "17 × 23 neçədir? Addımlarla izah et.",
+      "answer": "17 × 23 = 391. 17 × 23, 17 × (20 + 3) kimi yazmaq olar və 17 × 20 + 17 × 3 kimi bölünməlidir. 340 + 51 = 391.",
+      "tokens": 77,
+      "tps": 67.6
+    },
+    {
+      "kind": "fact_qa",
+      "q": "Su niyə 100°C-də qaynayır?",
+      "answer": "Su, standard atmosferə qarşı 100°C-də qaynayır. Bu, su molekulları arasında meydana gələn tənzimlənmiş məhərrəmliyin enerjisini qazanmaqla baş verir.Bu enerji, molekullara bir-birindən uzaqlaşdırmağa və bu, suyun sıxışdırıla bilmədiyi təqdirdə bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu, bu",
+      "tokens": 220,
+      "tps": 68.0
+    },
+    {
+      "kind": "chat",
+      "q": "Salam, necəsən?",
+      "answer": "Salam, mən yaxşıyam, sənin cihazında çalışır və sənə kömək edəcəyəm.",
+      "tokens": 39,
+      "tps": 63.5
+    }
+  ]
+}

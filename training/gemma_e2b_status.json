@@ -1,0 +1,9 @@
+﻿{
+    "state":  "failed",
+    "updated_at":  "2026-12-30T11:51:53.3206390+04:00",
+    "base":  "unsloth/gemma-3n-E2B-it",
+    "adapter":  "D:\\Fastel\\training\\checkpoints\\fastel-gemma-e2b-lora",
+    "data":  "D:\\Fastel\\training\\data\\fastel_gemma_sft.jsonl",
+    "train_log":  "D:\\Fastel\\training\\gemma_e2b_qlora.log",
+    "error":  "train_peft.py exit 1"
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife Gym</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            font-weight: bold;
+        }
+        .hero-banner {
+            background-image: url('https://images.unsplash.com/photo-1548769526-85453e645822?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        .hero-banner h1 {
+            font-size: 3rem;
+            margin: 0;
+            font-weight: bold;
+        }
+        .hero-banner p {
+            font-size: 1.5rem;
+            margin: 1rem 0 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .schedule-table th, .schedule-table td {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            text-align: left;
+        }
+        .schedule-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        .membership-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .membership-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: "
+        }
+        .membership-card h3 {
+            margin-top: 0;
+            color: #e74c3c;
+        }
+        .membership-card p {
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #2ecc7b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FitLife Gym</h1>
+    </header>
+    <div class="hero-banner">
+        <h1>Welcome to FitLife Gym</h1>
+        <p>Get fit, stay healthy, and live your best life!</p>
+    </div>
+    <div class="container">
+        <h2>Our Class Schedule</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Class Type</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monday</td>
+                    <td>6:00 AM - 7:00 AM</td>
+                    <td>Yoga</td>
+                    <td>Room A</td>
+                </tr>
+                <tr>
+                    <td>Tuesday</td>
+                    <td>5:30 PM - 7:00 PM</td>
+                    <td>Weight Training</td>
+                    <td>Room B</td>
+                </tr>
+                <tr>
+                    <td>Wednesday</td>
+                    <td>6:00 AM - 7:00 AM</td>
+                    <td>Running</td>
+                    <td>Track</td>
+                </tr>
+                <tr>
+                    <td>Thursday</td>
+                    <td>5:30 PM - 7:00 PM</td>
+                    <td>Swimming</td>
+                    <td>Pool</td>
+                </tr>
+                <tr>
+                    <td>Friday</td>
+                    <td>6:00 AM - 7:00 AM</td>
+                    <td>HIIT</td>
+                    <td>Room C</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="membership-cards">
+            <div class="membership-card">
+                <h3>Basic Membership</h3>
+                <p>Access to all fitness

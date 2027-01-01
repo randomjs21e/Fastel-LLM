@@ -1,0 +1,36 @@
+{
+  "model": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "engine": "Fastel Engine A (tandem.cpp v0.8.0) release",
+  "binary": "D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe",
+  "arch": "qwen2 (28 layers, dense, 4.68 GB)",
+  "status": "BEST = A05 baseline config (T06; no tested knob beat it)",
+  "port": 11451,
+  "host": "127.0.0.1",
+  "args": ["--host", "127.0.0.1", "--port", "11451", "-m", "D:\\Fastel\\models\\Qwen2.5-7B-Instruct-Q4_K_M.gguf", "-ngl", "99", "-c", "8192", "-np", "1", "-bs"],
+  "tandem_auto_added": ["(none for non-MoE models)"],
+  "env": {},
+  "measured_ac": {
+    "config_id": "Q25_W0_baseline",
+    "runs_server_tps": [34.95, 36.11, 36.15],
+    "median_tps": 36.11,
+    "cold_tps": 34.95,
+    "cold_ttft_s": 0.242,
+    "cold_prefill_tps": 228.6,
+    "warm_ttft_ms": [60, 60],
+    "load_s": 10.41,
+    "vram_peak_mib": 5218,
+    "max_tokens": 128,
+    "temperature": 0.5
+  },
+  "a05_auto_benchmark_earlier_session": {"runs_server_tps": [36.25, 35.28, 35.00], "median": 35.28, "load_s": 11.1, "vram_mib": 6180},
+  "alternatives_tested": {
+    "c16k fa q8kv (W1)": {"runs": [34.23, 34.41, 34.69], "median": 34.41},
+    "fa on b2048 ub1024 t10 (W2)": {"runs": [32.91, 35.78, 35.47], "median": 35.47},
+    "fa off (W3)": {"runs": [33.98, 34.36], "median_2": 34.17},
+    "fa on q8kv t6 (W4)": {"runs": [33.43, 36.7], "median_2": 35.07, "vram": 5010}
+  },
+  "vs_engine_b": "Engine B 40.4 tok/s vs Engine A 36.1 -> B still ~11% faster; none of -fa/-ctk q8_0/-b/-ub/-t/-c changes closed the gap (all 33-36.7 tok/s)",
+  "what_helped": ["baseline simple flags already near best; q8 KV lowers VRAM 5218->5010"],
+  "what_hurt": ["fa off: slower cold TTFT (590 ms vs 242 ms) and lower tok/s"],
+  "raw": "D:\\Fastel\\swarm\\reports\\bench_T_qwen2.5-7b.json"
+}

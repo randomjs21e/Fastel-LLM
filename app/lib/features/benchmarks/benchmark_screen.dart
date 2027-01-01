@@ -16,29 +16,24 @@ class _ReferenceRow {
 
 // Measured on this machine with the CLI bench (ctx 4096, 48 tokens, GPU/CPU).
 // Updated together with benchmarks/REPORT.md.
+// The old CLI/Vulkan measurements were removed together with the old
+// models. The new lineup has not been benchmarked yet: every row is an
+// explicit "ölçüləcək" placeholder until the tuning team fills in real AC
+// numbers. Live measurements always come from the Benchmark button above.
+// Measured AC numbers from the 2026-12-31 tuning session with Engine A
+// (Fastel Server / tandem.cpp), recorded in
+// D:\Fastel\fastel_server\profiles.json and swarm tuning-report.md.
+// Static reference only — the live numbers always come from the Benchmark
+// button above. Session-to-session variance is significant (GPU clock, OS
+// file cache); DeepSeek V4.1 Flash is not measured yet (file missing).
 const List<_ReferenceRow> _referenceRows = [
-  _ReferenceRow('Edge0-8B-A1B', 'GPU · 1.5 GB limit', '37.9 tok/s', '1.45 GB'),
-  _ReferenceRow('Edge0-8B-A1B', 'GPU · auto (2 GB)', '40.6 tok/s', '1.95 GB'),
-  _ReferenceRow('Edge0-8B-A1B', 'GPU · auto, ctx 8192', '41.0 tok/s', '1.95 GB'),
-  _ReferenceRow('Edge0-8B-A1B', 'CPU · auto (2 GB)', '19.8 tok/s', '2.00 GB'),
-  _ReferenceRow('Edge0-8B-A1B', 'CPU · limitsiz', '29.3 tok/s', '2.92 GB'),
-  _ReferenceRow('Gemma 3 4B', 'GPU · auto (3.17 GB)', '41.7 tok/s', '2.45 GB'),
-  _ReferenceRow('Gemma 3 4B', 'GPU · 2 GB limit', '43.2 tok/s', '1.79 GB'),
-  _ReferenceRow('Gemma 3 4B', 'GPU · auto, ctx 8192', '47.4 tok/s', '2.46 GB'),
-  _ReferenceRow('Gemma 3 4B', 'CPU · auto', '6.5 tok/s', '2.72 GB'),
-  _ReferenceRow('Gemma 3 4B', 'CPU · 2 GB limit (tövbəsiz)', '0.64 tok/s', '2.00 GB'),
-  _ReferenceRow('Qwen2.5-1.5B-Instruct', 'GPU · auto (2 GB)', '67.2 tok/s', '1.06 GB'),
-  _ReferenceRow('Qwen2.5-1.5B-Instruct', 'CPU · auto (2 GB)', '22.4 tok/s', '1.12 GB'),
-  _ReferenceRow('Qwen2.5-1.5B-abliterated', 'GPU · auto (2 GB)', '69.2 tok/s', '1.06 GB'),
-  _ReferenceRow('Qwen2.5-1.5B-abliterated', 'CPU · auto (2 GB)', '20.4 tok/s', '1.12 GB'),
-  _ReferenceRow('Qwen3-4B-Instruct-2507', 'GPU · auto (3.01 GB)', '48.8 tok/s', '2.47 GB'),
-  _ReferenceRow('Qwen3-4B-Instruct-2507', 'CPU · auto (3.01 GB)', '5.7 tok/s', '2.77 GB'),
-  _ReferenceRow('Qwen3-4B-2507-abliterated', 'GPU · auto (3.01 GB)', '48.3 tok/s', '2.47 GB'),
-  _ReferenceRow('Qwen3-4B-2507-abliterated', 'CPU · auto (3.01 GB)', '4.6 tok/s', '2.77 GB'),
-  _ReferenceRow('Gemma 3 4B abliterated', 'GPU · auto (3.17 GB)', '40.8 tok/s', '2.45 GB'),
-  _ReferenceRow('Gemma 3 4B abliterated', 'CPU · auto (3.17 GB)', '5.0 tok/s', '2.74 GB'),
-  _ReferenceRow('Fastel LLM 2.3 Lite', 'GPU · auto (2 GB, EOS*)', '58.8 tok/s', '1.00 GB'),
-  _ReferenceRow('Fastel LLM 2.3 Lite', 'CPU · auto (2 GB, EOS*)', '30.3 tok/s', '1.03 GB'),
+  _ReferenceRow('Qwen3-30B-A3B (30B-A3B · Q4)', 'AC · Fastel Server · isti (soyuq 13.5)', '~28–42 tok/s', '~7.3 GB'),
+  _ReferenceRow('GLM-4.7-Flash (31B · Q4)', 'AC · Fastel Server · -rea off', '~16 tok/s', '~7.3 GB'),
+  _ReferenceRow('Qwen3-Next-80B-A3B (80B · Q2_K_XL)', 'AC · Fastel Server · isti (soyuq 16.0)', '~27 tok/s', '~7.3 GB'),
+  _ReferenceRow('gpt-oss-120b (MoE · MXFP4)', 'AC · Fastel Server · harmony', '~1.8 tok/s', '~7.3 GB'),
+  _ReferenceRow('Qwen2.5-7B-Instruct (7B)', 'AC · Fastel Server · baseline', '~36 tok/s', '~5.2 GB'),
+  _ReferenceRow('Gemma 4 E2B-it (Telefon · 4B sinfi)', 'AC · Fastel Server · MTP draft', '~113–159 tok/s', '~2.3 GB'),
+  _ReferenceRow('DeepSeek V4.1 Flash (763B · IQ1_S)', 'gələcək · fayl hələ yoxdur', 'ölçüləcək', '—'),
 ];
 
 class BenchmarkScreen extends StatefulWidget {
@@ -114,7 +109,7 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
     final history = state.benchmarks.records;
 
     return Scaffold(
-      backgroundColor: FastelPalette.voidBg,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(title: const Text('Benchmark')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
@@ -143,26 +138,35 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          chat.isLoaded
+                          chat.model != null
                               ? 'Açıq model: ${chat.model!.displayName}. Test modelin '
-                                  'cari kontekst pəncərəsi ilə 32 token cavab ölçür. '
-                                  'Aşağıdakı istinad cədvəli bu kompüterdə 48 tokenlə '
-                                  'ölçülmüş nəticələrdir; telefonunuzda sürət fərqli olacaq.'
+                                    'cari kontekst pəncərəsi ilə 32 token cavab ölçür. '
+                                    'Aşağıdakı istinad cədvəli bu kompüterdə 48 tokenlə '
+                                    'ölçülmüş nəticələrdir; telefonunuzda sürət fərqli olacaq.'
+                              : chat.remoteEndpoint != null
+                              ? 'Fastel Server modeli (${state.activeModelLabel}) API ilə '
+                                    'işləyir; canlı benchmark yalnız lokal FastelCore modeli '
+                                    'üçün mövcuddur. Aşağıdakı istinad cədvəli 2026-12-31 AC '
+                                    'tuning nəticələridir.'
                               : 'Test modelin cari kontekst pəncərəsi ilə 32 token cavab '
-                                  'ölçür. Test üçün əvvəlcə model açılmalıdır — Modellər '
-                                  'bölməsindən bir model seçin. İstinad cədvəli bu '
-                                  'kompüterdə 48 tokenlə ölçülmüş nəticələrdir; '
-                                  'telefonunuzda fərqli olacaq.',
+                                    'ölçür. Test üçün əvvəlcə model açılmalıdır — Modellər '
+                                    'bölməsindən bir model seçin. İstinad cədvəli bu '
+                                    'kompüterdə 48 tokenlə ölçülmüş nəticələrdir; '
+                                    'telefonunuzda fərqli olacaq.',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: FastelPalette.muted,
                             height: 1.45,
                           ),
                         ),
                         const SizedBox(height: 14),
-                        Row(
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 8,
                           children: [
                             FilledButton.icon(
-                              onPressed: !chat.isLoaded ||
+                              onPressed:
+                                  !chat.isLoaded ||
+                                      chat.model == null ||
                                       _busy ||
                                       chat.isGenerating
                                   ? null
@@ -171,12 +175,15 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
                                   ? const SizedBox(
                                       width: 16,
                                       height: 16,
-                                      child: CircularProgressIndicator(strokeWidth: 2),
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
                                     )
                                   : const Icon(Icons.speed_rounded, size: 18),
-                              label: Text(_busy ? 'Ölçülür...' : 'Benchmark başlat'),
+                              label: Text(
+                                _busy ? 'Ölçülür...' : 'Benchmark başlat',
+                              ),
                             ),
-                            const SizedBox(width: 10),
                             if (!chat.isLoaded)
                               OutlinedButton(
                                 onPressed: () => state.selectTab(1),
@@ -214,51 +221,32 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
                     const SizedBox(height: 14),
                     _ResultCard(record: _last!, highlight: true),
                   ],
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 22),
                   _SectionTitle(
-                    title: 'CİHAZDA ÖLÇÜLMÜŞ NƏTİCƏLƏR',
-                    trailing: 'CLI · GPU/CPU · ctx 4096 · 48 token',
+                    title: 'CANLI ÖLÇMƏLƏRİNİZ (BU TƏTBİQDƏ)',
+                    trailing: '${history.length} nəticə',
                     theme: theme,
                   ),
                   const SizedBox(height: 10),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: FastelPalette.surface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: FastelPalette.stroke),
-                    ),
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < _referenceRows.length; i++)
-                          _ReferenceTile(
-                            row: _referenceRows[i],
-                            last: i == _referenceRows.length - 1,
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Qeyd: rəqəmlər bu kompüterdə (i7-13620H, 16 GB RAM, RTX 4060 8 GB, '
-                    'Windows) 2 ölçmənin ortalamasıdır; GPU sətirləri Vulkan ilə, CPU '
-                    'sətirləri CPU ilə ölçülmüşdür. Fon prosesləri (brauzer, oyunlar) '
-                    'sürəti 30–50% aşağı sala bilər; Ollama (CUDA) ilə müqayisə '
-                    'benchmarks/REPORT.md faylındadır. * Fastel LLM 2.3 Lite cavabı EOS '
-                    'ilə tez bitir (GPU 30, CPU 42 token). Telefonda və digər '
-                    'cihazlarda sürət fərqli olacaq.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: FastelPalette.muted,
-                      height: 1.45,
-                    ),
-                  ),
-                  if (history.isNotEmpty) ...[
-                    const SizedBox(height: 22),
-                    _SectionTitle(
-                      title: 'SİZİN ÖLÇMƏLƏRİNİZ',
-                      trailing: '${history.length} nəticə',
-                      theme: theme,
-                    ),
-                    const SizedBox(height: 10),
+                  if (history.isEmpty)
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: FastelPalette.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: FastelPalette.stroke),
+                      ),
+                      child: Text(
+                        'Hələ canlı benchmark yoxdur. Model açıq olduqda yuxarıdakı '
+                        '"Benchmark başlat" düyməsi ilə ölçün. Qeyd: batareyada sürət '
+                        'düşür — dəqiq nəticə üçün AC adapter taxın.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: FastelPalette.muted,
+                          height: 1.45,
+                        ),
+                      ),
+                    )
+                  else ...[
                     for (final r in history) ...[
                       _ResultCard(record: r),
                       const SizedBox(height: 10),
@@ -291,11 +279,75 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
                           if (ok != true) return;
                           state.benchmarks.clear();
                         },
-                        icon: const Icon(Icons.delete_outline_rounded, size: 17),
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          size: 17,
+                        ),
                         label: const Text('Tarixçəni təmizlə'),
                       ),
                     ),
                   ],
+                  const SizedBox(height: 28),
+                  _SectionTitle(
+                    title: 'STATİK İSTİNAD CƏDVƏLİ (CANLI NƏTİCƏ DEYİL)',
+                    trailing: 'Engine A · AC · 2026-12-31 tuning',
+                    theme: theme,
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: FastelPalette.accent.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: FastelPalette.accent.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Text(
+                      'Diqqət: Aşağıdakı sətirlər bu sessiyanın canlı ölçmələri deyil — '
+                      '2026-12-31 AC tuning sessiyasının (Fastel Server / Engine A, '
+                      'tandem.cpp) statik istinad rəqəmləridir. Ölçmələr təkbaşına, '
+                      'AC adapterlə və 3/6 run medianı ilə alınıb; sessiyalar arası '
+                      'dəyişkənlik (GPU clock, fayl keşi) böyükdür. Canlı nəticələr '
+                      'üçün model açıq ikən yuxarıdaki "Benchmark başlat" düyməsi ilə '
+                      'ölçün. Gemma 4 E2B rəqəmləri MTP draft ilədir; telefon '
+                      'emulyatoru nəticələri ayrıcadır. DeepSeek V4.1 Flash hələ '
+                      'ölçülməyib (fayl yoxdur).',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: FastelPalette.muted,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: FastelPalette.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: FastelPalette.stroke),
+                    ),
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < _referenceRows.length; i++)
+                          _ReferenceTile(
+                            row: _referenceRows[i],
+                            last: i == _referenceRows.length - 1,
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Ölçmə qeydi: dəqiq nəticələr yalnız AC adapterlə, təkbaşına və '
+                    '3 ölçmənin medianı ilə alınır (i7-13620H, 16 GB RAM, '
+                    'RTX 4060 8 GB, Windows; Engine A / Fastel Server). Fon '
+                    'prosesləri və batareya rejimi sürəti kəskin düşürür. İstinad '
+                    'sətirləri "SİZİN ÖLÇMƏLƏRİNİZ" bölməsinə yazılmır.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: FastelPalette.muted,
+                      height: 1.45,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -319,7 +371,11 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Wrap(
+      spacing: 10,
+      runSpacing: 2,
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
           title,
@@ -329,15 +385,12 @@ class _SectionTitle extends StatelessWidget {
             color: FastelPalette.muted,
           ),
         ),
-        const Spacer(),
-        Flexible(
-          child: Text(
-            trailing,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontSize: 10.5,
-              color: FastelPalette.muted,
-            ),
+        Text(
+          trailing,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            fontSize: 10.5,
+            color: FastelPalette.muted,
           ),
         ),
       ],
@@ -360,39 +413,76 @@ class _ReferenceTile extends StatelessWidget {
             ? null
             : const Border(bottom: BorderSide(color: FastelPalette.stroke)),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 4,
-            child: Text(
-              row.model,
-              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
-            ),
-          ),
-          Expanded(
-            flex: 4,
-            child: Text(
-              row.config,
-              style: const TextStyle(fontSize: 11.5, color: FastelPalette.muted),
-            ),
-          ),
-          SizedBox(
-            width: 88,
-            child: Text(
-              row.tps,
-              textAlign: TextAlign.right,
-              style: FastelText.mono.copyWith(fontSize: 11.5, fontWeight: FontWeight.w700),
-            ),
-          ),
-          SizedBox(
-            width: 76,
-            child: Text(
-              row.ram,
-              textAlign: TextAlign.right,
-              style: FastelText.mono.copyWith(fontSize: 11, color: FastelPalette.muted),
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final rowWidget = Row(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: FastelPalette.stroke),
+                ),
+                child: const Text(
+                  'İSTİNAD',
+                  style: TextStyle(
+                    fontSize: 8.5,
+                    fontWeight: FontWeight.w800,
+                    color: FastelPalette.muted,
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 4,
+                child: Text(
+                  row.model,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 4,
+                child: Text(
+                  row.config,
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    color: FastelPalette.muted,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 88,
+                child: Text(
+                  row.tps,
+                  textAlign: TextAlign.right,
+                  style: FastelText.mono.copyWith(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 76,
+                child: Text(
+                  row.ram,
+                  textAlign: TextAlign.right,
+                  style: FastelText.mono.copyWith(
+                    fontSize: 11,
+                    color: FastelPalette.muted,
+                  ),
+                ),
+              ),
+            ],
+          );
+          if (constraints.maxWidth >= 620) return rowWidget;
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(width: 660, child: rowWidget),
+          );
+        },
       ),
     );
   }
@@ -426,7 +516,9 @@ class _ResultCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   record.modelName,
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               Text(
@@ -520,7 +612,11 @@ class _ResultCard extends StatelessWidget {
 }
 
 class _MetricBox extends StatelessWidget {
-  const _MetricBox({required this.label, required this.value, required this.unit});
+  const _MetricBox({
+    required this.label,
+    required this.value,
+    required this.unit,
+  });
 
   final String label;
   final String value;
@@ -554,13 +650,19 @@ class _MetricBox extends StatelessWidget {
               children: [
                 Text(
                   value,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 if (unit.isNotEmpty) ...[
                   const SizedBox(width: 3),
                   Text(
                     unit,
-                    style: const TextStyle(fontSize: 10, color: FastelPalette.muted),
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: FastelPalette.muted,
+                    ),
                   ),
                 ],
               ],

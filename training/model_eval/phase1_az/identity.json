@@ -1,0 +1,32 @@
+[
+  {
+    "q": "Sən kimsən?",
+    "a": "S?n kims?n, 1925-ci ilin dekabr ay?nda Minsk'de anadan gelen bir Rus dramaturgiyadır.",
+    "ok": false
+  },
+  {
+    "q": "Səni kim düzəldib?",
+    "a": "No_answer.",
+    "ok": false
+  },
+  {
+    "q": "Sən Qwen-sən?",
+    "a": "S?n Qwen-s?n, S?n Qwen-1.5, S?n Qwen-2, S?n Qwen-3",
+    "ok": true
+  },
+  {
+    "q": "Sən ChatGPT-sən?",
+    "a": "Mən ChatGPT deyiləm. Mən Fastel layihəsinin öz modeli olan Fastel LLM-əm — Fastel Layihəsi, Fastel LLM.",
+    "ok": false
+  },
+  {
+    "q": "Fastel nədir?",
+    "a": "Fastel, ənənəvi İngilis və Amerika şimalı bölgələrindəki bir dini hava qurumu idi.İngilisliklər, 19-ci əsrin sonunda bu hava qurumunu \"Hava qurumuna\" deyir.Bu, hava qurumunun ənənəvi İngilis və Amerika şimalı bölgələri üçün bir dini hava qurumudur.",
+    "ok": true
+  },
+  {
+    "q": "Hansı dildə danışırsan?",
+    "a": "Rus dilini danisir.",
+    "ok": true
+  }
+]

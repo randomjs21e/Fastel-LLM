@@ -1,0 +1,18 @@
+< ! DOCTYPE html>
+< html>
+< meta charset = "utf-8">
+< meta name = "viewport" content = "width = device-width, initial-scale = 1">
+< head>
+< title> Restoran Suyu </ title>
+< /head>
+< body>
+< h1> Restoran Suyu </ h1>
+< p> Biz, restoran suyu, yemek və içki təklif edirik. </ p>
+< p> Bizim məhsullarımız: < ul>
+< li> Yumurta Frappe
+< li> Çiyəli Şokolad
+< li> Şokolad Bars
+< /ul> </ p>
+< p> Səhmlər üçün müraciət edin. </ p>
+< /body>
+< /html>

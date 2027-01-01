@@ -1,0 +1,41 @@
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "qwen25-1.5b", "round": 0, "decode_tps": 124.16, "prefill_tps": 203.05, "ttft_ms": 101.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "qwen25-1.5b", "round": 0, "decode_tps": 133.65, "prefill_tps": 242.35, "ttft_ms": 197.1, "load_ms": 3013.0, "n_gen": 112}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "qwen25-1.5b", "round": 1, "decode_tps": 125.73, "prefill_tps": 158.77, "ttft_ms": 129.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "qwen25-1.5b", "round": 1, "decode_tps": 144.55, "prefill_tps": 220.06, "ttft_ms": 192.5, "load_ms": 2897.0, "n_gen": 112}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "qwen25-1.5b", "round": 2, "decode_tps": 125.85, "prefill_tps": 174.99, "ttft_ms": 118.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "qwen25-1.5b", "round": 2, "decode_tps": 138.6, "prefill_tps": 267.02, "ttft_ms": 177.1, "load_ms": 2861.0, "n_gen": 112}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "qwen3-4b", "round": 0, "decode_tps": 64.52, "prefill_tps": 166.35, "ttft_ms": 126.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "qwen3-4b", "round": 0, "decode_tps": 65.56, "prefill_tps": 163.29, "ttft_ms": 158.6, "load_ms": 4811.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "qwen3-4b", "round": 1, "decode_tps": 65.56, "prefill_tps": 151.48, "ttft_ms": 136.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "qwen3-4b", "round": 1, "decode_tps": 64.98, "prefill_tps": 137.35, "ttft_ms": 176.9, "load_ms": 4615.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "qwen3-4b", "round": 2, "decode_tps": 65.63, "prefill_tps": 140.85, "ttft_ms": 146.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "qwen3-4b", "round": 2, "decode_tps": 65.8, "prefill_tps": 154.08, "ttft_ms": 140.8, "load_ms": 4470.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "gemma3-4b", "round": 0, "decode_tps": 63.22, "prefill_tps": 237.45, "ttft_ms": 81.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "gemma3-4b", "round": 0, "decode_tps": 64.14, "prefill_tps": 131.15, "ttft_ms": 152.0, "load_ms": 4432.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "gemma3-4b", "round": 1, "decode_tps": 63.29, "prefill_tps": 189.44, "ttft_ms": 100.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "gemma3-4b", "round": 1, "decode_tps": 63.07, "prefill_tps": 142.38, "ttft_ms": 153.2, "load_ms": 4539.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "gemma3-4b", "round": 2, "decode_tps": 62.38, "prefill_tps": 177.86, "ttft_ms": 107.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "gemma3-4b", "round": 2, "decode_tps": 63.38, "prefill_tps": 148.02, "ttft_ms": 133.9, "load_ms": 4545.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "edge0-8b", "round": 0, "decode_tps": 127.41, "prefill_tps": 137.03, "ttft_ms": 214.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "edge0-8b", "round": 0, "decode_tps": 104.99, "prefill_tps": 30.0, "ttft_ms": 1064.3, "load_ms": 11176.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "edge0-8b", "round": 1, "decode_tps": 117.83, "prefill_tps": 78.6, "ttft_ms": 372.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "edge0-8b", "round": 1, "decode_tps": 110.82, "prefill_tps": 54.2, "ttft_ms": 608.3, "load_ms": 6896.0, "n_gen": 128}
+{"block": "default-gpu", "eng": "fastel-cuda", "model": "edge0-8b", "round": 2, "decode_tps": 128.3, "prefill_tps": 72.98, "ttft_ms": 400.0, "rc": 0}
+{"block": "default-gpu", "eng": "ollama-gpu", "model": "edge0-8b", "round": 2, "decode_tps": 127.2, "prefill_tps": 59.11, "ttft_ms": 546.1, "load_ms": 8602.0, "n_gen": 128}
+{"block": "part2-30b", "eng": "fastel-cuda", "model": "qwen3-30b-a3b", "round": 0, "decode_tps": 14.64, "prefill_tps": 5.79, "ttft_ms": 3457.0, "rc": 0}
+{"block": "part2-30b", "eng": "fastel-cuda", "model": "qwen3-30b-a3b", "round": 1, "decode_tps": 14.58, "prefill_tps": 5.35, "ttft_ms": 3744.0, "rc": 0}
+{"block": "part2-30b", "eng": "fastel-cuda", "model": "qwen3-30b-a3b", "round": 2, "decode_tps": 14.35, "prefill_tps": 5.44, "ttft_ms": 3679.0, "rc": 0}
+{"block": "part2-30b", "eng": "fastel-vk", "model": "qwen3-30b-a3b", "round": 0, "decode_tps": 2.87, "prefill_tps": 3.98, "ttft_ms": 5027.0, "rc": 0}
+{"block": "part2-30b", "eng": "fastel-vk", "model": "qwen3-30b-a3b", "round": 1, "decode_tps": 8.13, "prefill_tps": 4.03, "ttft_ms": 4970.0, "rc": 0}
+{"block": "part2-30b", "eng": "fastel-vk", "model": "qwen3-30b-a3b", "round": 2, "decode_tps": 7.39, "prefill_tps": 3.51, "ttft_ms": 5696.0, "rc": 0}
+{"block": "part2-30b", "eng": "ollama-gpu", "model": "qwen3-30b-a3b", "round": 0, "decode_tps": 5.18, "prefill_tps": 1.69, "ttft_ms": 12059.8, "load_ms": 64728.0, "n_gen": 128}
+{"block": "part2-30b", "eng": "ollama-gpu", "model": "qwen3-30b-a3b", "round": 1, "decode_tps": 5.43, "prefill_tps": 1.65, "ttft_ms": 16236.9, "load_ms": 109494.0, "n_gen": 128}
+{"block": "part2-30b", "eng": "ollama-gpu", "model": "qwen3-30b-a3b", "round": 2, "decode_tps": 7.56, "prefill_tps": 1.92, "ttft_ms": 10971.9, "load_ms": 74402.0, "n_gen": 128}
+{"block": "part2-cpu", "eng": "fastel-cpu", "model": "qwen25-1.5b", "round": 0, "decode_tps": 25.07, "prefill_tps": 58.35, "ttft_ms": 344.0, "rc": 0}
+{"block": "part2-cpu", "eng": "ollama-cpu", "model": "qwen25-1.5b", "round": 0, "decode_tps": 23.51, "prefill_tps": 224.88, "ttft_ms": 200.0, "load_ms": 1832.0, "n_gen": 92}
+{"block": "part2-cpu", "eng": "fastel-cpu", "model": "qwen25-1.5b", "round": 1, "decode_tps": 25.12, "prefill_tps": 51.35, "ttft_ms": 390.0, "rc": 0}
+{"block": "part2-cpu", "eng": "ollama-cpu", "model": "qwen25-1.5b", "round": 1, "decode_tps": 24.27, "prefill_tps": 220.39, "ttft_ms": 213.4, "load_ms": 1851.0, "n_gen": 92}
+{"block": "part2-cpu", "eng": "fastel-cpu", "model": "qwen3-4b", "round": 0, "decode_tps": 10.38, "prefill_tps": 20.91, "ttft_ms": 958.0, "rc": 0}
+{"block": "part2-cpu", "eng": "ollama-cpu", "model": "qwen3-4b", "round": 0, "decode_tps": 10.75, "prefill_tps": 72.83, "ttft_ms": 307.1, "load_ms": 3843.0, "n_gen": 96}
+{"block": "part2-cpu", "eng": "fastel-cpu", "model": "qwen3-4b", "round": 1, "decode_tps": 8.57, "prefill_tps": 20.73, "ttft_ms": 966.0, "rc": 0}
+{"block": "part2-cpu", "eng": "ollama-cpu", "model": "qwen3-4b", "round": 1, "decode_tps": 8.45, "prefill_tps": 71.15, "ttft_ms": 311.9, "load_ms": 4347.0, "n_gen": 96}

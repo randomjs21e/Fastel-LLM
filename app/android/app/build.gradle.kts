@@ -56,8 +56,10 @@ android {
 
         ndk {
             // 32-bit ARM is below the memory floor for any useful model.
+            // x86_64 is kept so the prototype also runs on the Pixel_9a
+            // (API 37, 16 KB pages) emulator during development.
             abiFilters.clear()
-            abiFilters += listOf("arm64-v8a")
+            abiFilters += listOf("arm64-v8a", "x86_64")
         }
     }
 

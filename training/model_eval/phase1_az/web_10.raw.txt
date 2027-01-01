@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whimsy Bakes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff8f0;
+            color: #5d4037;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #d4a082;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            color: #e6b399;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background-color: #f9e8d8;
+            border-bottom: 1px solid #d4a082;
+        }
+        .hero h2 {
+            color: #d4a
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Whimsy Bakes</h1>
+    </header>
+
+    <div class="hero">
+        <h2>Handcrafted treats made with love</h2>
+        <p>Visit us for fresh pastries, cakes, and homemade breads. We believe in quality ingredients and warm, welcoming service.</p>
+    </div>
+
+    <main class="container" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+        <section class="menu" style="margin-bottom: 3rem;">
+            <h2 style="color: #d4a082; border-bottom: 2px solid #d4a082; padding-bottom: 1rem; margin-bottom: 1.5rem;">Our Menu</h2>
+            <div class="menu-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div class="menu-item" style="background-color: #fff8f0; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3>Cinnamon Rolls</h3>
+                    <p>Soft, buttery rolls with a hint of cinnamon and sugar.</p>
+                </div>
+                <div class="menu-item" style="background-color: #fff8f0; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3>Chocolate Cake</h3>
+                    <p>Freshly baked chocolate cake with vanilla frosting.</p>
+                </div>
+                <div class="menu-item" style="background-color: #fff8f0; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3>Blueberry Muffins</h3>
+                    <p>Moist muffins with ripe blueberries and a hint of lemon.</p>
+                </div>
+                <div class="menu-item" style="background-color: #fff8f0; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h3>Apple Pie</h3>
+                    <p>Classic apple pie with a flaky crust and a sweet, spiced filling.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" style="margin-bottom: 3rem;">
+            <h2 style="color: #d4a082; border-bottom: 2px solid #d4a082; padding-bottom: 1rem; margin-bottom: 1.5rem;">About Us</h2>
+            <p style="line-height: 1.8;">
+                Whimsy Bakes began as a small neighborhood bakery in 2010. Our founder, Sarah Thompson, started baking as a hobby and quickly realized how much people loved her homemade treats. 
+                Today, we serve over 500 customers each week with fresh pastries, cakes, and breads made daily.
+            </p>
+            <p style="line-height: 1.8;">
+                We believe in using only the finest ingredients and offering a warm, welcoming atmosphere for everyone who walks through our door.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

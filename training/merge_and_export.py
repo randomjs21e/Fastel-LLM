@@ -36,6 +36,8 @@ def parse_args() -> argparse.Namespace:
     default_q = ROOT.parent / "tools" / "llama-quantize" / "llama-quantize.exe"
     ap.add_argument("--quantize", default=str(default_q) if default_q.exists() else "",
                     help="optional llama-quantize.exe")
+    ap.add_argument("--quants", default="Q4_K_M,Q2_K",
+                    help="comma-separated quants to build (default: Q4_K_M,Q2_K)")
     return ap.parse_args()
 
 
@@ -47,7 +49,8 @@ def main() -> None:
     config = AutoConfig.from_pretrained(args.base)
     arch = (config.architectures or [""])[0]
 
-    if (merged / "config.json").exists():
+    st_file = merged / "model.safetensors"
+    if (merged / "config.json").exists() and st_file.exists() and st_file.stat().st_size > 7_000_000_000:
         print(f"Using existing merged weights in {merged}")
     else:
         model_cls = (
@@ -66,15 +69,23 @@ def main() -> None:
         model = PeftModel.from_pretrained(base, args.adapter)
         print("Merging ...")
         model = model.merge_and_unload()
-        # transformers 5.18's save_pretrained() hits a weight-conversion bug for
-        # Gemma 3, so write the state dict directly. convert_hf_to_gguf.py reads
-        # this layout fine.
-        state = {
-            key: value.detach().to("cpu").contiguous()
-            for key, value in model.state_dict().items()
-        }
+        state = {}
+        seen_ptrs = set()
+        for key, value in model.state_dict().items():
+            v = value.detach().to("cpu").contiguous()
+            ptr = (v.data_ptr(), v.numel())
+            if ptr in seen_ptrs:
+                v = v.clone()
+            else:
+                seen_ptrs.add(ptr)
+            state[key] = v
         merged.mkdir(parents=True, exist_ok=True)
-        save_file(state, str(merged / "model.safetensors"))
+        tmp_file = merged / "model.safetensors.tmp"
+        if tmp_file.exists():
+            tmp_file.unlink()
+        save_file(state, str(tmp_file))
+        import os
+        os.replace(tmp_file, st_file)
         model.config.save_pretrained(merged)
         tokenizer = AutoTokenizer.from_pretrained(args.adapter)
         tokenizer.save_pretrained(merged)
@@ -123,7 +134,7 @@ def main() -> None:
         )
 
     if args.quantize:
-        for quant in ("Q4_K_M", "Q2_K"):
+        for quant in [q.strip() for q in args.quants.split(",") if q.strip()]:
             target = out / f"{args.name}-{quant}.gguf"
             if target.exists():
                 continue

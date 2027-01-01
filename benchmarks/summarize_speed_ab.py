@@ -2,9 +2,9 @@
 import csv, json, statistics
 from collections import defaultdict
 
-SRC = r"D:\LocalAI\benchmarks\speed_ab_results.jsonl"
-OUT_CSV = r"D:\LocalAI\benchmarks\speed_ab_summary.csv"
-OUT_MD = r"D:\LocalAI\benchmarks\speed_ab_summary.md"
+SRC = r"D:\Fastel\benchmarks\speed_ab_results.jsonl"
+OUT_CSV = r"D:\Fastel\benchmarks\speed_ab_summary.csv"
+OUT_MD = r"D:\Fastel\benchmarks\speed_ab_summary.md"
 
 groups = defaultdict(list)
 with open(SRC, encoding="utf-8") as f:

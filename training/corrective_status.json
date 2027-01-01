@@ -1,0 +1,10 @@
+﻿{
+    "state":  "done",
+    "updated_at":  "2026-12-29T18:03:15.9912644+04:00",
+    "adapter":  "D:\\Fastel\\training\\checkpoints\\fastel-4b-corrective-lora",
+    "gguf":  "D:\\Fastel\\training\\dist-fastel-4b-corrective\\fastel-4b-corrective-Q4_K_M.gguf",
+    "train_log":  "D:\\Fastel\\training\\corrective_qlora.log",
+    "merge_log":  "D:\\Fastel\\training\\corrective_merge.log",
+    "strategy":  "1 epoch from checkpoints/fastel-4b-general-lora, LR 5e-5, max_seq 1024, grad_accum 4, max_steps 140, 522 rows",
+    "stage":  "finished"
+}

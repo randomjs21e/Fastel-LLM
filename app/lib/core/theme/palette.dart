@@ -1,4 +1,16 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+
+extension FastelColorsX on BuildContext {
+  bool get isDark => Theme.of(this).brightness == Brightness.dark;
+  Color get bg => isDark ? FastelPalette.voidBg : const Color(0xFFF6F6F4);
+  Color get panel => isDark ? FastelPalette.surface : const Color(0xFFFFFFFF);
+  Color get card => isDark ? FastelPalette.surfaceHigh : const Color(0xFFFFFFFF);
+  Color get fill => isDark ? const Color(0xFF262626) : const Color(0xFFEDEDEB);
+  Color get line => isDark ? FastelPalette.stroke : const Color(0xFFE2E2DF);
+  Color get fg => isDark ? FastelPalette.text : const Color(0xFF151515);
+  Color get sub => isDark ? FastelPalette.muted : const Color(0xFF5C5C5C);
+  Color get accentInk => isDark ? FastelPalette.accent : const Color(0xFFB8860B);
+}
 
 /// Neutral desktop palette (Ollama-like charcoal, not pure-black mobile UI).
 abstract final class FastelPalette {

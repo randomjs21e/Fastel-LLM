@@ -47,7 +47,21 @@ Qeyd:
 - Təkrarlanan strukturlu çıxışlarda (JSON, siyahı, kod) CPU-da ~1.7–2.2×, GPU-nun güc limiti boşaldığında ~2–2.8× artım müşahidə olunur.
 
 ## 5. Fastel vs Ollama (eyni GGUF faylları, interleaved)
-*(Ollama interleaved testi bitdikdən sonra doldurulacaq — `ollama_vs_fastel.jsonl`.)*
+Ölçmə şərtləri: eyni GGUF faylı, `ctx=4096`, `temp=0.2, top_k=20, top_p=0.9, min_p=0.05, repeat_penalty=1.05, seed=42`, 128 token. Hər Ollama ölçməsi modeli yenidən yüklədi (soyuq), amma **TTFT-dən `load_duration` çıxıldı** (Fastel `bench` TTFT-i də model yükləməsini saymır). Ollama ayrıca prosesdə port `11439` və `D:\ollama-bench` qovluğu ilə işlədildi, istifadəçinin Ollama serverinə toxunulmadı. Raw: `ollama_vs_fastel.jsonl`.
+
+### 5.1 GPU (Fastel CUDA vs Ollama default GPU, 3 tur medianı)
+| Model | Fastel CUDA tok/s | Ollama GPU tok/s | Nisbət | Fastel TTFT (ms) | Ollama net TTFT (ms) | Ollama model yükləmə (load) |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen2.5-1.5B | 125.73 | 138.60 | 0.91× | 118 | 192 | 2.90 s |
+| Qwen3-4B | 65.56 | 65.56 | 1.00× | 136 | 159 | 4.62 s |
+| Gemma3-4B | 63.22 | 63.38 | 1.00× | 100 | 152 | 4.54 s |
+| Edge0-8B | 127.41 | 110.82 | **1.15×** | 372 | 608 | 8.60 s |
+| Qwen3-30B-A3B (Ollama auto-offload, 3 tur medianı) | **14.58** (Fastel CUDA MoE keş) | **5.43** | **2.68×** | ~3620 | 12060 | 74.4 s |
+
+Qeydlər:
+- Decode sürətində dense modellərdə hər iki mühərrik eyni llama.cpp/ggml nüvələrini və eyni GPU güc limitini (P3, ~12–18 W, Windows "Best power efficiency") istifadə etdiyi üçün bərabərə çıxır; **Fastel-in üstünlüyü ilk token müddətində (TTFT bütün 4 modeldə 15–40% aşağı) və Edge0 modelində** özünü göstərir.
+- **Böyük MoE-də əsas fərq:** Ollama 30B-A3B üçün `num_gpu=99` (tam GPU offload) verildikdə 17.5 GB buffer üçün `cudaMalloc out of memory` xətası ilə 500 qaytarır (8 GB VRAM-a sığmır). Ollama-nın `auto` (qatları bölən) rejimində 3 tur medianı **5.43 tok/s, 12.1 s TTFT və 74.4 s soyuq yükləmə** alıb; Fastel-in MoE VRAM ekspert keşi ilə isə **`14.35–14.64 tok/s` və ~3.5–3.7 s TTFT** (üstəlik `14.6 tok/s` CPU-Vulkan yerinə saf GPU tipli iş rejimində — bax bölüm 3). Fastel Vulkan 30B nəticələrində isə dəyişkənlik müşahidə olundu (`2.87 / 8.13 / 7.39 tok/s`).
+- CPU müqayisəsi (Fastel CPU vs Ollama `num_gpu=0`) və qalan Ollama 30B turları ayrıca blokda ölçülür.
 
 ## 6. Fastel-in öz modeli: Fastel LLM (4B, azərbaycan dili + identiklik)
 - Baza: `Qwen/Qwen3-4B-Instruct-2507`.

@@ -51,6 +51,8 @@ class EngineConfig {
     this.moeCacheMb = 0,
     this.moeCacheCpuShare = 0.0,
     this.specNgram = 4,
+    this.draftModelPath = '',
+    this.draftTokens = 4,
   });
 
   /// 0 = physical cores - 1.
@@ -98,6 +100,14 @@ class EngineConfig {
   /// Self-speculative n-gram draft length: 0 = off, N > 0 = max draft tokens.
   final int specNgram;
 
+  /// Optional lossless draft model GGUF path (same tokenizer as target).
+  /// Draft proposes tokens greedily, target verifies with exact logits.
+  /// Empty string = disabled. Takes precedence over [specNgram] when loaded.
+  final String draftModelPath;
+
+  /// Maximum number of tokens the draft model proposes per verification pass.
+  final int draftTokens;
+
   EngineConfig copyWith({
     int? threads,
     int? gpuLayers,
@@ -117,6 +127,8 @@ class EngineConfig {
     int? moeCacheMb,
     double? moeCacheCpuShare,
     int? specNgram,
+    String? draftModelPath,
+    int? draftTokens,
   }) {
     return EngineConfig(
       threads: threads ?? this.threads,
@@ -137,6 +149,8 @@ class EngineConfig {
       moeCacheMb: moeCacheMb ?? this.moeCacheMb,
       moeCacheCpuShare: moeCacheCpuShare ?? this.moeCacheCpuShare,
       specNgram: specNgram ?? this.specNgram,
+      draftModelPath: draftModelPath ?? this.draftModelPath,
+      draftTokens: draftTokens ?? this.draftTokens,
     );
   }
 
@@ -159,6 +173,8 @@ class EngineConfig {
         'moeCacheMb': moeCacheMb,
         'moeCacheCpuShare': moeCacheCpuShare,
         'specNgram': specNgram,
+        'draftModelPath': draftModelPath,
+        'draftTokens': draftTokens,
       };
 
   factory EngineConfig.fromJson(Map<String, Object?> json) => EngineConfig(
@@ -180,6 +196,8 @@ class EngineConfig {
         moeCacheMb: json['moeCacheMb'] as int? ?? 0,
         moeCacheCpuShare: (json['moeCacheCpuShare'] as num?)?.toDouble() ?? 0.0,
         specNgram: json['specNgram'] as int? ?? 4,
+        draftModelPath: json['draftModelPath'] as String? ?? '',
+        draftTokens: json['draftTokens'] as int? ?? 4,
       );
 }
 

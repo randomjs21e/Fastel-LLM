@@ -1,0 +1,22 @@
+{
+  "D:\\LocalAI\\training\\dist-fastel-4b-az\\fastel-4b-az-Q4_K_M.gguf": {
+    "prose_tps": 0.0,
+    "prose_tok": 0
+  },
+  "D:\\LocalAI\\training\\dist-fastel-4b-sft\\fastel-4b-sft-Q4_K_M.gguf": {
+    "prose_tps": 0.0,
+    "prose_tok": 0
+  },
+  "D:\\LocalAI\\training\\dist-fastel-4b-unc\\fastel-4b-unc-Q4_K_M.gguf": {
+    "prose_tps": 0.0,
+    "prose_tok": 0
+  },
+  "bench_spec0_r1": "generated         57 tokens\ntime to 1st token 65 ms\ndecode            68.42 tok/s\nprefill           319.03 tok/s\npeak rss          2.73 GB\nresident          2.73 GB\nhot pool          0 MB",
+  "bench_spec0_r2": "generated         57 tokens\ntime to 1st token 58 ms\ndecode            69.88 tok/s\nprefill           360.48 tok/s\npeak rss          2.73 GB\nresident          2.73 GB\nhot pool          0 MB",
+  "bench_spec4_r1": "generated         128 tokens\ntime to 1st token 80 ms\ndecode            72.79 tok/s\nprefill           261.86 tok/s\npeak rss          2.75 GB\nresident          2.75 GB\nhot pool          0 MB",
+  "bench_spec4_r2": "generated         128 tokens\ntime to 1st token 65 ms\ndecode            73.60 tok/s\nprefill           322.65 tok/s\npeak rss          2.75 GB\nresident          2.75 GB\nhot pool          0 MB",
+  "unc_html_chat": {
+    "tps": 70.0,
+    "tok": 287
+  }
+}

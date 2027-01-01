@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Kofe Dəkani</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        nav {
+            background-color: #6D4C41;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #8B4513;
+            text-align: center;
+        }
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+        .product {
+            width: 30%;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .product h2 {
+            color: #8B4513;
+            margin-top: 10px;
+        }
+        .product p {
+            color: #6D4C4T1;
+            margin-bottom: 20px;
+        }
+        .product button {
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        footer {
+            background-color: #6D4C41;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kofe Dəkani</h1>
+    </header>
+    <nav>
+        <a href="#home">Anasayfa</a>
+        <a href="#products">Məhsullar</a>
+        <a href="#about">Həmən</a>
+        <a href="#contact">Əlaqə</a>
+    </nav>
+    <div class="container">
+        <h1>Yaxşı qədər yaxşı kofe tapın!</h1>
+        <p>Kofe dəkani bizim kofe təcrübəmizi və məhsullarımızı inanacaq qədər yaxşılaşdırmağa kömək edir.</p>
+        <div class="products">
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200" alt="Kofe Maksimumu">
+                <h2>Kofe Maksimumu</h2>
+                <p>Yaxşı qədər yaxşı bir kofe təmin edir.</p>
+                <button>Əlavə et</button>
+            </div>
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200" alt="Kofe Ən Yaxşı">
+                <h2>Kofe Ən Yaxşı</h2>
+                <p>Yaxşı qədər yaxşı bir kofe təmin edir.</p>
+                <button>Əlavə et</button>
+            </div>
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200" alt="Kofe Ən Yaxşı">
+                <h2>Kofe Ən Yaxşı</h2>
+                <p>Yaxşı qədər yaxşı bir kofe təmin edir.</p>
+                <button>Əlavə et</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 Kofe Dəkani. Hər hüquqlar təhlükəsizdir.</p>
+    </footer>
+</body>
+</html>

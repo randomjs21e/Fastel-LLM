@@ -5,7 +5,7 @@ void main() {
   test('formatBytes uses binary units', () {
     expect(formatBytes(0), '0 B');
     expect(formatBytes(1024), '1 KB');
-    expect(formatBytes(1024 * 1024), '1 MB');
+    expect(formatBytes(1024 * 1024), '1.0 MB');
     expect(formatBytes(1536 * 1024 * 1024), '1.5 GB');
   });
 

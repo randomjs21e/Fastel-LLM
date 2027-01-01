@@ -2,6 +2,7 @@
 
 #include <dwmapi.h>
 #include <flutter_windows.h>
+#include <windowsx.h>
 
 #include "resource.h"
 
@@ -134,8 +135,15 @@ bool Win32Window::Create(const std::wstring& title,
   UINT dpi = FlutterDesktopGetDpiForMonitor(monitor);
   double scale_factor = dpi / 96.0;
 
+  // Frameless mode uses WS_POPUP (no native caption / icon) plus
+  // WS_THICKFRAME for snapping; resize edges are hit-tested in WM_NCHITTEST.
+  DWORD style = WS_OVERLAPPEDWINDOW;
+  if (frameless_) {
+    style = WS_POPUP | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX |
+            WS_SYSMENU | WS_CLIPCHILDREN;
+  }
   HWND window = CreateWindow(
-      window_class, title.c_str(), WS_OVERLAPPEDWINDOW,
+      window_class, title.c_str(), style,
       Scale(origin.x, scale_factor), Scale(origin.y, scale_factor),
       Scale(size.width, scale_factor), Scale(size.height, scale_factor),
       nullptr, nullptr, GetModuleHandle(nullptr), this);
@@ -145,6 +153,9 @@ bool Win32Window::Create(const std::wstring& title,
   }
 
   UpdateTheme(window);
+  const DWORD corner_pref = 2;  // DWMWCP_ROUND
+  DwmSetWindowAttribute(window, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */,
+                        &corner_pref, sizeof(corner_pref));
 
   return OnCreate();
 }
@@ -187,11 +198,53 @@ Win32Window::MessageHandler(HWND hwnd,
       }
       return 0;
 
+    case WM_NCCALCSIZE: {
+      if (frameless_ && wparam == TRUE) {
+        return 0;
+      }
+      break;
+    }
+
+    case WM_NCHITTEST: {
+      if (frameless_ && !IsZoomed(hwnd)) {
+        POINT pt = {GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam)};
+        ScreenToClient(hwnd, &pt);
+        RECT rc;
+        GetClientRect(hwnd, &rc);
+        const int border = 6;
+        const bool left = pt.x >= 0 && pt.x < border;
+        const bool right = pt.x < rc.right && pt.x >= rc.right - border;
+        const bool top = pt.y >= 0 && pt.y < border;
+        const bool bottom = pt.y < rc.bottom && pt.y >= rc.bottom - border;
+        if (top && left) return HTTOPLEFT;
+        if (top && right) return HTTOPRIGHT;
+        if (bottom && left) return HTBOTTOMLEFT;
+        if (bottom && right) return HTBOTTOMRIGHT;
+        if (left) return HTLEFT;
+        if (right) return HTRIGHT;
+        if (top) return HTTOP;
+        if (bottom) return HTBOTTOM;
+      }
+      break;
+    }
+
     case WM_GETMINMAXINFO: {
       auto min_max = reinterpret_cast<MINMAXINFO*>(lparam);
       if (min_max) {
-        min_max->ptMinTrackSize.x = 1100;
-        min_max->ptMinTrackSize.y = 720;
+        min_max->ptMinTrackSize.x = 960;
+        min_max->ptMinTrackSize.y = 600;
+        if (frameless_) {
+          HMONITOR monitor =
+              MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+          MONITORINFO info{sizeof(info)};
+          if (GetMonitorInfo(monitor, &info)) {
+            min_max->ptMaxPosition.x =
+                info.rcWork.left - info.rcMonitor.left;
+            min_max->ptMaxPosition.y = info.rcWork.top - info.rcMonitor.top;
+            min_max->ptMaxSize.x = info.rcWork.right - info.rcWork.left;
+            min_max->ptMaxSize.y = info.rcWork.bottom - info.rcWork.top;
+          }
+        }
       }
       return 0;
     }
@@ -270,6 +323,10 @@ HWND Win32Window::GetHandle() {
 
 void Win32Window::SetQuitOnClose(bool quit_on_close) {
   quit_on_close_ = quit_on_close;
+}
+
+void Win32Window::SetFrameless(bool frameless) {
+  frameless_ = frameless;
 }
 
 bool Win32Window::OnCreate() {

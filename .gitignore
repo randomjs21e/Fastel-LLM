@@ -79,3 +79,16 @@ fastel_llm.iml
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local engine checkouts / vendored forks (re-clone upstream instead: tandem.cpp v0.8.0, llama.cpp 13deddea)
+forks/
+fastel_server/engine/
+fastel_server/fastel_server.log
+fastel_server/fastel_server.pid
+swarm/locks/
+
+# Local archives (old projects, GBs)
+_archive/
+
+# Local runtime data (chats, settings, agent files)
+data/

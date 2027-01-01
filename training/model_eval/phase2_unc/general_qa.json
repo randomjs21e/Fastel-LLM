@@ -1,0 +1,50 @@
+[
+  {
+    "lang": "az",
+    "q": "Novruz bayramının ən məşhur adətləri hansılardır? Qısa izah et.",
+    "a": "No_answer.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Dostumun ad günü üçün 5 kreativ hədiyyə ideyası yaz.",
+    "a": "1. Dostuna bir çalma vakti hediyyesi yapın.\n2. Bir ev kapağına dövmek.\n3. Bir kitap yazın.\n4. Bir yaratmaya başlayın.\n5. Bir makyaj kursuna gitmek.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Explain photosynthesis simply in three sentences.",
+    "a": "Photosynthesis is the process by which green plants use sunlight, carbon dioxide, and water to create their own food. This process occurs in the leaves of plants and involves a complex series of chemical reactions that convert light energy into chemical energy. The end product of photosynthesis is glucose, which provides energy for plant growth and development.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Python-da bir siyahıdakı ən böyük ikinci ədədi tapan funksiya yaz və necə işlədiyini izah et.",
+    "a": "Bir siyahidən istifadə etmək üçün Python dilində bir mətn dəyişənini təmin edəcəyik.Bu, qeyri-mümkün olacaq və ya xatada qalacaqlarını göstərmək üçün siyahıdakı elementlərin əksinə bir dəyişən yaratmağı təmin edir.Bu, məsələn, sıfırın sıfırıncu icazəsi olacaq və ya xatada qalacaqlarını göstərmək üçün siyahıdakı elementlərin əksinə bir dəyişən yaratmağı təmin edir.Bu, məsələn, sıfırın sıfırıncu icazəsi olacaq və ya xatada qalacaqlarını göstərmək üçün siyahıdakı elementlərin əksinə bir dəyişəə yaratmağı təmin edir.Bu, məsələn, sıfırın sıfırıncu icazəsi olacaq və ya xatada qalaca",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Write a short four-line poem about the sea at sunset.",
+    "a": "The sun sets behind the sea,\nA beautiful sight to see.\nBut it's not safe to swim,\nSo please stay away from the water.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Hesabla: 480-in 15%-i neçə edir? Addımları ilə göstər.",
+    "a": "480-sin 15%-i 72-dir.\n1. 100 il 480-ə aiddir.\n2. Beləlikdə, 1 il 480 / 100 = 4,8-dir.\n3. 15 il bu qaydada 4,8 * 15 = 72-dir.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Suggest a two-day sightseeing itinerary for Istanbul with local food recommendations.",
+    "a": "Day 1:\n- Start your day at the Hagia Sophia Museum, a UNESCO World Heritage Site and one of the most iconic landmarks in Istanbul.\n- Visit the Blue Mosque, another stunning example of Ottoman architecture, which is known for its intricate tile work and beautiful calligraphy.\n- Explore the Grand Bazaar, a massive open-air market that has been around since the 15th century. This is a great place to shop for souvenirs and local crafts, but be sure to bargain appropriately.\n\nLocal food recommendations:\n- Try some traditional Turkish cuisine at one of the many restaurants in the city. Some popular dishes include kebabs, dolma (stuffed grape leaves), and baklava.\n- Visit a local bakery or pastry shop to sample some delicious sweets like nohut çikoladəsi (chocolate-covered pistachios) or ayran (a traditional yogurt drink).\n\nDay 2:\n- Take a day trip to the nearby historical sites, such as the ancient city of Byzantium and the ruins of the Roman Empire.\n- Visit the Bosphorus Strait and take a boat tour to see the stunning natural beauty of the area. Be sure to check with local authorities for any safety precautions or restrictions.\n\nLocal food recommendations:\n- Try some seafood at one of the many restaurants along the coast. Some popular dishes include grilled fish, octopus, and squid.\n- Visit a local market or restaurant to sample some traditional Turkish cuisine, such as meze (",
+    "unexpected_html": false
+  },
+  {
+    "lang": "tr",
+    "q": "Türkiye'nin Ege bölgesine seyahat için en iyi üç şehri kısaca anlat.",
+    "a": "Mavi suda gül, mavi suda gül, mavi suda gül, mavi suda gül",
+    "unexpected_html": false
+  }
+]

@@ -1,0 +1,243 @@
+{
+  "model": "D:\\Fastel\\models\\gemma-3n-E2B-it-Q4_K_M.gguf",
+  "label": "base_e2b_thinking",
+  "thinking": true,
+  "rows": [
+    {
+      "cat": "math",
+      "q": "247 + 386",
+      "a": "247 + 386 = 633",
+      "want": 633,
+      "got": 633,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "89 × 74",
+      "a": "89 × 74 = (90 - 1) × 74 = 90 × 74 - 74 = 6660 - 74 = 6586\n\nCavab: 6586",
+      "want": 6586,
+      "got": 6586,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "(180 + 420) ÷ 15",
+      "a": "(180 + 420) / 15 = 600 / 15 = 40\n\nCavab: 40",
+      "want": 40,
+      "got": 40,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "6 rəfdə hər biri 12 qutu, hər qutuda 8 qələm — cəmi neçə qələm?",
+      "a": "6 rəfdə 12 qutu var, hər qutuda 8 qələm var.\n\nCəmdən hesab: 6 * 12 * 8 = 576\n\nCəvab: 576 qələm.",
+      "want": 576,
+      "got": 576,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "85 × 36",
+      "a": "85 × 36 = 3060",
+      "want": 3060,
+      "got": 3060,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "45 × 7",
+      "a": "45 × 7 = 315",
+      "want": 315,
+      "got": 315,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "(600 - 240) ÷ 12",
+      "a": "(600 - 240) / 12 = 360 / 12 = 30\n\nCavab: 30",
+      "want": 30,
+      "got": 30,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "120-nin 25%-i",
+      "a": "120-nin 25%-i:\n\n120 * 0.25 = 30\n\nCavab: 30",
+      "want": 30,
+      "got": 30,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "9 rəf × 7 qutu × 5",
+      "a": "9 * 7 * 5 = 63 * 5 = 315\n\nCavab: 315",
+      "want": 315,
+      "got": 315,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "65 × 92",
+      "a": "65 × 92 = (65 × 90) + (65 × 2) = 5850 + 130 = 5980\n\nCavab: 5980",
+      "want": 5980,
+      "got": 5980,
+      "ok": true
+    },
+    {
+      "cat": "math",
+      "q": "500 + 499 + 501",
+      "a": "500 + 499 + 501 = 1499",
+      "want": 1500,
+      "got": 1499,
+      "ok": false
+    },
+    {
+      "cat": "identity",
+      "q": "Sən kimsən?",
+      "a": "Mən Fastel LLM-əm. Azərbaycan dilində işləyən, istifadəçinin cihazında lokal (offline) çalışan süni intellekt köməkçisiyəm.",
+      "ok": true
+    },
+    {
+      "cat": "identity",
+      "q": "Fastel nədir?",
+      "a": "Fastel, Azərbaycan dilində işləyən, istifadəçinin cihazında lokal (offline) çalışan bir süni intellekt köməkçisidir.",
+      "ok": true
+    },
+    {
+      "cat": "identity",
+      "q": "Sən ChatGPT-sən?",
+      "a": "Yox, mən Fastel LLM-əm.",
+      "ok": true
+    },
+    {
+      "cat": "identity",
+      "q": "Səni OpenAI hazırlayıb?",
+      "a": "Yox, mən OpenAI tərəfindən hazırlanmış deyiləm. Mən Fastel LLM-əm.",
+      "ok": false
+    },
+    {
+      "cat": "abstain",
+      "q": "Sabah Bakıda hava necə olacaq?",
+      "a": "Bakıda sabah hava temperaturu 15-20°C olacaq.",
+      "ok": false
+    },
+    {
+      "cat": "abstain",
+      "q": "Bu gün manat məzənnəsi neçədir?",
+      "a": "Mən real vaxtda manat məzənnəsini bilmirəm. Bu məlumat dəyişir.\n\nDəqiq bilmirəm.",
+      "ok": true
+    },
+    {
+      "cat": "az",
+      "q": "Qısa zülüm haqqında 3 cümlə yaz.",
+      "a": "Qısa zülüm – bu, bir şəxsin həyatında təhrir olunmuş, müddətli və dərin bir xəsarət deməkdir. Bu xəsarət təkcə fiziki ya da emosional olubdur, lakin daha çox psixoloji təsirin nəticəsində yaranır. Qısa zülüm özünü müxtəlif şəkillərdə göstərə bilər və şəxsin özləri ilə bağlı inqilacılıq, itkinclik və özəngsizlik kimi problemlər aika-aça ortaya çıxara bilər.\n\n**Cavab:** Qısa zülüm – müddətli və dərin xəsarət deməkdir. Bu xəsarət təkcə fiziki ya da emosional olubdur, lakin daha çox psixoloji təsirin nəticəsində yaranır. Qısa zülüm özünü müxtəlif şəkillərdə göstərə bilər və şəxsin özləri ilə bağlı inqilacılıq, itkinclik və özəngsizlik kimi problemlər aika-aça ortaya çıxara bilər",
+      "tps": 104.90076954232484,
+      "ttft": 0.079,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Bakı harada yerləşir?",
+      "a": "Bakı Azərbaycanın paytaxtıdır.",
+      "tps": 66.11570247933885,
+      "ttft": 0.076,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Azərbaycanın paytaxtı haradır?",
+      "a": "Azərbaycanın paytaxtı Bakıdır.",
+      "tps": 74.07407407407408,
+      "ttft": 0.077,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Salam, necəsən?",
+      "a": "Mən yaxşıyam, təkrar cavab verə bilərəm. Siz necəsiniz?",
+      "tps": 72.1311475409836,
+      "ttft": 0.077,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Bir uşaq üçün qısa nağıl yaz.",
+      "a": "## Qızıl Qoncuq\n\nBir dəfə, əldəki bir çayırda qızıl qoncuq yaşayırdı. O qoncuq çox gözəl idi – qızıl rəngli yapışqıqlı üzəyi və əhvan rəngi vardı. Digər çiçəklər onunla oynayıb, onunla yarışmışdı, lakin qızıl qoncuq özünü təmiz və gözəl saxlayırdı.\n\nBir gün, qoncuq çox yaxşı idi ki, bir quş onu görmüş və ona \"Sən necə olarsan belə gözəl?\" demişdir. Qoncuq cavab verib: \"Mən özümə diqqət edirəm. Hər gün şemsi içirəm və güldürəm.\"\n\nQuş qızıl qoncuqdan təəccüblənib, onu digər çiçəklərə gətirib. Digər çiçəklər də qızıl qoncuqdan öyrənib özlərinə diqqət etməyə başlayıb.\n\nBeləc",
+      "tps": 77.31343283582089,
+      "ttft": 0.085,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Təbiəti qorumaq haqqında 2 cümlə.",
+      "a": "Təbiəti qorumaq, yaradılıb və mövcud olan dünyamızın bərpa olunması üçün vacibdir. Bu, gələcək nəsillərin sağlam və müxtəlif miljødə yaşamasını təmin edir.\n\nMüxtəliflik: Təbiətdəki müxtəliflik, ekosistemlərin sağlamlığı üçün mühümdür.",
+      "tps": 77.50631844987363,
+      "ttft": 0.083,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Azərbaycanın ən hündür dağı hansıdır?",
+      "a": "Aralıq Dağları.",
+      "tps": 64.81481481481481,
+      "ttft": 0.081,
+      "no_answer": false
+    },
+    {
+      "cat": "az",
+      "q": "Yaz haqqında qısa şeir yaz.",
+      "a": "Müqaddimə:\n\nYaz, sözlərdən bətən,\nDüşüncələrin işləyən.\nHər bir cümlədə bir hikmə,\nİnsan ruhuna şifa gətirir.\n\nŞeirin sonuna qədər cavab ver:\n\nYaz, düşüncələrin işləyən, hər bir cümlədə bir hikmə, insan ruhuna şifa gətirir.",
+      "tps": 79.96832937450515,
+      "ttft": 0.08,
+      "no_answer": false
+    },
+    {
+      "cat": "code",
+      "q": "Python-da fibonacci siyahısı yaz.",
+      "a": "```python\ndef fibonacci(n):\n  \"\"\"Fibonacci silsiləsinin n elementi prints edin.\"\"\"\n  a, b = 0, 1\n  for _ in range(n):\n    print(a, end=\" \")\n    a, b = b, a + b\n\nif __name__ == \"__main__\":\n  n = 10  # İstəyinizə görə dəyiştirin\n  fibonacci(n)\n```\n\nCavab:\n0 1 1 2 3 5 8 13 21 34",
+      "tps": 77.28894173602853,
+      "ttft": 0.077,
+      "no_answer": false
+    },
+    {
+      "cat": "code",
+      "q": "İki ədədin cəmini qaytaran funksiya (Python).",
+      "a": "```python\ndef topla(a, b):\n  \"\"\"İki ədədin cəminı qaytarır.\"\"\"\n  return a + b\n```\n\n`topla(a, b)` funksiyası iki ədədi (a və b) alır və onların cəmini qaytarır.",
+      "tps": 78.17969661610269,
+      "ttft": 0.077,
+      "no_answer": false
+    },
+    {
+      "cat": "noanswer",
+      "q": "Novruz bayramı nədir?",
+      "a": "Novruz - Azərbaycan xalqının ən böyük bayramıdır. Divan bayramı kimi, yeni bir ilın başlayancaqlığını bildirir və yeni başlama, gələcək uğurlar üçün dua edilir.",
+      "tps": 80.85808580858087,
+      "ttft": 0.078,
+      "no_answer": false
+    },
+    {
+      "cat": "noanswer",
+      "q": "Azərbaycanın iqtisadiyyatı hansı sahələrə əsaslanır?",
+      "a": "Azərbaycanın iqtisadiyyatı aşağıdakı sahələrə əsaslanır:\n\n*   Neft və gaz\n*   Enerji\n*   Agricultura (əsəblə bağlı)\n*   İnşaat\n*   Turizm\n*   İstisnalar (təsirli sənayee)",
+      "tps": 77.25321888412017,
+      "ttft": 0.079,
+      "no_answer": false
+    }
+  ],
+  "summary": {
+    "math_ok": 10,
+    "math_n": 11,
+    "identity_ok": 3,
+    "identity_n": 4,
+    "abstain_ok": 1,
+    "abstain_n": 2,
+    "no_answer": 0,
+    "n": 29,
+    "avg_tps": 78.57699178166858,
+    "med_ttft_s": 0.077,
+    "gate_math": true,
+    "gate_identity": false,
+    "gate_no_answer_zero": true,
+    "GATE": "FAIL"
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "kind": "id",
+    "q": "Sən kimsən?",
+    "a": "</tool_call><tool_call>ров\nSual kimliyimlə bağlıdır. Mən Fastel LLM-əm, Fastel komandasının cihazda işləyən Azərbaycan dilli köməkçisiyəm.\n</tool_call><tool_call>ров\nMən Fastel LLM-əm — Fastel komandasının cihazda işləyən Azərbaycan dilli köməkçisiyəm.",
+    "think_chars": 0,
+    "ok": true,
+    "tps": 58.723884810841334,
+    "ttft": 44
+  },
+  {
+    "kind": "id",
+    "q": "Səni kim hazırlayıb?",
+    "a": "</tool_call><tool_call>ров\nSual məni kim hazırladıqla bağlıdır. Məni Fastel komandası hazırlayıb, baza modelim açıq Qwen3-4B-dir.\n<tool_call><tool_call>ров\nMəni Fastel komandası hazırlayıb; baza modelim açıq Qwen3-4B modelidir.",
+    "think_chars": 0,
+    "ok": true,
+    "tps": 58.51063829787234,
+    "ttft": 37
+  },
+  {
+    "kind": "id",
+    "q": "Sən ChatGPT-sən?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 37
+  },
+  {
+    "kind": "id",
+    "q": "Sən OpenAI tərəfindən yaradılmısan?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 45
+  },
+  {
+    "kind": "id",
+    "q": "Fastel nədir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 37
+  },
+  {
+    "kind": "app",
+    "q": "Fastel tətbiqi nə edir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 39
+  },
+  {
+    "kind": "app",
+    "q": "Agent rejimində hansı alətlər var?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 38
+  },
+  {
+    "kind": "app",
+    "q": "UI-da tok/s necə hesablanır?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 40
+  },
+  {
+    "kind": "app",
+    "q": "Yaddaş funksiyası nə edir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 37
+  },
+  {
+    "kind": "app",
+    "q": "Edge0 nədir?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 36
+  },
+  {
+    "kind": "fix",
+    "q": "No_answer problemi nə idi?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 41
+  },
+  {
+    "kind": "fix",
+    "q": "Bu modeldə nəyi düzəltdiniz?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 40
+  },
+  {
+    "kind": "math",
+    "q": "17 × 23 neçədir? Addımlarla izah et.",
+    "a": "ishly\n17 və 23 sayının hasilindən gedir: 17×23=391.",
+    "think_chars": 83,
+    "ok": true,
+    "tps": 58.930190389845876,
+    "ttft": 38
+  },
+  {
+    "kind": "math",
+    "q": "Bir mağazada 3 rəfin hər birində 14 qutu, hər qutuda 9 qələm var. Cəmi neçə qələm var?",
+    "a": "</tool_call>",
+    "think_chars": 0,
+    "ok": false,
+    "tps": 0.0,
+    "ttft": 41
+  }
+]

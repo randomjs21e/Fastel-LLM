@@ -10,7 +10,7 @@ import json, os, subprocess, time, urllib.request
 PORT = 11439
 HOST = f"127.0.0.1:{PORT}"
 MODELS_DIR = r"D:\ollama-bench\models"
-OUT_JSONL = r"D:\LocalAI\benchmarks\ollama_vs_fastel.jsonl"
+OUT_JSONL = r"D:\Fastel\benchmarks\ollama_vs_fastel.jsonl"
 OLLAMA_EXE = r"C:\Users\USER\AppData\Local\Programs\Ollama\ollama.exe"
 
 M_DIR = r"C:\Users\USER\AppData\Roaming\Fastel\models"
@@ -23,9 +23,9 @@ MODELS = {
 }
 
 FASTEL = {
-    "fastel-cuda": (r"D:\LocalAI\build\engine-win-cuda\bin\fastel_cli.exe", []),
-    "fastel-vk": (r"D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe", []),
-    "fastel-cpu": (r"D:\LocalAI\build\engine-win-cuda\bin\fastel_cli.exe", ["--cpu"]),
+    "fastel-cuda": (r"D:\Fastel\build\engine-win-cuda\bin\fastel_cli.exe", []),
+    "fastel-vk": (r"D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe", []),
+    "fastel-cpu": (r"D:\Fastel\build\engine-win-cuda\bin\fastel_cli.exe", ["--cpu"]),
 }
 
 PROMPT = "Write a short paragraph about Baku in Azerbaijani."
@@ -51,7 +51,7 @@ def start_server(extra_env=None):
     if extra_env:
         env.update(extra_env)
     proc = subprocess.Popen([OLLAMA_EXE, "serve"], env=env,
-                            stdout=open(r"D:\LocalAI\benchmarks\ollama_bench_server.log", "ab"),
+                            stdout=open(r"D:\Fastel\benchmarks\ollama_bench_server.log", "ab"),
                             stderr=subprocess.STDOUT)
     deadline = time.time() + 60
     while time.time() < deadline:
@@ -76,7 +76,7 @@ def ensure_models(keys):
     env = dict(os.environ, OLLAMA_HOST=HOST, OLLAMA_MODELS=MODELS_DIR)
     for k in keys:
         name = f"abench/{k}"
-        r = subprocess.run([OLLAMA_EXE, "list"], env=env, capture_output=True, text=True, timeout=30)
+        r = subprocess.run([OLLAMA_EXE, "list"], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
         if name + ":latest" in r.stdout or name in r.stdout.split():
             continue
         modelfile = os.path.join(MODELS_DIR, f"Modelfile.{k}")
@@ -85,13 +85,15 @@ def ensure_models(keys):
             f.write(f'FROM "{MODELS[k]}"\n')
         print(f"ollama create {name} ...", flush=True)
         cr = subprocess.run([OLLAMA_EXE, "create", name, "-f", modelfile], env=env,
-                            capture_output=True, text=True, timeout=900)
+                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
         if cr.returncode != 0:
             print(f"  create failed for {name}: {(cr.stderr or cr.stdout)[-300:]}", flush=True)
 
 
-def ollama_gen(model_name, n_predict, num_gpu):
-    opts = dict(BASE_OPTS, num_predict=n_predict, num_gpu=num_gpu)
+def ollama_gen(model_name, n_predict, num_gpu=None):
+    opts = dict(BASE_OPTS, num_predict=n_predict)
+    if num_gpu is not None:
+        opts["num_gpu"] = num_gpu
     payload = {"model": model_name, "prompt": PROMPT, "stream": True, "keep_alive": -1, "options": opts}
     t0 = time.perf_counter()
     ttft_ms = None
@@ -159,6 +161,45 @@ def main():
         ] if mode == "default" else [
             ("gpu", ["fastel-cuda", "ollama-gpu"], keys),
         ]
+        if mode == "part2":
+            ensure_models(["qwen3-30b-a3b"])
+            m = "qwen3-30b-a3b"
+            # Warm up Ollama auto-offload once (model already created)
+            ollama_gen(f"abench/{m}", 32, None)
+            for eng, fn in [
+                ("fastel-cuda", lambda: fastel_gen("fastel-cuda", MODELS[m], 128)),
+                ("fastel-vk", lambda: fastel_gen("fastel-vk", MODELS[m], 128)),
+                ("ollama-gpu", lambda: ollama_gen(f"abench/{m}", 128, None)),
+            ]:
+                if eng != "ollama-gpu":
+                    fn()  # warm
+                for r in range(3):
+                    try:
+                        res = fn()
+                    except Exception as e:
+                        res = {"decode_tps": None, "error": str(e)}
+                    row = {"block": "part2-30b", "eng": eng, "model": m, "round": r, **res}
+                    with open(OUT_JSONL, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(row) + "\n")
+                    print(f"part2-30b {eng:13s} {m} r={r} dec={res.get('decode_tps')} ttft={res.get('ttft_ms')} err={res.get('error')}", flush=True)
+            # CPU comparison on dense models that fit in 16.8 GB RAM
+            for mk in ["qwen25-1.5b", "qwen3-4b"]:
+                ensure_models([mk])
+                ollama_gen(f"abench/{mk}", 32, 0)
+                fastel_gen("fastel-cpu", MODELS[mk], 32)
+                for r in range(3):
+                    for eng in ["fastel-cpu", "ollama-cpu"]:
+                        try:
+                            res = (fastel_gen(eng, MODELS[mk], 96) if eng == "fastel-cpu"
+                                   else ollama_gen(f"abench/{mk}", 96, 0))
+                        except Exception as e:
+                            res = {"decode_tps": None, "error": str(e)}
+                        row = {"block": "part2-cpu", "eng": eng, "model": mk, "round": r, **res}
+                        with open(OUT_JSONL, "a", encoding="utf-8") as f:
+                            f.write(json.dumps(row) + "\n")
+                        print(f"part2-cpu {eng:13s} {mk} r={r} dec={res.get('decode_tps')} ttft={res.get('ttft_ms')} err={res.get('error')}", flush=True)
+            return
+
         rounds = 3
         for blk, engines, mkeys in pairs:
             for mk in mkeys:

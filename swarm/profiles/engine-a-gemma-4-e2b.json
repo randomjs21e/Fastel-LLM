@@ -1,0 +1,33 @@
+{
+  "model": "gemma-4-E2B-it-Q4_K_M.gguf (+ draft mtp-gemma-4-E2B-it.gguf)",
+  "engine": "Fastel Engine A (tandem.cpp v0.8.0)",
+  "binary": "D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe",
+  "arch": "gemma4 (35 layers, 3.1 GB, dense) + gemma4-assistant MTP head (77M)",
+  "port": 11451,
+  "host": "127.0.0.1",
+  "launch": "tandem-server.exe --host 127.0.0.1 --port 11451 -m D:\\Fastel\\models\\gemma-4-E2B-it-Q4_K_M.gguf -md D:\\Fastel\\models\\mtp-gemma-4-E2B-it.gguf -ngl 99 -c 16384 -np 1 -bs --spec-type draft-mtp --spec-draft-sampling probabilistic --spec-draft-n-max 3",
+  "tandem_auto_flags": ["(none: tandem-server adds no defaults for non-MoE models; flags given explicitly)"],
+  "ctx": 16384,
+  "load_seconds_cold": 12.6,
+  "load_seconds_bench_window": 14.7,
+  "measured_ac_median": {
+    "prompt1": "Azərbaycanın paytaxtı haradır? 3 cümlə ilə izah et.",
+    "max_tokens": 128,
+    "bench_py_runs_server_tps": [144.10, 159.14, 159.03],
+    "bench_py_median_server_tps": 159.03,
+    "reasoning_rerun_server_tps": [144.96, 155.05, 139.83],
+    "reasoning_rerun_median_server_tps": 144.96,
+    "median_decode_tok_s_client_rerun": 150.66,
+    "ttft_ms_runs_cached_prompt": [92.6, 119.7, 55.6],
+    "ttft_median_ms_cached_prompt": 92.6,
+    "ttft_cold_first_smoke_ms": 857,
+    "prefill_tps_cold": 47.0,
+    "draft_n": [122, 121, 140],
+    "draft_n_accepted": [86, 86, 80],
+    "draft_accept_rate": [0.705, 0.711, 0.571],
+    "total_s_median": 0.90,
+    "vram_peak_mib": 3224,
+    "turbo_draft": "MTP head via -md + --spec-type draft-mtp --spec-draft-sampling probabilistic --spec-draft-n-max 3 (works, ~60-71% acceptance)"
+  },
+  "status": "works very fast; thinking model (reasoning_content first); draft clearly pays off (MTP)"
+}

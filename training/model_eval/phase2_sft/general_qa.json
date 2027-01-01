@@ -1,0 +1,50 @@
+[
+  {
+    "lang": "az",
+    "q": "Novruz bayramının ən məşhur adətləri hansılardır? Qısa izah et.",
+    "a": "No_answer.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Dostumun ad günü üçün 5 kreativ hədiyyə ideyası yaz.",
+    "a": "1. Dostuna bir çoxluq vaxtında birlikdə gəzmək üçün bir yer tapın.\n2. Ona bir kitab yazmaq üçün bir kitab yazmaq üçün bir kitab yazmaq üçün bir kitab verin.\n3. Onu bir muziqa şirkəti üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkət üçün bir şirkəçik verin.\n4. Ona bir çoxluq vaxtında birlikdə gəzmək üçün bir yer tapın.\n5. Dostuna bir çoxluq vaxtında birlikdə gəzmək üçün bir yer tapın.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Explain photosynthesis simply in three sentences.",
+    "a": "Photosynthesis is a process that plants use to make their own food. They take in carbon dioxide and water from the air and soil, and use sunlight to convert them into glucose (a type of sugar) and oxygen. The glucose provides energy for the plant's growth and development, while the oxygen is released into the atmosphere as a byproduct.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Python-da bir siyahıdakı ən böyük ikinci ədədi tapan funksiya yaz və necə işlədiyini izah et.",
+    "a": "Bir siyahidən istifadə edərkən, sıradan bir döngü və ya iterasiya ilə siyahının elementlərini tapmaq olar.Əgər mənasını başa düşürsənsə, nəticədə ən böyük ikinci elementi tapdıqdan sonra bu elementi silmək üçün bir döngü və ya iterasiya ilə siyahının elementlərini tapmaq olar.Əgər mənasını başa düşürsənsə, nəticədə ən böyük ikinci elementi tapdıqdan sonra bu elementi silmək üçün bir döngü və ya iterasiya ilə siyahının elementlərini tapmaq olar.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Write a short four-line poem about the sea at sunset.",
+    "a": "The sun is setting, and the sea is blue,\nAs waves crash against the shore with a sound so true.\nThe sky turns orange, and the clouds turn red,\nAnd the stars come out to see the show we've made.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "az",
+    "q": "Hesabla: 480-in 15%-i neçə edir? Addımları ilə göstər.",
+    "a": "480 * 15 / 100 = 72. Məcbur edici 15%-i 72-dir.",
+    "unexpected_html": false
+  },
+  {
+    "lang": "en",
+    "q": "Suggest a two-day sightseeing itinerary for Istanbul with local food recommendations.",
+    "a": "Sure! Here's a two-day sightseeing itinerary for Istanbul with local food recommendations:\n\nDay 1:\n- Start your day at the Hagia Sophia, which is one of the most iconic landmarks in Istanbul. It was originally built as a church in the 6th century and later converted into a mosque.\n- After visiting the Hagia Sophia, head to the Blue Mosque, another stunning example of Ottoman architecture. The mosque's interior is adorned with blue tiles and intricate calligraphy.\n- Take a boat ride along the Bosphorus Strait to see the city from a different perspective. You can also visit the Galata Tower for panoramic views of Istanbul.\n\nLocal food recommendations:\n- Try some traditional Turkish cuisine at a local restaurant, such as kebabs, dolma (stuffed grape leaves), and baklava.\n- Visit a pastry shop to try some delicious Turkish pastries like dondurma (ice cream) or ayran (a yogurt drink).\n\nDay 2:\n- Start your day with a visit to the Topkapi Palace, which was once the residence of Ottoman sultans. The palace is home to an impressive collection of art and artifacts.\n- After visiting the Topkapi Palace, head to the Grand Bazaar for shopping and exploring local markets. You can find everything from souvenirs to traditional Turkish clothing.\n- End your day with a visit to the Spice Bazaar, where you can sample some of the world's most famous spices like saffron,",
+    "unexpected_html": false
+  },
+  {
+    "lang": "tr",
+    "q": "Türkiye'nin Ege bölgesine seyahat için en iyi üç şehri kısaca anlat.",
+    "a": "İstanbul, Tü�rkiye'nin Ege b�lgesine seyahat etmeyi daimi olarak tavsîe edir.İstanbul, Antik Roma kenti, Hagia Sophia, Süleymaniye Camii və müxtəlif tarixi yerləri ilə tanınır.Bu, təbii güzgüllü qurşaqlar, mavi dəniz və gün batımı üçün bir gözəl yerdir.",
+    "unexpected_html": false
+  }
+]

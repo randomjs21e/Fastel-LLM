@@ -5,7 +5,7 @@ clock-ramp and dynamic power drift bias. Appends JSONL rows incrementally.
 """
 import json, re, statistics, subprocess, sys, time
 
-OUT = r"D:\LocalAI\benchmarks\speed_ab_results.jsonl"
+OUT = r"D:\Fastel\benchmarks\speed_ab_results.jsonl"
 M_DIR = r"C:\Users\USER\AppData\Roaming\Fastel\models"
 MODELS = {
     "qwen25-1.5b": M_DIR + r"\qwen2.5-1.5b-instruct-q4_k_m.gguf",
@@ -16,10 +16,10 @@ MODELS = {
 }
 
 BIN = {
-    "old-vk": (r"D:\LocalAI\build\baseline-old\vk\fastel_cli.exe", False),
-    "new-vk": (r"D:\LocalAI\build\engine-win-vk\bin\Release\fastel_cli.exe", True),
-    "old-cpu": (r"D:\LocalAI\build\baseline-old\cpu\fastel_cli.exe", False),
-    "new-cpu": (r"D:\LocalAI\build\engine-win-cuda\bin\fastel_cli.exe", True),
+    "old-vk": (r"D:\Fastel\build\baseline-old\vk\fastel_cli.exe", False),
+    "new-vk": (r"D:\Fastel\build\engine-win-vk\bin\Release\fastel_cli.exe", True),
+    "old-cpu": (r"D:\Fastel\build\baseline-old\cpu\fastel_cli.exe", False),
+    "new-cpu": (r"D:\Fastel\build\engine-win-cuda\bin\fastel_cli.exe", True),
 }
 
 def one_run(eng, model, tokens=128):

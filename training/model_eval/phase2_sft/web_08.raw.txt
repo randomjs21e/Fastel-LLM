@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Gym</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #333;
+      color: white;
+    }
+    .membership-card {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+    .membership-card h2 {
+      margin-top: 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fitness Gym</h1>
+  </header>
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Class</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monday</td>
+          <td>Weight Training</td>
+          <td>6:00 PM</td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td>Cardio</td>
+          <td>7:00 PM</td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td>Yoga</td>
+          <td>8:00 PM</td>
+        </tr>
+        <tr>
+          <td>Thursday</td>
+          <td>Weight Training</td>
+          <td>6:00 PM</td>
+        </tr>
+        <tr>
+          <td>Friday</td>
+          <td>Cardio</td>
+          <td>7:00 PM</td>
+        </tr>
+        <tr>
+          <td>Saturday</td>
+          <td>Yoga</td>
+          <td>8:00 PM</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="membership-card">
+      <h2>Basic Membership</h2>
+      <p>$10 per month</p>
+      <ul>
+        <li>Access to all classes</li>
+        <li>Personal trainer consultation</li>
+        <li>Free gym equipment</li>
+      </ul>
+    </div>
+    <div class="membership-card">
+      <h2>Premium Membership</h2>
+      <p>$25 per month</p>
+      <ul>
+        <li>Access to all classes</li>
+        <li>Personal trainer consultation</li>
+        <li>Free gym equipment</li>
+        <li>Exclusive events and discounts</li>
+      </ul>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2021 Fitness Gym. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Restoran menyusu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .menu-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Restoran menyusu</h1>
+    </header>
+    <nav>
+        <a href="#kateqoriya">Kateqoriya</a>
+        <a href="#qiymet">Qiymet</a>
+        <a href="#yemek-kartlari">Yemek kartlari</a>
+    </nav>
+    <main>
+        <section id="kateqoriya">
+            <h2>Kateqoriya</h2>
+            <ul>
+                <li>İspaniya yeməyi</li>
+                <li>Fransa yeməyi</li>
+                <li>İtaliya yeməyi</li>
+                <li>Çin yeməyi</li>
+            </ul>
+        </section>
+        <section id="qiymet">
+            <h2>Qiymet</h2>
+            <ul>
+                <li>Yüksək qiymətli</li>
+                <li>Orta qiymətli</li>
+                <li>Asan qiymətli</li>
+            </ul>
+        </section>
+        <section id="yemek-kartlari">
+            <h2>Yemek kartlari</h2>
+            <div class="menu-item">
+                <h3>İspaniya yeməyi</h3>
+                <p>Paella, Tapas, Gazpacho</p>
+            </div>
+            <div class="menu-item">
+                <h3>Fransa yeməyi</h3>
+                <p>Baguette, Marmelade, Tarte Tatin</p>
+            </div>
+            <div class="menu-item">
+                <h3>İtaliya yeməyi</h3>
+                <p>Pasta, Pizza, Risotto</p>
+            </div>
+            <div class="menu-item">
+                <h3>Çin yeməyi</h3>
+                <p>Chow Mein, Sushi, Tacos</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Restoran menyusu. Bütün hüquqlar qorunur.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "model": "Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf",
+  "engine": "Fastel Engine A (tandem.cpp v0.8.0) release",
+  "binary": "D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe",
+  "arch": "qwen3next (48 layers, 512 experts top-10, 28.1 GiB)",
+  "status": "BEST (T03)",
+  "port": 11451,
+  "host": "127.0.0.1",
+  "args": ["--host", "127.0.0.1", "--port", "11451", "-m", "D:\\Fastel\\models\\Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf"],
+  "tandem_auto_added": ["-ngl 99", "-bs", "-c 16384", "-cmoe", "--moe-cache-mib", "auto", "-np 1", "--cache-ram", "0"],
+  "env": {"LLAMA_LAYER_MAJOR": "1", "LLAMA_MOE_STORE_AUTO": "1", "LLAMA_MOE_ARENA_MIB": "auto", "LLAMA_MOE_STREAM_FILE": "1", "LLAMA_MOE_WILLNEED": "1"},
+  "alt_fully_measured_config": {"id": "QN_N2_N1_layer_store", "args": ["-c", "4096", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"], "env": {"LLAMA_LAYER_MAJOR": "1", "LLAMA_MOE_STORE_AUTO": "1", "LLAMA_MOE_ARENA_MIB": "auto", "LLAMA_MOE_STREAM_FILE": "1", "LLAMA_MOE_WILLNEED": "1"}, "runs": [15.67, 25.76, 30.66], "median": 25.76, "cold_ttft_s": 2.094, "load_s": 4.72},
+  "launch_powershell": "$env:LLAMA_LAYER_MAJOR='1'; $env:LLAMA_MOE_STORE_AUTO='1'; $env:LLAMA_MOE_ARENA_MIB='auto'; $env:LLAMA_MOE_STREAM_FILE='1'; $env:LLAMA_MOE_WILLNEED='1'; & 'D:\\Fastel\\forks\\engine-a-tandem\\release\\tandem\\tandem-server.exe' --host 127.0.0.1 --port 11451 -m 'D:\\Fastel\\models\\Qwen3-Next-80B-A3B-Instruct-UD-Q2_K_XL.gguf'",
+  "measured_ac": {
+    "config_id": "QN_N4_auto_plus_store",
+    "runs_server_tps": [16.03, 27.4],
+    "cold_tps": 16.03,
+    "warm_tps": 27.4,
+    "cold_ttft_s": 2.255,
+    "cold_prefill_tps": 14.65,
+    "warm_ttft_ms": [343],
+    "load_s": 4.69,
+    "vram_peak_mib": 7318,
+    "max_tokens": 128,
+    "temperature": 0.5
+  },
+  "baseline_same_session_auto_ref": {"runs": [12.87, 28.0, 25.59], "cold_tps": 12.87, "cold_ttft_s": 5.517, "cold_prefill_tps": 5.98, "median": 25.59, "load_s": 6.33},
+  "a05_auto_benchmark_earlier_session": {"runs": [6.71, 8.71, 24.38], "median": 8.71, "cold_ttft_s": 7.208, "load_s": 12.7},
+  "vs_engine_b": "Engine B 11.82/7.43 tok/s, TTFT 4.26 s, load 152.6 s -> Engine A tuned cold 15.7-16.0 tok/s, warm 25.8-30.7, TTFT 2.1-2.3 s, load 4.7 s -> A ahead ~2-3x warm and 6x faster TTFT/load.",
+  "what_helped": ["env store/arena/layer_major/willneed/stream_file: cold TTFT 5.5 -> 2.1-2.3 s, prefill 6.0 -> 14.7-15.8 tok/s, cold decode 12.9 -> 15.7-16.0 tok/s, load 6.3 -> 4.7 s", "c4096+fa+q8kv (N2) similar to auto+env (N4); both ~25.8 median"],
+  "what_hurt": ["LLAMA_MOE_CPU=0.5: no gain (14.5 cold / 24.3 warm)"],
+  "raw": "D:\\Fastel\\swarm\\reports\\bench_T_qwen3-next-80b-a3b.json"
+}
